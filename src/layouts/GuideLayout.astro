@@ -1,4 +1,5 @@
 ---
+import PortfolioPromotion from '~/components/PortfolioPromotion.astro';
 import Layout from './Layout.astro';
 import Header from '~/components/Header.astro';
 import { editorialDates } from '~/data/editorial-dates';
@@ -11,6 +12,12 @@ interface Props {
   article?: boolean;
 }
 const { title, heading, description, label = 'InboxForNow field guide', sections = [], article = true } = Astro.props;
+const path = Astro.url.pathname;
+const category = path === '/about/' ? 'about'
+  : path === '/guides/' ? 'directory'
+  : ['/guides/testing-signup-emails/', '/guides/email-not-arriving/'].includes(path) ? 'guide:developer'
+  : path.startsWith('/guides/') ? 'guide'
+  : null;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const reviewedAt = editorialDates[Astro.url.pathname] || '2026-10-11';
 const reviewedLabel = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${reviewedAt}T12:00:00Z`));
@@ -45,6 +52,7 @@ const breadcrumb = {
       {sections.length > 0 && <aside><nav aria-label="On this page"><span class="label">On this page</span><ol>{sections.map(s => <li><a href={`#${s.id}`}>{s.title}</a></li>)}</ol></nav></aside>}
       <article class="copy"><slot /></article>
     </div>
+    {category && <PortfolioPromotion category={category} />}
     <footer class="guide-footer">
       <a class="btn btn--primary" href="/">Open a temporary inbox <span aria-hidden="true">↗</span></a>
       <nav aria-label="Footer"><a href="/guides/">All guides</a><a href="/use-case/">Platform limits</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>

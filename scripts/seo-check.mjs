@@ -23,11 +23,20 @@ const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
 assert.equal(new Set(listed).size, listed.length, 'Duplicate sitemap URLs');
 const indexable = [];
 const titles = new Set();
+const guideOnlyUseCases = new Set(['venmo', 'steam', 'spotify', 'notion', 'amazon']);
 let checkedLinks = 0;
 for (const file of files) {
   const html = await readFile(file, 'utf8');
   const path = relative('dist', file).replace(/index\.html$/, '');
   const expected = new URL(path, site).href;
+  const useCase = /^use-case\/([^/]+)\/$/.exec(path);
+  if (!path || path === 'r/' || (useCase && !guideOnlyUseCases.has(useCase[1]))) {
+    const networkContent = /data-pn-|\.pn-(?:card|footer|projects)\b|(?:portfolio-network\.pages\.dev|clientops\.dev|commerceprofitlab\.com|supplycalc\.com)/;
+    assert.doesNotMatch(html, networkContent, `${file}: inbox and redirect pages must exclude cross-promotion`);
+    for (const [, css] of html.matchAll(/<link\b[^>]*href="(\/[^"]+\.css)"/g)) {
+      assert.doesNotMatch(await readFile(join('dist', css), 'utf8'), networkContent, `${file}: cross-promotion styles overlap an excluded route`);
+    }
+  }
   const canonical = [...html.matchAll(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/g)];
   assert.equal(canonical.length, 1, `${file}: must have one canonical`);
   const noindex = /<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/.test(html);

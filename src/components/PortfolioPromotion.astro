@@ -1,0 +1,32 @@
+---
+import NetworkCard from 'portfolio-network/astro/NetworkCard.astro';
+import NetworkFooter from 'portfolio-network/astro/NetworkFooter.astro';
+import type { RouteCategory } from 'portfolio-network/core';
+import networkStyles from 'portfolio-network/astro/network.css?raw';
+import { getPortfolioNetwork } from '~/lib/portfolio-network';
+
+interface Props {
+  category: RouteCategory;
+}
+
+const { category } = Astro.props;
+const routeKey = Astro.url.pathname;
+const network = await getPortfolioNetwork();
+const theme = `
+  :where(.pn-card, .pn-footer, .pn-projects) {
+    --pn-fg: var(--text);
+    --pn-muted: var(--text-2);
+    --pn-bg: var(--surface);
+    --pn-border: var(--border);
+    --pn-accent: var(--accent);
+    --pn-accent-fg: var(--accent-fg);
+    --pn-focus: var(--data);
+    margin-top: 1.5rem;
+  }`;
+const useCase = category === 'usecase-guide';
+---
+{network.status === 'ok' && network.manifest.network.enabled && <style is:inline set:html={networkStyles + theme} />}
+{category !== 'directory' && category !== 'about' && (
+  <NetworkCard sourceBrand="InboxForNow" network={network} placement={useCase ? 'inboxfornow.usecase-guide.end' : 'inboxfornow.guide.end'} routeCategory={category} routeKey={routeKey} />
+)}
+{!useCase && <NetworkFooter network={network} placement="inboxfornow.site.footer" routeCategory={category} routeKey={routeKey} />}
