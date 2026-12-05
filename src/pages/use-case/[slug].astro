@@ -32,6 +32,8 @@ const { platform } = Astro.props;
 
 const guideOnly = ['venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(platform.slug);
 
+const PortfolioPromotion = guideOnly ? (await import('~/components/PortfolioPromotion.astro')).default : null;
+
 const title = `Temporary Email for ${platform.name} — Limits & Guidance`;
 const description = platform.slug === 'amazon'
   ? 'Read Amazon account-email, two-step verification and order-access guidance, including what an expired temporary inbox cannot recover.'
@@ -131,6 +133,7 @@ const sub = 'Use this receive-only inbox for permitted one-time messages. Platfo
       {platform.slug === 'discord' ? <DiscordVerificationGuide /> : !['github', 'chatgpt', 'venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(platform.slug) && <UseCaseHowItWorks platform={platform} />}
       {!['github', 'chatgpt', 'venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(platform.slug) && <UseCaseFAQs platform={platform} />}
       <UseCaseRelated platform={platform} />
+      {PortfolioPromotion && <PortfolioPromotion category="usecase-guide" />}
 
       <footer class="foot">
         <div class="foot__inner">
