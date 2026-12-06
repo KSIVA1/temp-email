@@ -144,6 +144,18 @@ const { inboxControls = true } = Astro.props;
     .masthead__sep { display: none; }
   }
 
+  #install-btn[hidden] { display: none; }
+
+  @media (max-width: 360px) {
+    .masthead__inner {
+      flex-wrap: wrap;
+      gap: .5rem;
+      height: auto;
+      min-height: 56px;
+    }
+    .masthead__nav { gap: .25rem; }
+  }
+
   .theme-icon { transition: opacity .15s ease; }
   .theme-icon--sun { display: block; }
   .theme-icon--moon { display: none; }

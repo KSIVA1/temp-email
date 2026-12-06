@@ -56,6 +56,13 @@ const breadcrumbJsonLd = {
   <main class="page" id="top">
     <div class="page__inner">
 
+      <a class="homepage-referral" href="https://clientops.dev/" rel="nofollow noreferrer">
+        <span class="homepage-referral__copy">
+          <span class="homepage-referral__prompt">Testing signup emails?</span>
+          <strong>Developer tools by ClientOps</strong>
+        </span>
+        <span class="homepage-referral__arrow" aria-hidden="true">↗</span>
+      </a>
       <section class="grid">
         <div class="grid__col grid__col--address">
           <AddressCard />
@@ -118,7 +125,6 @@ const breadcrumbJsonLd = {
             <a href="/use-case/">Platform guides</a>
             <a href="/privacy/">Privacy</a>
             <a href="/terms/">Terms</a>
-            <a href="https://clientops.dev/" rel="nofollow noreferrer">Developer tools by ClientOps</a>
             <a href="#" data-tour-replay>Replay tour</a>
           </nav>
 
@@ -511,3 +517,51 @@ const breadcrumbJsonLd = {
   <script src="../scripts/app.ts"></script>
   <script src="../scripts/pwa.ts"></script>
 </Layout>
+
+<style>
+  .homepage-referral {
+    --referral-accent: var(--data-2);
+    align-items: center;
+    background: var(--data-soft);
+    border: 1px solid color-mix(in srgb, var(--referral-accent) 46%, transparent);
+    border-inline-start: 4px solid var(--referral-accent);
+    border-radius: 8px;
+    color: var(--text);
+    display: flex;
+    gap: .75rem;
+    justify-content: space-between;
+    max-inline-size: 26rem;
+    min-block-size: 3rem;
+    padding: .55rem .75rem;
+    text-decoration: none;
+    margin-block: 0 1rem;
+  }
+  .homepage-referral__copy {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .15rem .5rem;
+    min-inline-size: 0;
+    line-height: 1.35;
+  }
+  .homepage-referral__prompt {
+    flex-basis: 100%;
+    font-size: .8rem;
+  }
+  .homepage-referral strong {
+    font-size: .95rem;
+    font-weight: 650;
+  }
+  .homepage-referral__brand { font-size: .75rem; }
+  .homepage-referral__arrow {
+    display: grid;
+    place-items: center;
+    flex: 0 0 1.75rem;
+    block-size: 1.75rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+  .homepage-referral:hover strong,
+  .homepage-referral:focus-visible strong { text-decoration: underline; }
+  .homepage-referral:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>
