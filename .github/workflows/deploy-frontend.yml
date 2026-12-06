@@ -1,6 +1,8 @@
 name: Deploy Frontend
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -23,7 +25,7 @@ on:
       - '.github/workflows/deploy-frontend.yml'
 
 concurrency:
-  group: deploy-frontend
+  group: ${{ github.event_name == 'pull_request' && format('frontend-pr-{0}', github.event.number) || 'deploy-frontend' }}
   cancel-in-progress: true
 
 permissions:
@@ -62,6 +64,7 @@ jobs:
         run: npm run test:mail-fixtures
 
       - name: Deploy to Cloudflare Pages
+        if: github.event_name != 'pull_request'
         uses: cloudflare/wrangler-action@v4
         with:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
