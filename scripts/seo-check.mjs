@@ -68,6 +68,10 @@ for (const entry of sitemap.matchAll(/<url><loc>(.*?)<\/loc><lastmod>(.*?)<\/las
   assert.ok(entry[2] <= new Date().toISOString().slice(0, 10), 'Modification dates cannot be in the future');
 }
 const home = await readFile('dist/index.html', 'utf8');
+const clientOpsLinks = [...home.matchAll(/<a\b[^>]*href="https:\/\/clientops\.dev[^"]*"[^>]*>/g)].map(([tag]) => tag.replace(/ data-astro-cid-[a-z0-9]+(?=>)/, ''));
+assert.deepEqual(clientOpsLinks, ['<a class="homepage-referral" href="https://clientops.dev/" rel="nofollow noreferrer">'],
+  'The homepage should have one plain ClientOps link with no referral parameters or tracking attributes');
+
 assert.ok(!home.includes('fonts.googleapis.com'), 'Fonts must not depend on an external stylesheet');
 const fonts = [...home.matchAll(/href="([^"]+\.woff2)"/g)];
 assert.ok(fonts.length > 0, 'Preload the local text font');
