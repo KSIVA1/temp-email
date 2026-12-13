@@ -5,7 +5,7 @@ const sections = [{id:'setup',title:'Set up one test'},{id:'fixture',title:'Use 
 const reproduction = 'npm ci --prefix workers/inboxfornow-api\nnpm run test:mail-fixtures';
 const fixture = '<p>Verification code: 418229</p>\n<p><a href="https://example.com/verify?token=TEST_ONLY">Verify your test account</a></p>';
 ---
-<GuideLayout title="Test Signup Emails with a Temporary Inbox · InboxForNow" heading="Test signup emails with a temporary inbox" description="Use a fresh InboxForNow address to manually check your own signup emails, verification codes, links, resend behavior, and expired-session handling." sections={sections}>
+<GuideLayout title="Testing Signup Emails with a Temporary Inbox · InboxForNow" heading="Test signup emails with a temporary inbox" description="Use a fresh InboxForNow address to manually check your own signup emails, verification codes, links, resend behavior, and expired-session handling." sections={sections}>
   <section id="setup">
     <h2>Set up a small, repeatable test</h2>
     <p>A disposable inbox is useful for a manual smoke test of an application you control. Each new address separates a test from your personal inbox. It is not a replacement for an email provider’s delivery logs, a staging mail catcher, or testing across real email clients.</p>
