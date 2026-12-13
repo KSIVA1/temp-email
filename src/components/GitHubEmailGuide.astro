@@ -1,12 +1,14 @@
 ---
 const configure = 'git config --local user.email "YOUR_GITHUB_NOREPLY_ADDRESS"\ngit config --local user.email';
 const inspect = "git show -s --format='Author: %ae%nCommitter: %ce' HEAD";
+const amend = 'git commit --amend --reset-author --no-edit\ngit push';
+const rewrite = "git rebase --exec 'git commit --amend --reset-author --no-edit' origin/main";
 ---
 <section class="github-guide" aria-labelledby="github-guide-heading">
   <header>
     <span class="label">GitHub email guide</span>
     <h2 id="github-guide-heading">Keep your account reachable and your commit email private</h2>
-    <p class="review">By <a href="/about/">InboxForNow</a> · Sources reviewed <time datetime="2026-10-11">October 11, 2026</time></p>
+    <p class="review">By <a href="/about/">InboxForNow</a> · Sources reviewed <time datetime="2026-12-12">December 12, 2026</time></p>
     <p>GitHub’s <a href="https://docs.github.com/en/account-and-profile/reference/email-addresses-reference">email verification restrictions</a> exclude disposable email services. Generating another temporary address is not a documented solution. For commit privacy, GitHub provides a separate noreply address.</p>
   </header>
 
@@ -32,6 +34,37 @@ const inspect = "git show -s --format='Author: %ae%nCommitter: %ce' HEAD";
       <p>The <a href="https://git-scm.com/docs/pretty-formats">Git format reference</a> defines these two fields. Changing your configuration affects future commits; it does not rewrite an earlier commit. If the output still shows another address, check the tool or environment that created that commit before publishing it.</p>
       <p>GitHub also offers <strong>Block command line pushes that expose my email</strong> in email settings. It checks the latest commit’s author address against private emails on your account; inspect other commits separately. See the <a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/blocking-command-line-pushes-that-expose-your-personal-email-address">push-blocking documentation</a>. This does not erase addresses already published in repository history.</p>
     </section>
+    <section id="github-unverified" aria-labelledby="github-unverified-heading">
+      <h3 id="github-unverified-heading">4. What an unverified GitHub account cannot do</h3>
+      <p>GitHub’s <a href="https://docs.github.com/en/account-and-profile/reference/email-addresses-reference">email reference</a> states that you cannot verify addresses from disposable email services. Until an address is verified, GitHub lists these limits, among others:</p>
+      <ul>
+        <li>Creating or forking repositories, and opening issues or pull requests</li>
+        <li>Commenting on issues, pull requests or commits</li>
+        <li>Generating personal access tokens or authorizing OAuth apps</li>
+        <li>Creating or using GitHub Actions, gists and projects</li>
+        <li>Receiving email notifications and accepting organization invitations</li>
+      </ul>
+      <p>An account registered with a throwaway inbox is therefore close to read-only, and the inbox may expire before you need a password reset or a security notice. If you want a separate identity for open-source work, register it with a lasting mailbox you control, such as a dedicated address at your own domain or provider.</p>
+    </section>
+
+    <section id="github-blocked-push" aria-labelledby="github-blocked-push-heading">
+      <h3 id="github-blocked-push-heading">5. Fix a push rejected for exposing a private email</h3>
+      <p>With <strong>Block command line pushes that expose my email</strong> enabled, GitHub checks the most recent commit and rejects the push when its author address is one of your private emails. Changing your configuration afterwards is not enough, because GitHub notes that earlier commits keep the address they were created with. Set the noreply address as shown in step 2, then rewrite the latest commit’s author and push again:</p>
+      <pre aria-label="Rewrite the latest commit author and push"><code>{amend}</code></pre>
+      <p><code>--reset-author</code> takes the name and email from your current Git configuration and also resets the author date. If several unpushed commits carry the private address, rewrite each of them on top of the branch you are pushing to (replace <code>origin/main</code> with your upstream branch):</p>
+      <pre aria-label="Rewrite the author of every unpushed commit"><code>{rewrite}</code></pre>
+      <p>Only rewrite commits that nobody else has pulled. Addresses in history that is already public stay in clones and forks, so treat a pushed address as published.</p>
+    </section>
+
+    <section id="github-blocklists" aria-labelledby="github-blocklists-heading">
+      <h3 id="github-blocklists-heading">6. Looking for disposable email lists on GitHub?</h3>
+      <p>Many searches for “temp email GitHub” are developers looking for code rather than an account. Two widely used open-source repositories maintain lists of disposable email domains that sign-up forms can check against:</p>
+      <ul>
+        <li><a href="https://github.com/disposable-email-domains/disposable-email-domains">disposable-email-domains/disposable-email-domains</a>: a plain-text blocklist released under CC0. Its README quotes a PyPI administrator explaining that PyPI uses it to block throwaway domains.</li>
+        <li><a href="https://github.com/disposable/disposable">disposable/disposable</a>: MIT-licensed tooling that builds a domain list, published in <a href="https://github.com/disposable/disposable-email-domains">disposable/disposable-email-domains</a> and described as updated every 24 hours.</li>
+      </ul>
+      <p>Blocklists are never complete and can contain false positives, so pair them with email confirmation and rate limits instead of relying on a single check. To test your own app’s verification and reset emails before launch, a temporary inbox is a quick way to see what real users receive.</p>
+    </section>
   </div>
 
   <aside class="testing" aria-labelledby="github-testing-heading">
@@ -52,4 +85,7 @@ const inspect = "git show -s --format='Author: %ae%nCommitter: %ce' HEAD";
   pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-2); padding: var(--sp-4); font-family: var(--ff-mono); font-size: .8rem; line-height: 1.8; color: var(--text); }
   .testing { margin-top: var(--sp-7); border-left: 3px solid var(--data); background: var(--surface-2); padding: var(--sp-5); max-width: 78ch; }
   .testing p { margin-bottom: 0; }
+  ul { color: var(--text-2); line-height: 1.7; padding-left: 1.25rem; }
+  li + li { margin-top: .35rem; }
+  p code { font-family: var(--ff-mono); font-size: .85em; color: var(--text); }
 </style>
