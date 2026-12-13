@@ -107,7 +107,7 @@ const sub = 'Use this receive-only inbox for permitted one-time messages. Platfo
 
       {platform.slug === 'discord' && <nav class="guide-jumps" aria-label="Discord guide sections"><span>Need help with Discord?</span><a href="#discord-verification">Choose your verification step</a><a href="#discord-email">Resend an email</a><a href="#discord-server">Server requirements</a></nav>}
       {platform.slug === 'github' && <>
-        <nav class="guide-jumps" aria-label="GitHub guide sections"><span>Choose your task</span><a href="#github-account">Verify account email</a><a href="#github-privacy">Protect commit email</a><a href="#github-check">Check a commit</a></nav>
+        <nav class="guide-jumps" aria-label="GitHub guide sections"><span>Choose your task</span><a href="#github-account">Verify account email</a><a href="#github-privacy">Protect commit email</a><a href="#github-check">Check a commit</a><a href="#github-blocked-push">Fix a blocked push</a><a href="#github-blocklists">Disposable domain lists</a></nav>
         <GitHubEmailGuide />
       </>}
       {platform.slug === 'chatgpt' && <>
