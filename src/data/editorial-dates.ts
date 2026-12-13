@@ -16,7 +16,7 @@ export const editorialDates: Record<string, string> = {
   '/privacy/': '2026-10-11',
   '/terms/': '2026-10-09',
   '/guides/': '2026-10-11',
-  '/guides/email-not-arriving/': '2026-10-11',
+  '/guides/email-not-arriving/': '2026-12-12',
   '/guides/testing-signup-emails/': '2026-10-16',
   '/about/': '2026-10-11',
 };

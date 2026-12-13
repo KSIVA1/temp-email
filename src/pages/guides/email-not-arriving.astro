@@ -1,6 +1,6 @@
 ---
 import GuideLayout from '~/layouts/GuideLayout.astro';
-const sections = [{id:'quick-check',title:'Start here'},{id:'symptoms',title:'Match the symptom'},{id:'sender',title:'Check your sender'},{id:'limits',title:'Understand the limits'},{id:'next',title:'Choose the next step'}];
+const sections = [{id:'quick-check',title:'Start here'},{id:'symptoms',title:'Match the symptom'},{id:'causes',title:'Why inboxes stay empty'},{id:'wait',title:'How long to wait'},{id:'sender',title:'Check your sender'},{id:'limits',title:'Understand the limits'},{id:'next',title:'Choose the next step'}];
 ---
 <GuideLayout title="Temporary Email Not Receiving Emails? Fixes · InboxForNow" heading="Verification email not arriving? Start here." description="Troubleshoot missing email in an InboxForNow temporary inbox: check the address, timer, connection, sender delivery status, and domain restrictions." sections={sections}>
   <section id="quick-check">
@@ -27,6 +27,33 @@ const sections = [{id:'quick-check',title:'Start here'},{id:'symptoms',title:'Ma
       </tbody>
     </table></div>
   </section>
+  <section id="causes">
+    <h2>Why a temporary inbox stays empty</h2>
+    <p>When nothing arrives, the cause is usually on the sending side, before the message ever reaches a receiving server. These are the patterns worth ruling out, in order of how often they explain an empty inbox:</p>
+    <ol>
+      <li><strong>The sender blocks disposable domains.</strong> Many signup forms check the address against public blocklists such as the <a href="https://github.com/disposable-email-domains/disposable-email-domains">disposable-email-domains list</a>. Some reject the address on the form; others accept it silently and never send. A silent drop looks exactly like a slow inbox, so if a sender shows “sent” but no message arrives after a few minutes, treat the domain as unsupported for that service.</li>
+      <li><strong>The address changed between copy and paste.</strong> An autofill suggestion, a trailing space, or an address from an earlier tab sends mail to a different recipient. Paste the address into the form again from the live inbox.</li>
+      <li><strong>The sender queued the message and has not delivered it yet.</strong> Transactional email services send most messages within seconds, but a busy queue, a rate limit on resends, or a retry after a temporary failure can delay delivery.</li>
+      <li><strong>The inbox expired before delivery.</strong> Mail addressed to an expired inbox is not stored for later. Extend the timer before you request the message if the sender is known to be slow.</li>
+      <li><strong>The code went to another channel.</strong> Some services send the code by SMS or app notification, or only email it to an address already on file. Read the confirmation screen for where the code was sent.</li>
+    </ol>
+  </section>
+
+  <section id="wait">
+    <h2>How long to wait before trying again</h2>
+    <p>Most verification emails arrive within a minute. If nothing appears after two or three minutes, check the sender’s screen for errors before resending; each resend can invalidate the previous code.</p>
+    <p>Longer delays usually mean the sender received a temporary failure and scheduled a retry. The SMTP standard, <a href="https://www.rfc-editor.org/rfc/rfc5321#section-4.5.4.1">RFC 5321</a>, recommends waiting at least 30 minutes between retries and keeping a message queued for several days. A retried message can therefore arrive long after a 10-minute inbox has expired. If a sender is slow, extend the inbox while it is still active rather than opening a new one, because a new address will not receive mail sent to the old one.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Time since request</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Under 1 minute</td><td>Keep the inbox open and connected. Do not resend yet.</td></tr>
+        <tr><td>1 to 3 minutes</td><td>Confirm the recipient on the sender’s screen and look for a rejection message.</td></tr>
+        <tr><td>3 to 10 minutes</td><td>Extend the inbox, then use the sender’s resend option once.</td></tr>
+        <tr><td>Over 10 minutes</td><td>Assume the sender blocks or delays the domain. Use an address that service supports.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
   <section id="sender">
     <h2>If you own the application sending the email</h2>
     <p>Trace one message rather than retrying blindly. Record a unique subject such as <code>signup-test-01</code>, the exact recipient, and the request time. In your email provider’s dashboard, follow that message from queued to delivered, deferred, bounced, or suppressed.</p>
@@ -49,6 +76,6 @@ const sections = [{id:'quick-check',title:'Start here'},{id:'symptoms',title:'Ma
   <section id="next">
     <h2>Choose the next step</h2>
     <p>If your current inbox is active and the sender permits it, correct the recipient and follow the sender’s resend instructions. If it has expired, <a href="/">open a fresh temporary inbox</a> and start the permitted flow again. If the platform rejects the domain, switch to its supported email method.</p>
-    <p>This guide was checked against the InboxForNow receiving and expiry implementation and its automated tests on October 11, 2026. It is not a successful compatibility test with any third-party platform or a guarantee about that sender’s delivery.</p>
+    <p>This guide was checked against the InboxForNow receiving and expiry implementation and its automated tests on October 11, 2026, and expanded with sender-side causes and retry timing on December 12, 2026. It is not a successful compatibility test with any third-party platform or a guarantee about that sender’s delivery.</p>
   </section>
 </GuideLayout>
