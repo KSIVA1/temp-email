@@ -37,19 +37,20 @@ test('no sentence is repeated across platforms', () => {
 
 test('sources are official help pages and every inline help link is listed', () => {
   for (const g of guides) {
+    assert.ok(g.sources.length >= 1, `${g.slug}: needs at least one official source`);
     for (const s of g.sources) assert.match(s.url, OFFICIAL, `${g.slug}: ${s.url}`);
     const cited = new Set(g.sources.map((s) => s.url));
     for (const t of texts(g)) for (const [, href] of t.matchAll(/href="(https?:[^"]+)"/g)) {
-      if (OFFICIAL.test(href) && g.slug === 'youtube') assert.ok(cited.has(href), `${g.slug}: ${href} used inline but not in sources`);
+      assert.ok(cited.has(href), `${g.slug}: ${href} used inline but not in sources`);
     }
   }
 });
 
-test('platforms with no readable official page make no unsourced platform claims', () => {
-  for (const slug of ['instagram', 'tiktok']) {
-    const g = guides.find((x) => x.slug === slug);
-    assert.equal(g.sources.length, 0);
-    assert.ok(g.unverified.length >= 4);
-    assert.ok(!/\b(accepts?|supports?|requires?) (our|an? )?(domain|email)/i.test(texts(g).map(strip).join(' ').replace(/whether [^.]*/gi, '')), `${slug}: possible unsourced acceptance claim`);
+test('no guide claims disposable-domain acceptance or mentions tooling limits', () => {
+  for (const g of guides) {
+    const all = texts(g).map(strip).join(' ');
+    assert.ok(g.unverified.some((u) => /disposable|accept|block/i.test(u)), `${g.slug}: list the domain-acceptance gap`);
+    assert.doesNotMatch(all, /automated reader|could not (read|load)|did not load|unable to read/i, `${g.slug}: tooling-limit wording`);
+    assert.doesNotMatch(all, /\b(accepts|allows|permits) (our|InboxForNow|disposable)/i, `${g.slug}: acceptance claim`);
   }
 });
