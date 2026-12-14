@@ -16,9 +16,11 @@ import SteamEmailGuide from '~/components/SteamEmailGuide.astro';
 import SpotifyEmailGuide from '~/components/SpotifyEmailGuide.astro';
 import NotionEmailGuide from '~/components/NotionEmailGuide.astro';
 import AmazonEmailGuide from '~/components/AmazonEmailGuide.astro';
+import PlatformUseGuide from '~/components/PlatformUseGuide.astro';
 import UseCaseFAQs from '~/components/UseCaseFAQs.astro';
 import UseCaseRelated from '~/components/UseCaseRelated.astro';
 import { platforms, type Platform } from '~/data/platforms';
+import { guideMap } from '~/data/usecase-guides';
 
 export const getStaticPaths: GetStaticPaths = () => {
   return platforms.map((p) => ({
@@ -34,8 +36,11 @@ const guideOnly = ['venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(pla
 
 const PortfolioPromotion = guideOnly ? (await import('~/components/PortfolioPromotion.astro')).default : null;
 
+const guide = guideMap[platform.slug];
 const title = `Temporary Email for ${platform.name} — Limits & Guidance`;
-const description = platform.slug === 'amazon'
+const description = guide
+  ? guide.description
+  : platform.slug === 'amazon'
   ? 'Read Amazon account-email, two-step verification and order-access guidance, including what an expired temporary inbox cannot recover.'
   : platform.slug === 'notion'
   ? 'Read Notion login, verified-email and lost-access guidance, including password-dependent recovery limits when a temporary inbox expires.'
@@ -83,6 +88,13 @@ const webPageJsonLd = {
   },
 };
 
+const faqJsonLd = guide && {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${pageUrl}#faq`,
+  mainEntity: guide.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -97,7 +109,7 @@ const kicker  = 'Free disposable inbox';
 const heading = 'Your temporary inbox';
 const sub = 'Use this receive-only inbox for permitted one-time messages. Platform acceptance and delivery are not guaranteed.';
 ---
-<Layout title={title} description={description} imageAlt={imageAlt} additionalJsonLd={[webPageJsonLd, breadcrumbJsonLd]}>
+<Layout title={title} description={description} imageAlt={imageAlt} additionalJsonLd={[webPageJsonLd, breadcrumbJsonLd, ...(faqJsonLd ? [faqJsonLd] : [])]}>
   <Header inboxControls={!guideOnly} />
 
   <main class="page" id="top">
@@ -115,6 +127,7 @@ const sub = 'Use this receive-only inbox for permitted one-time messages. Platfo
         <ChatGPTEmailGuide />
       </>}
 
+      {guide && <PlatformUseGuide guide={guide} />}
       {platform.slug === 'venmo' && <VenmoEmailGuide />}
       {platform.slug === 'steam' && <SteamEmailGuide />}
       {platform.slug === 'spotify' && <SpotifyEmailGuide />}
@@ -130,8 +143,8 @@ const sub = 'Use this receive-only inbox for permitted one-time messages. Platfo
         </div>
       </section>}
 
-      {platform.slug === 'discord' ? <DiscordVerificationGuide /> : !['github', 'chatgpt', 'venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(platform.slug) && <UseCaseHowItWorks platform={platform} />}
-      {!['github', 'chatgpt', 'venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(platform.slug) && <UseCaseFAQs platform={platform} />}
+      {platform.slug === 'discord' ? <DiscordVerificationGuide /> : !guide && !['github', 'chatgpt', 'venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(platform.slug) && <UseCaseHowItWorks platform={platform} />}
+      {!guide && !['github', 'chatgpt', 'venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(platform.slug) && <UseCaseFAQs platform={platform} />}
       <UseCaseRelated platform={platform} />
       {PortfolioPromotion && <PortfolioPromotion category="usecase-guide" />}
 

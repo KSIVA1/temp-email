@@ -1,0 +1,79 @@
+---
+import type { UseCaseGuide } from '~/data/usecase-guides';
+import { platformMap } from '~/data/platforms';
+
+interface Props { guide: UseCaseGuide; }
+const { guide } = Astro.props;
+const name = platformMap[guide.slug].name;
+const reviewed = new Date(`${guide.reviewed}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<section class="pug" aria-labelledby={`${guide.slug}-guide-heading`}>
+  <header>
+    <span class="label">{name} email guide</span>
+    <h2 id={`${guide.slug}-guide-heading`}>{guide.heading}</h2>
+    <p class="review">By <a href="/about/">InboxForNow</a> · {guide.sources.length ? 'Sources reviewed' : 'Reviewed'} <time datetime={guide.reviewed}>{reviewed}</time></p>
+    <p set:html={guide.intro} />
+  </header>
+
+  <nav class="jumps" aria-label={`${name} guide sections`}>
+    {guide.sections.map((s) => <a href={`#${s.id}`}>{s.heading}</a>)}
+    <a href={`#${guide.slug}-faq`}>Questions people ask</a>
+  </nav>
+
+  <div class="body">
+    {guide.sections.map((s) => (
+      <section id={s.id} aria-labelledby={`${s.id}-h`}>
+        <h3 id={`${s.id}-h`}>{s.heading}</h3>
+        {s.blocks.map((b) =>
+          'p' in b ? <p set:html={b.p} /> :
+          'ul' in b ? <ul>{b.ul.map((li) => <li set:html={li} />)}</ul> :
+          <ol>{b.ol.map((li) => <li set:html={li} />)}</ol>
+        )}
+      </section>
+    ))}
+
+    <section id={`${guide.slug}-faq`} aria-labelledby={`${guide.slug}-faq-h`}>
+      <h3 id={`${guide.slug}-faq-h`}>Questions people ask about temp mail for {name}</h3>
+      {guide.faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </section>
+
+    {guide.sources.length > 0 && (
+      <section id={`${guide.slug}-sources`} aria-labelledby={`${guide.slug}-sources-h`}>
+        <h3 id={`${guide.slug}-sources-h`}>Official sources used</h3>
+        <ul>
+          {guide.sources.map((s) => <li><a href={s.url}>{s.title}</a>: {s.fact}</li>)}
+        </ul>
+      </section>
+    )}
+
+    <aside class="note" aria-labelledby={`${guide.slug}-note-h`}>
+      <h3 id={`${guide.slug}-note-h`}>Not verified on this page</h3>
+      <ul>{guide.unverified.map((u) => <li>{u}</li>)}</ul>
+      <p>InboxForNow is independent of {name}. This page does not establish that {name} accepts our domains, and an expired inbox cannot be recovered. Read the <a href="/terms/">terms</a> for permitted use.</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .pug { padding-bottom: var(--sp-8); border-bottom: 1px solid var(--border); margin-bottom: var(--sp-8); }
+  header, .body, .jumps { max-width: 78ch; }
+  h2 { color: var(--text); font-size: var(--fs-h2); margin: var(--sp-3) 0; }
+  h3 { color: var(--text); font-size: 1.15rem; line-height: 1.4; margin: 0 0 .75rem; }
+  p, ul, ol { color: var(--text-2); line-height: 1.7; }
+  ul, ol { padding-left: 1.25rem; }
+  li + li { margin-top: .35rem; }
+  .review { font-size: var(--fs-small); }
+  .jumps { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin: var(--sp-5) 0; font-size: var(--fs-small); }
+  .body section { margin-top: var(--sp-7); scroll-margin-top: 100px; }
+  details { padding: 1rem 0; border-top: 1px solid var(--border); }
+  summary { cursor: pointer; font-weight: 600; line-height: 1.6; color: var(--text); }
+  details p { margin: .6rem 0 0; }
+  .note { margin-top: var(--sp-7); border-left: 3px solid var(--data); background: var(--surface-2); padding: var(--sp-5); }
+  .note p { margin-bottom: 0; }
+  code { font-family: var(--ff-mono); font-size: .85em; color: var(--text); }
+</style>

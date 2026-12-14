@@ -21,6 +21,7 @@ on:
       - 'scripts/seo-dashboard.test.mjs'
       - 'scripts/seo-competitors.mjs'
       - 'scripts/seo-competitors.test.mjs'
+      - 'scripts/usecase-guides.test.mjs'
       - 'scripts/lib/**'
       - '.github/workflows/deploy-frontend.yml'
 
