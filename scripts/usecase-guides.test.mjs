@@ -5,11 +5,11 @@ import { guides } from '../src/data/usecase-guides.ts';
 const strip = (s) => s.replace(/<[^>]+>/g, '');
 const texts = (g) => [g.intro, ...g.sections.flatMap((s) => s.blocks.flatMap((b) => b.p ? [b.p] : b.ul ?? b.ol)), ...g.faqs.map((f) => f.a)];
 // Venmo and Reddit add depth to pages that keep other content, so they need fewer FAQs and words.
-const ADDON = new Set(['venmo', 'reddit']);
-const OFFICIAL = /^https:\/\/(help\.instagram\.com|support\.tiktok\.com|www\.tiktok\.com\/support|help\.venmo\.com|support\.google\.com\/(youtube|accounts))\//;
+const ADDON = new Set(['venmo', 'reddit', 'spotify']);
+const OFFICIAL = /^https:\/\/(help\.instagram\.com|support\.tiktok\.com|www\.tiktok\.com\/support|help\.venmo\.com|support\.google\.com\/(youtube|accounts)|support\.spotify\.com)\//;
 
-test('covers instagram, tiktok, youtube, venmo and reddit', () => {
-  assert.deepEqual(guides.map((g) => g.slug).sort(), ['instagram', 'reddit', 'tiktok', 'venmo', 'youtube']);
+test('covers instagram, tiktok, youtube, venmo, reddit and spotify', () => {
+  assert.deepEqual(guides.map((g) => g.slug).sort(), ['instagram', 'reddit', 'spotify', 'tiktok', 'venmo', 'youtube']);
 });
 
 test('each guide has depth, unique ids and a real FAQ', () => {
@@ -78,4 +78,20 @@ test('reddit guide cites no unverified platform facts and refuses evasion', () =
   assert.doesNotMatch(all, /reddit (requires|asks for|sends) (an?|your|the) /i);
   assert.match(all, /evade a ban/i);
   assert.match(all, /alias/i);
+});
+
+test('spotify guide quotes its sources, is safety-first and refuses trial abuse', () => {
+  const g = guides.find((x) => x.slug === 'spotify');
+  const all = texts(g).map(strip).join(' ');
+  assert.equal(g.sources.length, 3);
+  assert.ok(g.sources.every((s) => s.url.startsWith('https://support.spotify.com/')));
+  assert.match(all, /“You need access to the email address associated with your Spotify account to open the password reset link we email you\.”/);
+  assert.match(all, /“For security, we sometimes ask you to verify your email address\.”/);
+  assert.match(all, /bad idea/i);
+  assert.match(all, /alias/i);
+  assert.match(all, /family plan/i);
+  assert.match(all, /against Spotify’s terms/i);
+  assert.doesNotMatch(all, /unlimited (free )?trials|bypass|evade/i);
+  const words = all.split(/\s+/).length;
+  assert.ok(words >= 500 && words <= 900, `spotify: ${words} words`);
 });

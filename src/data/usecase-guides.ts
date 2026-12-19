@@ -1,4 +1,4 @@
-// Long-form guidance for the Instagram, TikTok, YouTube, Venmo and Reddit use-case pages.
+// Long-form guidance for the Instagram, TikTok, YouTube, Venmo, Reddit and Spotify use-case pages.
 //
 // Rules for editing this file:
 // - A platform behaviour (email required, phone alternative, code sent, change-email rules,
@@ -12,7 +12,7 @@ export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] }
 export type GuideFaq = { q: string; a: string };
 export type GuideSource = { title: string; url: string; fact: string };
 export type UseCaseGuide = {
-  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit';
+  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify';
   heading: string;
   description: string;
   reviewed: string;
@@ -438,6 +438,87 @@ export const guides: UseCaseGuide[] = [
       'Whether Reddit requires an email address at signup',
       'Reddit’s exact steps for verifying or changing the email on an account',
       'Reddit’s current rules wording on multiple accounts and vote manipulation',
+    ],
+  },
+  {
+    slug: 'spotify',
+    heading: 'Temp mail for Spotify: fine for a free-tier try, wrong for Premium',
+    description:
+      'Temp mail for Spotify: is it safe? See what Spotify uses your email for, why a 10-minute inbox is a poor fit for Premium or a family plan, and how to change the email later.',
+    reviewed: '2026-12-19',
+    intro:
+      'A temporary inbox can be enough to look around the free tier of Spotify, but it is a bad idea for a paid Premium or family account. Spotify uses your email to sign you in, reset a forgotten password and verify the account, and an expired inbox cannot do any of those jobs later. This guide separates what Spotify says from what we infer.',
+    sections: [
+      {
+        id: 'spotify-uses',
+        heading: 'What Spotify uses your email for',
+        blocks: [
+          { ul: [
+            '<strong>Login:</strong> Spotify lets you sign in with email, phone, Apple or Google, so the address matters most if you chose email.',
+            '<strong>Password reset:</strong> Spotify’s <a href="https://support.spotify.com/us/article/reset-password/">password reset help</a> says: “You need access to the email address associated with your Spotify account to open the password reset link we email you.”',
+            '<strong>Verification:</strong> Spotify’s <a href="https://support.spotify.com/us/article/verify-email-address/">email verification page</a> says: “For security, we sometimes ask you to verify your email address.” It then sends “a verification link to the email address registered to your Spotify account.”',
+            '<strong>Receipts and account recovery:</strong> a paid plan produces payment emails and billing notices. We did not find an official Spotify page we could read that spells out where receipts go, so treat this as the general pattern, not a quoted rule.',
+          ] },
+          { p: 'Spotify’s own sign-up page did not state whether sign-up itself requires email verification, so we do not claim either way.' },
+        ],
+      },
+      {
+        id: 'spotify-lose',
+        heading: 'What you lose when the temp inbox expires',
+        blocks: [
+          { p: 'When the timer on a temporary inbox runs out, the mailbox is gone for good. If your only route to a reset link is that address, Spotify’s help tells you the fallback when you cannot reach the old email: try to regain access to it, and if that fails, make a new account. A new account does not carry over playlists, followed artists or a subscription history.' },
+          { p: 'For a paid account the stakes are higher. Billing notices, plan changes and any family-plan invitations arrive by email, and a dead mailbox means you miss all of them while the charges continue. That is why we advise a real address for Premium and for a family plan, where one account owner is responsible for other people’s access.' },
+        ],
+      },
+      {
+        id: 'spotify-choose',
+        heading: 'Temp inbox, alias or real email: a quick decision table',
+        blocks: [
+          { ul: [
+            '<strong>Trying the free tier, with nothing saved that you mind losing:</strong> a temp inbox is acceptable. Expect to lose the account if you forget the password.',
+            '<strong>An account with playlists, followed artists or years of listening history:</strong> an alias that forwards to a mailbox you control, or your real email. You keep the reset route.',
+            '<strong>Paid Premium:</strong> real email, or a lasting alias you can still reply from. Receipts and billing notices need a mailbox that outlives the inbox.',
+            '<strong>Family plan owner:</strong> real email only. Other people’s access depends on this account.',
+            '<strong>Testing your own app’s signup email:</strong> a temp inbox is a good fit, and our <a href="/guides/testing-signup-emails/">signup-email testing guide</a> covers it.',
+          ] },
+        ],
+      },
+      {
+        id: 'spotify-change',
+        heading: 'How to change your Spotify email later',
+        blocks: [
+          { p: 'If you started with a temporary address and can still sign in, change it while the inbox still works. Spotify’s <a href="https://support.spotify.com/us/article/change-email-address/">change email address page</a> lists these steps for the web.' },
+          { ol: [
+            'Go to <strong>Edit personal info</strong>.',
+            'Under <strong>Email</strong>, enter your new email address.',
+            'Confirm your password.',
+            'Choose <strong>Save profile</strong>.',
+          ] },
+          { p: 'In the app, open your profile, go to settings, choose the Account section and tap your current email to edit it. The page does not say whether the new address must be verified afterwards, so check your new inbox and run a test password reset to prove the route works.' },
+        ],
+      },
+      {
+        id: 'spotify-terms',
+        heading: 'What we will not help with',
+        blocks: [
+          { p: 'We do not help anyone claim repeated free trials with throwaway addresses or run several accounts to get around trial limits. That is against Spotify’s terms, and our own terms prohibit misuse. A temp inbox is for keeping marketing and clutter out of your real mailbox, not for gaming a subscription.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Is temp mail safe to use for Spotify?', a: 'The inbox itself is not unsafe, but the account is at risk. Spotify sends password resets to the registered address, so when our timer ends you lose the way back in. Use it only for a free account you can afford to lose. We have not tested our domains with Spotify.' },
+      { q: 'Can I sign up for Spotify without my main email?', a: 'Yes, you have choices: an alias that forwards to your real mailbox, a separate permanent address, or signing in with Apple or Google, which Spotify’s login help lists as options. For anything paid, pick an address you will keep for years.' },
+      { q: 'Can I use temp mail for a Spotify Premium free trial?', a: 'We advise against it. A trial turns into a paid plan, and receipts and billing notices would go to an inbox that has vanished. Using many addresses to chain trials breaks Spotify’s terms, and we do not support it.' },
+    ],
+    sources: [
+      { title: 'Change your email address', url: 'https://support.spotify.com/us/article/change-email-address/', fact: 'Web steps: Edit personal info, enter new email, confirm password, Save profile; app route via settings, Account.' },
+      { title: 'Reset your password', url: 'https://support.spotify.com/us/article/reset-password/', fact: 'You need access to the email address associated with the account to open the emailed reset link; options if access is lost.' },
+      { title: 'Verify your email address', url: 'https://support.spotify.com/us/article/verify-email-address/', fact: 'Spotify sometimes asks you to verify your email for security; a link is sent to the registered address.' },
+    ],
+    unverified: [
+      'Whether Spotify accepts or blocks disposable email domains, including ours',
+      'Whether Spotify sign-up requires email verification (the sign-up page read did not say)',
+      'Where Premium receipts are sent and the exact free-trial eligibility rules (no readable official page found)',
     ],
   },
 ];
