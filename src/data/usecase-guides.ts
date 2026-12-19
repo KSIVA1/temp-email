@@ -1,4 +1,4 @@
-// Long-form guidance for the Instagram, TikTok and YouTube use-case pages.
+// Long-form guidance for the Instagram, TikTok, YouTube, Venmo and Reddit use-case pages.
 //
 // Rules for editing this file:
 // - A platform behaviour (email required, phone alternative, code sent, change-email rules,
@@ -12,7 +12,7 @@ export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] }
 export type GuideFaq = { q: string; a: string };
 export type GuideSource = { title: string; url: string; fact: string };
 export type UseCaseGuide = {
-  slug: 'instagram' | 'tiktok' | 'youtube';
+  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit';
   heading: string;
   description: string;
   reviewed: string;
@@ -277,6 +277,168 @@ export const guides: UseCaseGuide[] = [
       { title: 'Recover your Google Account', url: 'https://support.google.com/accounts/answer/7682439', fact: 'No limit on attempts, no phone support, recovery-info changes can take up to 7 days, new account listed as fallback.' },
     ],
     unverified: ['Whether Google or YouTube accepts or blocks InboxForNow domains (not stated on any page read)'],
+  },
+  {
+    slug: 'venmo',
+    heading: 'Temporary email for Venmo: why a payment account needs an inbox you keep',
+    description:
+      'Can you use temp mail for Venmo? Venmo is a regulated money app that verifies your email, phone and identity. See why a 10-minute inbox is a bad fit and how to switch to a lasting address.',
+    reviewed: '2026-12-19',
+    intro:
+      'A temporary inbox is a bad idea for a Venmo account that will ever hold or move money. Venmo asks you to verify an email address, a phone number and later possibly your identity, and the email is how security alerts, receipts and account notices reach you. An inbox that disappears takes that route with it.',
+    sections: [
+      {
+        id: 'venmo-requirements',
+        heading: 'What Venmo itself asks for',
+        blocks: [
+          { p: 'Venmo’s <a href="https://help.venmo.com/cs/articles/how-to-sign-up-for-a-personal-venmo-account-vhel211">sign-up instructions</a> list five steps. Step four reads: “Verify your phone number and email address.” Step five is to add and verify a bank account. So the email is one of several checks tied to a real person, a real phone and a real bank, not a throwaway field.' },
+          { p: 'Venmo’s <a href="https://help.venmo.com/cs/articles/signing-up-for-a-personal-account-faq-vhel187">sign-up FAQ</a> explains the reason: “Venmo is a regulated money transfer service, so there are times when we need to verify the identity of our users.” It also says: “Venmo is only accessible within the United States at this time.” Those checks are part of how a financial service protects you and itself, and we do not help anyone get around them.' },
+        ],
+      },
+      {
+        id: 'venmo-verify',
+        heading: 'How the email verification works',
+        blocks: [
+          { p: 'According to Venmo’s <a href="https://help.venmo.com/cs/articles/phone-and-email-verification-vhel283">phone and email verification</a> page, when you sign up or update your email Venmo sends a message to the address, and you must “click the link in the email to verify ownership of your email address.” Replying does not count: “Replying directly to the verification email will not verify your email address.”' },
+          { p: 'The same page says to search your inbox for Venmo and check spam or junk if the message is missing. A text-message code is a separate step that verifies your phone, so an email inbox cannot stand in for it.' },
+        ],
+      },
+      {
+        id: 'venmo-lose',
+        heading: 'What you lose when the inbox expires',
+        blocks: [
+          { ul: [
+            '<strong>Account recovery:</strong> a sign-in or verification message sent to an address nobody can read cannot be acted on. Our inbox is deleted when its timer ends and we cannot reopen it.',
+            '<strong>Security alerts:</strong> notices about changes to your account, or sign-ins you did not make, would go to a dead mailbox.',
+            '<strong>Receipts and records:</strong> payment confirmations are what you reach for when a payment is disputed, or at tax time, often months later.',
+            '<strong>Support follow-ups:</strong> replies from Venmo about a problem arrive on the email you gave.',
+          ] },
+          { p: 'None of this is a Venmo-specific rule we found written down. It is the plain consequence of attaching an account that holds money to a mailbox that vanishes.' },
+        ],
+      },
+      {
+        id: 'venmo-choose',
+        heading: 'Temp inbox, alias or real email: a quick decision table',
+        blocks: [
+          { ul: [
+            '<strong>Reading a Venmo newsletter, promotion or blog before deciding:</strong> a temporary inbox is fine. Nothing is at stake if it expires.',
+            '<strong>Checking how a payment-app signup email looks for your own product test:</strong> a temporary inbox is fine, and our <a href="/guides/testing-signup-emails/">signup-email testing guide</a> covers it.',
+            '<strong>A Venmo account you will actually use:</strong> use a real mailbox you control for years. An alias that forwards to that mailbox is acceptable only if you can still receive and reply from it.',
+            '<strong>Anything tied to a bank account, card or identity check:</strong> real email only, never a temporary inbox.',
+          ] },
+        ],
+      },
+      {
+        id: 'venmo-switch',
+        heading: 'Moving to a permanent email later',
+        blocks: [
+          { p: 'If you already started with a temporary address and can still sign in, act while the inbox still exists or, better, before you need it.' },
+          { ol: [
+            'Sign in to Venmo on the web and open <code>venmo.com/identity/verify_email_addresses</code>, the page Venmo’s verification help names for adding an address.',
+            'Enter the permanent address and choose <strong>Verify</strong>. Venmo says it will send a new email with a verification link to the address you entered.',
+            'Open that email in your real mailbox and click the link. Venmo says that helps you “add and verify an additional email address from the web.”',
+            'Check Venmo’s own settings and help to confirm the new address is the one used for account messages before you let the temporary inbox lapse.',
+          ] },
+          { p: 'If you can no longer sign in, use Venmo’s own account-access and support routes. Do not create a second account to work around a lockout or a failed identity check.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can you use a temporary email for Venmo?', a: 'You can type an InboxForNow address into a form, but we recommend against it for any account that holds money. Venmo verifies your email, phone and sometimes identity, and a mailbox that expires cannot receive security alerts, receipts or recovery messages. We have not tested our domains with Venmo.' },
+      { q: 'Does Venmo require email verification?', a: 'Venmo’s sign-up steps include “Verify your phone number and email address.” Verifying the email means clicking a link Venmo sends. Replying to that message does not verify the address.' },
+      { q: 'What if I already signed up for Venmo with a temp email?', a: 'If you can still sign in, add and verify a permanent address from the web verification page while you can, and check Venmo’s settings. If you are locked out, go through Venmo’s own support. We cannot recover an expired inbox.' },
+    ],
+    sources: [
+      { title: 'How to sign up for a personal Venmo account', url: 'https://help.venmo.com/cs/articles/how-to-sign-up-for-a-personal-venmo-account-vhel211', fact: 'Steps include “Verify your phone number and email address” and adding and verifying a bank account.' },
+      { title: 'Signing up for a personal account FAQ', url: 'https://help.venmo.com/cs/articles/signing-up-for-a-personal-account-faq-vhel187', fact: 'Venmo is a regulated money transfer service that may need to verify identity; only accessible within the United States.' },
+      { title: 'Phone and email verification', url: 'https://help.venmo.com/cs/articles/phone-and-email-verification-vhel283', fact: 'A verification link is emailed on sign-up or change; replying does not verify; an additional email can be added and verified from the web.' },
+    ],
+    unverified: [
+      'Whether Venmo accepts or blocks disposable email domains, including ours',
+    ],
+  },
+  {
+    slug: 'reddit',
+    heading: 'Temp mail for Reddit: what an email does for an account you want to keep',
+    description:
+      'Thinking of temp mail for Reddit? An email on a Reddit account typically handles verification, password resets and notices. See where a 10-minute inbox is fine and where you risk losing the account.',
+    reviewed: '2026-12-19',
+    intro:
+      'On most websites, including social ones like Reddit, the email on an account is what you use to verify it, reset a forgotten password and receive notifications. A temporary inbox that expires after ten minutes can receive the first message, but it cannot do any of the later jobs, so it only suits an account you are happy to lose.',
+    sections: [
+      {
+        id: 'reddit-role',
+        heading: 'What an email does on an account like Reddit’s',
+        blocks: [
+          { ul: [
+            '<strong>Verification:</strong> a link or code that confirms the address is yours, which some features of a site can depend on.',
+            '<strong>Password reset:</strong> the usual way back into an account when you forget the password, and often the only way.',
+            '<strong>Notifications:</strong> replies, messages and security notices if you leave them switched on.',
+          ] },
+          { p: 'These are general patterns, not a statement of Reddit’s exact settings. This guide does not state what Reddit requires at signup or exactly how its email options work, because we have not confirmed those details against Reddit’s official help pages. Check Reddit’s Help Center for the current rules before you rely on anything here.' },
+        ],
+      },
+      {
+        id: 'reddit-risk',
+        heading: 'The risk: losing the account with the inbox',
+        blocks: [
+          { p: 'If your only recovery route is an address that no longer exists, a forgotten password or a lost login becomes a lost account. Karma you built, saved posts, community memberships and any moderator role go with it, and there is no one on our side who can reopen an expired inbox or its messages.' },
+          { p: 'That risk grows with the account’s value to you. A profile you opened to read one thread is cheap to lose. A profile with years of comments, or one that moderates a community other people rely on, is not.' },
+        ],
+      },
+      {
+        id: 'reddit-choose',
+        heading: 'Temp inbox, alias or real email: a quick decision table',
+        blocks: [
+          { ul: [
+            '<strong>Browsing, or trying a service that wants an address for a single link:</strong> a temporary inbox is fine.',
+            '<strong>A short-lived test account for your own project that you will delete:</strong> a temporary inbox is reasonable. Delete the account when you finish.',
+            '<strong>An account you will post from for months:</strong> use an alias that forwards to a mailbox you control, so you can change the forwarding target without touching the account.',
+            '<strong>An account with a history, a community role or a username you care about:</strong> use your real mailbox, with a strong password and a second sign-in step if Reddit offers one.',
+          ] },
+        ],
+      },
+      {
+        id: 'reddit-steps',
+        heading: 'Step by step: starting with an inbox you can lose',
+        blocks: [
+          { ol: [
+            'Decide first whether this account matters. If it might, stop here and use a lasting address.',
+            'Open an inbox here and extend the timer before you begin so you are not racing it. It can run up to 24 hours.',
+            'Complete the signup in another tab, copying the address rather than retyping it.',
+            'Finish any verification as soon as the message lands, then save your login details in a password manager.',
+            'Treat the address as temporary and move to a lasting one before you invest time in the account.',
+          ] },
+        ],
+      },
+      {
+        id: 'reddit-move',
+        heading: 'Moving to a permanent email later',
+        blocks: [
+          { p: 'Change the address while the temporary inbox still works, so any message sent to the old address can still be read. Open your Reddit account settings and look for the email option, add the permanent address, then complete any verification step that follows. Reddit’s own help pages describe the exact steps, which we have not checked here, so follow those rather than this summary.' },
+          { p: 'Once the new address is confirmed, send yourself a test password-reset message to prove it works before the temporary inbox expires.' },
+        ],
+      },
+      {
+        id: 'reddit-rules',
+        heading: 'What we will not help with',
+        blocks: [
+          { p: 'We do not support creating extra accounts to push votes, evade a ban or sidestep a restriction on an earlier account. Reddit’s own rules are the authority on what is allowed there, and our terms prohibit misuse. A throwaway address is for protecting your inbox from clutter, not for gaming a community.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I use temp mail for Reddit?', a: 'You can try an InboxForNow address for an account you do not mind losing. We have not tested our domains with Reddit, and an expired inbox cannot receive a password reset, so avoid it for any account with history or a community role.' },
+      { q: 'What happens to my Reddit account if the temp inbox expires?', a: 'The account may keep existing, but a forgotten password could leave you with no way back in, because the reset message would go to a mailbox nobody can open. Add a permanent address while the temporary one still works.' },
+      { q: 'Is it okay to make several Reddit accounts with temp mail?', a: 'Not to manipulate votes, dodge a ban or get around a restriction. Our terms prohibit that kind of misuse, Reddit’s own rules govern what is allowed on its platform, and we do not help with it.' },
+    ],
+    sources: [],
+    unverified: [
+      'Whether Reddit accepts or blocks disposable email domains, including ours',
+      'Whether Reddit requires an email address at signup',
+      'Reddit’s exact steps for verifying or changing the email on an account',
+      'Reddit’s current rules wording on multiple accounts and vote manipulation',
+    ],
   },
 ];
 

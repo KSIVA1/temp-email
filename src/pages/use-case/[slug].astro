@@ -37,6 +37,8 @@ const guideOnly = ['venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(pla
 const PortfolioPromotion = guideOnly ? (await import('~/components/PortfolioPromotion.astro')).default : null;
 
 const guide = guideMap[platform.slug];
+// Venmo and Reddit guides add depth; Reddit keeps the generic how-it-works and FAQ blocks, Venmo has its own guide.
+const replacesGeneric = !!guide && !['venmo', 'reddit'].includes(platform.slug);
 const title = `Temporary Email for ${platform.name} — Limits & Guidance`;
 const description = guide
   ? guide.description
@@ -143,8 +145,8 @@ const sub = 'Use this receive-only inbox for permitted one-time messages. Platfo
         </div>
       </section>}
 
-      {platform.slug === 'discord' ? <DiscordVerificationGuide /> : !guide && !['github', 'chatgpt', 'venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(platform.slug) && <UseCaseHowItWorks platform={platform} />}
-      {!guide && !['github', 'chatgpt', 'venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(platform.slug) && <UseCaseFAQs platform={platform} />}
+      {platform.slug === 'discord' ? <DiscordVerificationGuide /> : !replacesGeneric && !['github', 'chatgpt', 'venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(platform.slug) && <UseCaseHowItWorks platform={platform} />}
+      {!replacesGeneric && !['github', 'chatgpt', 'venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(platform.slug) && <UseCaseFAQs platform={platform} />}
       <UseCaseRelated platform={platform} />
       {PortfolioPromotion && <PortfolioPromotion category="usecase-guide" />}
 
