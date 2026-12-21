@@ -1,18 +1,20 @@
-// Long-form guidance for the Instagram, TikTok, YouTube, Venmo, Reddit and Spotify use-case pages.
+// Long-form guidance for the Instagram, TikTok, YouTube, Venmo, Reddit, Spotify, Amazon, X (Twitter) and Steam use-case pages.
 //
 // Rules for editing this file:
 // - A platform behaviour (email required, phone alternative, code sent, change-email rules,
 //   disposable-domain blocking) may only be stated if it comes from an official help page that
 //   was actually read, and that page must be listed in `sources` and linked inline.
-// - No official page read so far says whether Instagram, TikTok or Google accept or block
-//   disposable domains, so none of the guides make that claim; they list it under `unverified`.
+// - No official page read so far says whether any platform accepts or blocks disposable
+//   domains, so none of the guides make that claim; they list it under `unverified`.
+// - Reddit and X (Twitter) have `sources: []` because their official help pages were not readable;
+//   those guides state only general patterns and list what is unverified.
 // - Inline HTML is limited to <a>, <strong> and <code>; it is rendered with set:html.
 export type GuideBlock = { p: string } | { ul: string[] } | { ol: string[] };
 export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] };
 export type GuideFaq = { q: string; a: string };
 export type GuideSource = { title: string; url: string; fact: string };
 export type UseCaseGuide = {
-  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify';
+  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam';
   heading: string;
   description: string;
   reviewed: string;
@@ -519,6 +521,341 @@ export const guides: UseCaseGuide[] = [
       'Whether Spotify accepts or blocks disposable email domains, including ours',
       'Whether Spotify sign-up requires email verification (the sign-up page read did not say)',
       'Where Premium receipts are sent and the exact free-trial eligibility rules (no readable official page found)',
+    ],
+  },
+  {
+    slug: 'amazon',
+    heading: 'Temp mail for Amazon: fine for reading one message, wrong for an account that orders',
+    description:
+      'Temp mail for Amazon: is it safe? See what a disposable address can and cannot do for orders, two-step verification and account recovery, with steps and a checklist for before it expires.',
+    reviewed: '2026-12-21',
+    intro:
+      'A temporary inbox can receive one message from Amazon while you look around, but it is a poor home for an account that places orders. Orders, returns, invoices and account recovery all carry on after a ten-minute inbox is gone, and Amazon’s own recovery steps begin with the phone number or email on the account. This guide separates what Amazon’s help pages say from what we infer.',
+    sections: [
+      {
+        id: 'amazon-uses',
+        heading: 'What Amazon uses your account email for',
+        blocks: [
+          { ul: [
+            '<strong>Editing the address:</strong> Amazon’s <a href="https://digprjsurvey.amazon.com/csad/help/node/GSD587LKW72HKU2V">support options page</a> says that from Your Account you can “access all your personal information and order details,” and that <strong>Login &amp; security</strong> is where you go “To edit your name, email, mobile number, or password.”',
+            '<strong>Orders and returns:</strong> the same page says Your Orders is where you can “Access, edit, or cancel orders.” “Track a package.” “Start a return or replacement process.” and “Access an invoice.” Your Returns is where you can “check your returns and refund status.”',
+            '<strong>Account recovery:</strong> Amazon’s <a href="https://digprjsurvey.amazon.com/csad/help/node/GU3SL3GTHLHPDQ2H">recovery page for failed two-step verification</a> tells you to enter “the phone number or email associated to your account” and then follow the on-screen steps.',
+          ] },
+          { p: 'None of the pages we read says which emails Amazon sends for orders, shipping or receipts, or where they go, so this guide makes no claim about them.' },
+        ],
+      },
+      {
+        id: 'amazon-risk',
+        heading: 'Where a temporary inbox is fine and where it is risky',
+        blocks: [
+          { ul: [
+            '<strong>Fine: testing the emails your own store or app sends.</strong> A receive-only inbox suits that job, and our <a href="/guides/testing-signup-emails/">signup-email testing guide</a> shows how.',
+            '<strong>Fine: a single look at one message you will never need again.</strong> Nothing depends on the address afterwards, so it does not matter that it vanishes.',
+            '<strong>Risky: an account you will order from.</strong> Order history, returns and invoices sit under the account in Your Orders, and the email on file is one of the two identifiers Amazon’s recovery page asks for.',
+            '<strong>Risky: two-step verification.</strong> Amazon’s recovery page says that to protect your account it cannot change your two-step settings until your identity is verified. Our reading is that an inbox that no longer exists gives you nothing to verify with.',
+            '<strong>Risky: payment details.</strong> Amazon lists a Payments area “To manage your payment methods and access your transactions.” Do not tie payment methods to an account whose email you may lose.',
+          ] },
+        ],
+      },
+      {
+        id: 'amazon-steps',
+        heading: 'Step by step: a throwaway look at Amazon with an InboxForNow address',
+        blocks: [
+          { ol: [
+            'Ask whether you will order, return or recover anything with this account. If you might, stop here and use an address you keep.',
+            'Open the inbox on our <a href="/">home page</a>. A new inbox lasts 10 minutes, so press <strong>+ 24 hours</strong> before you start. The remaining time can never be set above 24 hours.',
+            'Copy the address with the Copy button and paste it into Amazon’s form. Keep the tab open: it reconnects to the same inbox after a reload, but <strong>New address</strong> replaces it with a different one.',
+            'Wait for the message. Our inbox highlights a code on the message row when it detects one, but read the message itself before you trust the highlight, and delivery has no fixed arrival time.',
+            'If nothing comes, run through the <a href="/guides/email-not-arriving/">missing-email checklist</a> before you request another message.',
+            'Right away, sign in to Amazon, open <strong>Your Account</strong> and choose <strong>Login &amp; security</strong>, the area Amazon’s help names for editing your email, and put in an address you keep. Amazon decides what verification that needs.',
+            'Press <strong>Delete now</strong> once the permanent address is saved, or simply let the timer run out.',
+          ] },
+        ],
+      },
+      {
+        id: 'amazon-lifetime',
+        heading: 'How long the inbox lives, and why Amazon outlasts it',
+        blocks: [
+          { p: 'A new InboxForNow inbox starts with 10 minutes. While it is live you can add 10 minutes, 1 hour or 24 hours, and the time left never goes above 24 hours. When the timer ends access stops, and a cleanup that runs every 5 minutes hard-deletes the inbox and its messages. There is no archive, and an expired inbox cannot be extended or restored.' },
+          { p: 'Mail sent to an expired address is rejected as “Inbox not found or expired,” so anything Amazon sends later is lost. Compare that with the jobs Amazon’s page puts under Your Orders and Your Returns: tracking, returns, replacements and invoices. We expect those to come up days or weeks after a purchase, which is our inference rather than an Amazon rule, and even our 24-hour ceiling is short next to that.' },
+        ],
+      },
+      {
+        id: 'amazon-before',
+        heading: 'Before the address expires: a checklist',
+        blocks: [
+          { ul: [
+            '<strong>Swap the email.</strong> Use Login &amp; security to replace the temporary address with one you keep, while you can still read mail sent to the old one.',
+            '<strong>Confirm you can reach your orders.</strong> Amazon’s page puts order tracking, returns and invoices under Your Orders, so check that you can open that area after signing in.',
+            '<strong>Check your backup route.</strong> Amazon’s recovery page says to “try to sign in with a registered backup method or from a trusted device” before you start recovery, so make sure you have one.',
+            '<strong>Copy what you need.</strong> Our inbox drops attachments and keeps nothing after expiry, so note any order number or invoice details you want in your own records.',
+            '<strong>Delete the inbox</strong> when you are done, rather than leaving a live address attached to nothing.',
+          ] },
+        ],
+      },
+      {
+        id: 'amazon-recovery',
+        heading: 'If you are already locked out',
+        blocks: [
+          { p: 'We cannot reopen an expired address, and a new inbox here does not receive mail sent to the old one. Amazon’s recovery page says: “To regain access to your account, you’ll need to verify your identity by signing in.” For two-step problems the page lists these steps.' },
+          { ol: [
+            'Select <strong>Sign in with Amazon</strong> and enter the phone number or email associated with your account.',
+            'Enter your Amazon password. The page says you can also use passkeys or sign-in with a code.',
+            'When the two-step code screen appears, select <strong>Didn’t Receive the Code</strong>.',
+            'Select <strong>Two-Step Verification Account Recovery</strong> and “Follow the on-screen instructions to complete the verification process to be able to sign in.”',
+          ] },
+          { p: 'Do not open a second Amazon account to get around a lockout. A second account is a different account and does not give you back the first one.' },
+        ],
+      },
+      {
+        id: 'amazon-terms',
+        heading: 'What we will not help with',
+        blocks: [
+          { p: 'We do not help anyone create accounts to sidestep an Amazon restriction or to post fake reviews. Amazon’s own rules decide what is allowed there and we have not quoted them here. Our terms rule out ban evasion and signing up where a platform explicitly prohibits disposable email, and a throwaway address is for keeping clutter out of your inbox, not for gaming a retailer.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Is temp mail safe to use for Amazon?', a: 'The inbox itself is not unsafe, but an Amazon account tied to it is at risk. Amazon’s recovery page asks for the phone number or email on the account, and an expired inbox cannot take part in that. Use it only for a one-off look, never for an account that orders. We have not tested our domains with Amazon.' },
+      { q: 'Can a temporary email handle Amazon two-step verification?', a: 'No. Our inbox is receive-only and cannot stand in for a registered backup method or a trusted device, which Amazon’s recovery page says to try first. We have not confirmed which two-step methods Amazon offers, so we do not list them here.' },
+      { q: 'What happens to my Amazon orders if the inbox expires?', a: 'Amazon’s help places order tracking, returns and invoices under Your Orders in the account, not in the mailbox. You can still sign in with the method you used, but messages sent to the dead address are lost and cannot be recovered by us.' },
+      { q: 'How long will an InboxForNow address keep working for Amazon?', a: 'It starts at 10 minutes. You can extend by 10 minutes, 1 hour or 24 hours while it is live, up to 24 hours remaining, and then it is deleted. That is far shorter than the life of an Amazon account.' },
+      { q: 'How do I change the email on my Amazon account?', a: 'Amazon’s help says Login & security under Your Account is where you edit your email, name, mobile number or password. Do it while you can still read the old inbox, then follow whatever verification Amazon asks for.' },
+    ],
+    sources: [
+      { title: 'Support Options and Customer Service', url: 'https://digprjsurvey.amazon.com/csad/help/node/GSD587LKW72HKU2V', fact: 'Your Orders covers access, tracking, returns and invoices; Login & security is where you edit name, email, mobile number or password; Payments manages payment methods.' },
+      { title: 'Recover Your Account after Two-Step Verification Fails', url: 'https://digprjsurvey.amazon.com/csad/help/node/GU3SL3GTHLHPDQ2H', fact: 'Try a registered backup method or trusted device first; recovery requires verifying your identity; steps from the sign-in screen.' },
+    ],
+    unverified: [
+      'Whether Amazon accepts or blocks disposable email domains, including ours',
+      'Which emails Amazon sends for orders, shipping and returns, and where it sends them',
+      'Which two-step verification methods Amazon offers (the help page that lists them had no readable text)',
+      'Amazon’s exact rules on multiple accounts and reviews',
+    ],
+  },
+  {
+    slug: 'twitter',
+    heading: 'Temp mail for X (Twitter): what an email does for an account you want to keep',
+    description:
+      'Temp mail for X (formerly Twitter): see what an email address typically does on a social account, where a 10-minute inbox is fine, and where it puts the account at risk.',
+    reviewed: '2026-12-21',
+    intro:
+      'On a social network such as X, formerly Twitter, the email on an account usually does three jobs: it confirms the address is yours, it is a route back in after a forgotten password, and it carries notices. A temporary inbox can catch the first message, but it cannot do the later jobs once it expires, so it suits only an account you would not miss. This guide describes those general patterns and makes no claim about X’s own rules.',
+    sections: [
+      {
+        id: 'twitter-role',
+        heading: 'What an email address does on an account like this',
+        blocks: [
+          { ul: [
+            '<strong>Confirmation:</strong> a code or link that shows the address is really yours, which some features of a site can depend on.',
+            '<strong>Recovery:</strong> the usual way back into an account after a forgotten password or a lost device, and often the only way.',
+            '<strong>Notices:</strong> alerts about sign-ins, changes and messages, if you leave them switched on.',
+          ] },
+          { p: 'These are general patterns, not a statement of X’s settings. We have not confirmed X’s signup requirements, which verification it uses, or exactly how its email options work, because we have not checked those details against X’s official help pages. Read X’s Help Center for the current rules before you rely on anything here.' },
+        ],
+      },
+      {
+        id: 'twitter-fit',
+        heading: 'What a disposable address is fine for, and what it is risky for',
+        blocks: [
+          { ul: [
+            '<strong>Fine: a message you read once.</strong> A confirmation code or link you use within minutes, on an account you are prepared to abandon.',
+            '<strong>Fine: checking how your own app’s email looks.</strong> Our inbox renders sanitized HTML with external images blocked, which is enough to review a message you control.',
+            '<strong>Risky: account recovery.</strong> A reset message sent to a deleted inbox is lost, and nobody can resend it for you.',
+            '<strong>Risky: a second sign-in step.</strong> Platforms differ on whether email, a phone number or an authenticator app supplies that step, and we have not confirmed which X uses. A receive-only inbox can only ever stand in for the email kind.',
+            '<strong>Risky: anything with a payment attached.</strong> If a platform sells a paid tier, receipts and billing notices would go to the address on file, and a dead mailbox misses them while charges continue. We have not confirmed what X sells or where it sends receipts.',
+          ] },
+        ],
+      },
+      {
+        id: 'twitter-risk',
+        heading: 'The risk: losing a handle with the inbox',
+        blocks: [
+          { p: 'If the only way back into an account is an address that no longer exists, a forgotten password or a new phone can end in a lost account. Followers, saved posts, direct messages and a handle that other people link to go with it, and nobody on our side can reopen an expired inbox or read its messages.' },
+          { p: 'The cost rises with the account’s value to you. A profile opened to read one thread costs little to lose. A profile you use for work, a community or a creator audience costs a great deal, and a lost handle is hard to explain to the people who follow it.' },
+        ],
+      },
+      {
+        id: 'twitter-choose',
+        heading: 'Temp inbox, alias or real email: a quick decision table',
+        blocks: [
+          { ul: [
+            '<strong>Reading a link that wants an address first, with nothing to save:</strong> a temporary inbox is fine.',
+            '<strong>A test account for an app or integration you are building:</strong> a temporary inbox is a good fit, and our <a href="/guides/testing-signup-emails/">signup-email testing guide</a> covers the checks.',
+            '<strong>A personal account you will use for months:</strong> an alias that forwards to a mailbox you control lets you change the destination later without touching the account.',
+            '<strong>A work, brand or community account:</strong> your real mailbox, with a strong password and any second sign-in step the platform offers.',
+          ] },
+        ],
+      },
+      {
+        id: 'twitter-lifetime',
+        heading: 'How long the inbox lives, and why that matters for a social signup',
+        blocks: [
+          { p: 'A new InboxForNow inbox lasts 10 minutes. While it is live you can add 10 minutes, 1 hour or 24 hours, and the time left never exceeds 24 hours. When it ends, access stops and the inbox and its messages are hard-deleted by a cleanup that runs every 5 minutes. It cannot be restored.' },
+          { p: 'Verification messages have no fixed arrival time, so a short timer is a real risk during a signup. Extend before you begin, not after the message is late. A signup is also only the start of an account’s life, and an inbox measured in minutes or hours cannot cover the password resets and notices that come later.' },
+        ],
+      },
+      {
+        id: 'twitter-steps',
+        heading: 'Step by step: starting with an inbox you can lose',
+        blocks: [
+          { ol: [
+            'Decide whether you would miss this account. If so, use a lasting address from the start.',
+            'Press <strong>+ 24 hours</strong> on the inbox further down this page so the timer is not racing the form.',
+            'Copy the address with the Copy button and paste it into the signup, in another tab.',
+            'Open the message as soon as it lands, enter the code or follow the link, and save your login in a password manager.',
+            'If nothing arrives, use the <a href="/guides/email-not-arriving/">missing-email checklist</a> before asking for another message.',
+            'Plan the move to a lasting address now, before you spend time building the account.',
+          ] },
+        ],
+      },
+      {
+        id: 'twitter-move',
+        heading: 'Before the inbox expires: moving to a permanent email',
+        blocks: [
+          { ul: [
+            '<strong>Change the address while the old one works.</strong> Open the account settings, find the email option, add the lasting address and finish any verification step. X’s help pages hold the exact steps and we have not checked them, so follow those.',
+            '<strong>Prove the new route.</strong> Request a password reset and confirm the message reaches the lasting address.',
+            '<strong>Add a second sign-in step</strong> if the platform offers one, and note that an email inbox cannot supply a phone or authenticator code.',
+            '<strong>Delete the temporary inbox</strong> with <strong>Delete now</strong> once the change is confirmed.',
+          ] },
+        ],
+      },
+      {
+        id: 'twitter-rules',
+        heading: 'What we will not help with',
+        blocks: [
+          { p: 'We do not support using throwaway addresses to run spam or bot accounts, harass people, or get back onto a platform after a suspension. X’s own rules govern what is allowed there, and our terms prohibit ban evasion and abuse. A temporary address is for keeping clutter out of your inbox, not for manipulating a network.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I use temp mail to sign up for X (Twitter)?', a: 'You can try an InboxForNow address for an account you would not mind losing. We have not tested our domains with X, and an expired inbox cannot receive a password reset, so avoid it for any account with followers, messages or a handle you care about.' },
+      { q: 'What happens to an X account if its temporary inbox expires?', a: 'The account may keep existing, but a forgotten password could leave you with no route back in, because the reset message would go to a mailbox nobody can open. Add a lasting address while the temporary one still works.' },
+      { q: 'Does X block temporary email addresses?', a: 'We do not know. We have not confirmed X’s position on disposable domains from an official page and we have not tested ours, so we make no claim either way. A site that rejects an address does not guarantee a new one on the same domain will fare differently.' },
+      { q: 'Can an email inbox handle two-factor sign-in for X?', a: 'Only if the platform uses email for that step, and we have not confirmed that X does. A receive-only inbox cannot produce a phone or authenticator code, and if it expires the email route disappears with it. Check X’s Help Center for the methods it offers.' },
+      { q: 'Is it okay to make several X accounts with temp mail?', a: 'Not to spam, run bots, harass people or return after a suspension. Our terms prohibit that kind of misuse, X’s own rules govern what is allowed on its platform, and we do not help with it.' },
+      { q: 'How long does an InboxForNow address last for a social signup?', a: 'It starts at 10 minutes. You can add 10 minutes, 1 hour or 24 hours while it is live, up to 24 hours remaining, and then it is deleted for good. Extend before you begin the signup.' },
+    ],
+    sources: [],
+    unverified: [
+      'Whether X accepts or blocks disposable email domains, including ours',
+      'Whether X requires an email address, a phone number or either at signup',
+      'X’s exact steps for confirming or changing the email on an account',
+      'X’s current rules wording on multiple accounts, automation and suspensions',
+    ],
+  },
+  {
+    slug: 'steam',
+    heading: 'Temp mail for Steam: Steam Guard sends its codes to the address you register',
+    description:
+      'Temp mail for Steam: is it safe? Steam Guard emails go to your registered address, so an expired inbox can lock you out. See the steps, timing and a checklist for before it expires.',
+    reviewed: '2026-12-21',
+    intro:
+      'Steam sends its Steam Guard codes to the email address registered on the account, and Steam’s own help warns that a password “can be reset with access to your email account.” A ten-minute temporary inbox therefore suits almost nothing you would want to keep on Steam, because a game library, purchases and items all outlive the inbox. This guide quotes Steam’s help pages and marks where we are inferring.',
+    sections: [
+      {
+        id: 'steam-role',
+        heading: 'What Steam does with your email',
+        blocks: [
+          { ul: [
+            '<strong>Sends Steam Guard codes:</strong> Steam’s <a href="https://help.steampowered.com/en/wizard/HelpWithSteamGuardCode">code help page</a> says “Steam Guard emails are sent to the last email address registered for your Steam account.”',
+            '<strong>Asks for a code on new devices:</strong> Steam’s <a href="https://help.steampowered.com/en/faqs/view/06B0-26E6-2CF8-254C">Steam Guard FAQ</a> says that when Steam Guard is enabled “you’ll need to provide a special code to login from an unrecognized device.”',
+            '<strong>Turns Guard on by default:</strong> the FAQ says Steam Guard “is enabled by default on your Steam account if your email is verified and you have restarted Steam twice on your computer since verifying your email.”',
+            '<strong>Resets passwords:</strong> the FAQ says a password “can be reset with access to your email account.”',
+          ] },
+          { p: 'Steam puts the dependence plainly: “Steam Guard protects your Steam account by requiring access to your verified email account. This second layer of security depends on your email account also being secure.”' },
+        ],
+      },
+      {
+        id: 'steam-risk',
+        heading: 'What goes wrong when a temporary inbox expires',
+        blocks: [
+          { p: 'Once the inbox is deleted, Steam’s emails to that address are rejected. Sign in from a new computer and Steam asks for a code you can no longer receive. The FAQ also says that deauthorizing a device means “a Steam Guard code will be required” the next time it logs in, and that programs which clear internet history or block cookies can make Steam treat the same device as new again and again.' },
+          { p: 'The recovery route has the same dependency. Steam’s <a href="https://help.steampowered.com/en/wizard/HelpWithLoginInfo?issueid=409&reset=2">account-email help</a> opens by asking you to “Enter your account name, previous email address or phone number.” An address that has been deleted is not something we can reopen, and a new inbox here is a different mailbox.' },
+        ],
+      },
+      {
+        id: 'steam-choose',
+        heading: 'Temp inbox, real email or phone app: a quick decision table',
+        blocks: [
+          { ul: [
+            '<strong>Testing emails that your own game or launcher sends:</strong> a temporary inbox is a good fit, and our <a href="/guides/testing-signup-emails/">signup-email testing guide</a> covers it.',
+            '<strong>A throwaway account you will never sign in to again:</strong> tolerable, as long as you accept that any later login from a new device will ask for a code at an address you no longer have.',
+            '<strong>An account with games, purchases or items:</strong> use a real email you will keep for years.',
+            '<strong>Maximum protection:</strong> Steam’s FAQ says getting codes by phone “provides the best level of Steam account security because you’re authorizing your logins with a physical device that you possess.” An email inbox cannot supply those app codes.',
+          ] },
+        ],
+      },
+      {
+        id: 'steam-steps',
+        heading: 'Step by step: getting a Steam Guard email code with an InboxForNow address',
+        blocks: [
+          { ol: [
+            'Use the same live inbox, on our <a href="/">home page</a>, whose address is registered on the account. A new address here is a different mailbox and receives nothing meant for the old one.',
+            'Check the timer first. Steam’s code help says to “Wait up to 30 minutes for the email to be delivered,” so add <strong>+ 1 hour</strong> or <strong>+ 24 hours</strong> if less than that remains.',
+            'Sign in to Steam and keep this tab open while it asks for the code.',
+            'Open the newest message. Steam says: “Always ensure that you enter the most recent code sent or generated - older codes will not work!”',
+            'If nothing arrives, Steam’s help says to exit Steam and log back in, which “will generate a new verification email.” Its code help adds that if you have waited thirty minutes you should attempt to log in again for a new code.',
+            'Steam’s FAQ says to contact Steam “if you have not received the verification email after 3 hours.” Our inbox only lasts that long if you extended it, so extend before you wait.',
+            'Copy the code before the timer ends, then replace the registered address with one you keep.',
+          ] },
+          { p: 'Steam’s code help also lists adding <code>support@steampowered.com</code> and <code>noreply@steampowered.com</code> to your trusted senders and checking your spam filter. Those advise how to set up your own mail client, which this receive-only page does not offer.' },
+        ],
+      },
+      {
+        id: 'steam-lifetime',
+        heading: 'How long the inbox lives against how long Steam can take',
+        blocks: [
+          { p: 'Every InboxForNow inbox begins at 10 minutes. While it is live you can add 10 minutes, 1 hour or 24 hours, though the time left never goes above 24 hours. Once the timer ends, access stops and a cleanup that runs every 5 minutes hard-deletes the inbox and its messages. Nothing is archived, and an expired inbox cannot be extended or recovered.' },
+          { p: 'Set that beside Steam’s own timings. Its code help says a delay of up to 30 minutes is possible, its FAQ puts the point for contacting Steam at 3 hours, and Steam asks for a fresh code whenever it sees an unrecognized device. So a default 10-minute timer can lapse before a delayed code arrives, and an inbox that lasts a day still cannot cover a library you will sign in to for years. That second point is our inference, not a Steam rule.' },
+        ],
+      },
+      {
+        id: 'steam-before',
+        heading: 'Before the address expires: a checklist',
+        blocks: [
+          { ul: [
+            '<strong>Check the account email.</strong> Steam’s FAQ says “A verified address will be marked as ‘Verified’” on your Account Details page.',
+            '<strong>Change it to one you keep</strong> while you can still read mail sent to the old one. Steam’s account-email help is the route; we have not walked through its later steps, so we do not describe them.',
+            '<strong>Consider the phone app.</strong> The FAQ says you “need to download and install the free Steam Mobile app” to get codes by phone, and that the email option is under Steam, Settings, Security, Manage Steam Guard.',
+            '<strong>Deauthorize shared computers.</strong> If you ticked “remember me” on a public computer, the FAQ says to deauthorize from Account Details, Manage Steam Guard.',
+            '<strong>Delete the inbox</strong> with <strong>Delete now</strong> when you are done.',
+          ] },
+        ],
+      },
+      {
+        id: 'steam-safety',
+        heading: 'Stay safe: never hand over a code',
+        blocks: [
+          { p: 'Steam’s FAQ says “Steam will never ask you to provide any Steam Guard files” and “You should never provide your Steam account or personal information to someone claiming to be from Valve or Steam. Steam Support is exclusively handled through help.steampowered.com.” Treat a code the same way. Anyone with access to the inbox session can read its contents, so do not share a screenshot of the inbox, a code or the address and tab with another person.' },
+        ],
+      },
+      {
+        id: 'steam-terms',
+        heading: 'What we will not help with',
+        blocks: [
+          { p: 'We do not help anyone make extra accounts to evade a ban or to cheat in trades. Steam’s own agreement decides what is allowed there and we have not quoted it here. Our terms prohibit ban evasion, and a throwaway address is for protecting your inbox, not for gaming a platform.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Is temp mail safe to use for Steam?', a: 'The inbox itself is not unsafe, but the account tied to it is at risk. Steam says its codes go to the registered address and that a password can be reset with access to that email, so an expired inbox can lock you out. We have not tested our domains with Steam.' },
+      { q: 'Why is my Steam Guard email not arriving at my temp inbox?', a: 'Check that you are watching the inbox whose address is registered on the account, then give it time: Steam’s code help says to wait up to 30 minutes. Log in again for a fresh code if it still has not come, and make sure the inbox timer has not run out.' },
+      { q: 'Can I get Steam Mobile Authenticator codes through an email inbox?', a: 'No. Steam’s FAQ describes phone codes as coming from the Steam Mobile app on a device you possess, which a receive-only email inbox cannot provide.' },
+      { q: 'What if my Steam email was a temporary inbox that has expired?', a: 'We cannot restore it or its messages. Use Steam’s account-email help, which asks for your account name, previous email address or phone number, and follow Steam’s instructions. A new temporary address does not recover the old mailbox.' },
+      { q: 'How long should I wait for a Steam code before extending my inbox?', a: 'Extend first. Steam’s help gives waits of up to 30 minutes on one page and 3 hours on another, while a new InboxForNow inbox lasts only 10 minutes. Use +1 hour or +24 hours before you request the code.' },
+    ],
+    sources: [
+      { title: 'Steam Guard', url: 'https://help.steampowered.com/en/faqs/view/06B0-26E6-2CF8-254C', fact: 'Codes are needed for unrecognized devices; enabled by default with a verified email; password can be reset with email access; most recent code only; contact Steam after 3 hours.' },
+      { title: 'Steam Guard Code Help', url: 'https://help.steampowered.com/en/wizard/HelpWithSteamGuardCode', fact: 'Steam Guard emails go to the last registered address; wait up to 30 minutes; log in again for a new code.' },
+      { title: 'Change my email address', url: 'https://help.steampowered.com/en/wizard/HelpWithLoginInfo?issueid=409&reset=2', fact: 'The account-email help opens by asking for your account name, previous email address or phone number.' },
+    ],
+    unverified: [
+      'Whether Steam accepts or blocks disposable email domains, including ours',
+      'The steps in Steam’s account-email help after the account lookup form',
+      'Why Steam’s help gives different waits for a missing code (30 minutes on the code page, 3 hours in the FAQ)',
+      'Steam Subscriber Agreement wording on multiple accounts and account sharing',
     ],
   },
 ];

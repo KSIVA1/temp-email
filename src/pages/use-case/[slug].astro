@@ -37,8 +37,8 @@ const guideOnly = ['venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(pla
 const PortfolioPromotion = guideOnly ? (await import('~/components/PortfolioPromotion.astro')).default : null;
 
 const guide = guideMap[platform.slug];
-// Venmo and Reddit guides add depth; Reddit keeps the generic how-it-works and FAQ blocks, Venmo has its own guide.
-const replacesGeneric = !!guide && !['venmo', 'reddit'].includes(platform.slug);
+// Venmo, Reddit and Twitter guides add depth; Reddit and Twitter keep the generic how-it-works and FAQ blocks, Venmo has its own guide.
+const replacesGeneric = !!guide && !['venmo', 'reddit', 'twitter'].includes(platform.slug);
 const title = `Temporary Email for ${platform.name} — Limits & Guidance`;
 const description = guide
   ? guide.description

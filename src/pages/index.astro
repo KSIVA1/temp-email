@@ -7,6 +7,7 @@ import EmailReader from '~/components/EmailReader.astro';
 import OnboardingTour from '~/components/OnboardingTour.astro';
 import ExpiredModal from '~/components/ExpiredModal.astro';
 import InboxGuide from '~/components/InboxGuide.astro';
+import HomeTrust from '~/components/HomeTrust.astro';
 import { platformMap, suitabilityLabels } from '~/data/platforms';
 
 const popular = ['discord', 'reddit', 'chatgpt', 'github', 'steam', 'twitter', 'netflix', 'paypal']
@@ -72,6 +73,8 @@ const breadcrumbJsonLd = {
           <Postbox />
         </div>
       </section>
+
+      <HomeTrust />
 
       <InboxGuide />
 
