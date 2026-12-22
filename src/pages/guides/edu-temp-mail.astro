@@ -1,0 +1,39 @@
+---
+import GuideLayout from '~/layouts/GuideLayout.astro';
+import { eduGuide as guide } from '~/data/edu-guide';
+
+const sections = [
+  ...guide.sections.map((s) => ({ id: s.id, title: s.heading })),
+  { id: 'faq', title: 'Common questions' },
+  { id: 'sources', title: 'Sources and limits' },
+];
+---
+<GuideLayout title={guide.title} heading={guide.heading} description={guide.description} sections={sections} faqs={guide.faqs} published="2026-12-22">
+  <p set:html={guide.intro} />
+  {guide.sections.map((s) => (
+    <section id={s.id}>
+      <h2>{s.heading}</h2>
+      {s.blocks.map((b) =>
+        'p' in b ? <p set:html={b.p} /> :
+        'ul' in b ? <ul>{b.ul.map((li) => <li set:html={li} />)}</ul> :
+        <ol>{b.ol.map((li) => <li set:html={li} />)}</ol>
+      )}
+    </section>
+  ))}
+  <section id="faq">
+    <h2>Common questions about edu temp mail</h2>
+    {guide.faqs.map((f) => (
+      <>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </>
+    ))}
+  </section>
+  <section id="sources">
+    <h2>Official sources used</h2>
+    <ul>{guide.sources.map((s) => <li><a href={s.url}>{s.title}</a>: {s.fact}</li>)}</ul>
+    <h3>Not verified on this page</h3>
+    <ul>{guide.unverified.map((u) => <li>{u}</li>)}</ul>
+    <p class="note">InboxForNow is independent of EDUCAUSE, the US government and every school, company and programme named here. Read our <a href="/terms/">terms</a> for permitted use.</p>
+  </section>
+</GuideLayout>

@@ -10,8 +10,10 @@ interface Props {
   label?: string;
   sections?: { id: string; title: string }[];
   article?: boolean;
+  faqs?: { q: string; a: string }[];
+  published?: string;
 }
-const { title, heading, description, label = 'InboxForNow field guide', sections = [], article = true } = Astro.props;
+const { title, heading, description, label = 'InboxForNow field guide', sections = [], article = true, faqs, published = '2026-10-11' } = Astro.props;
 const path = Astro.url.pathname;
 const category = path === '/about/' ? 'about'
   : path === '/guides/' ? 'directory'
@@ -24,7 +26,7 @@ const reviewedLabel = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'nu
 const schema = {
   '@context': 'https://schema.org', '@type': article ? 'Article' : 'WebPage',
   '@id': `${url}#content`, url, headline: heading, name: heading, description,
-  inLanguage: 'en', datePublished: '2026-10-11', dateModified: reviewedAt,
+  inLanguage: 'en', datePublished: published, dateModified: reviewedAt,
   author: { '@type': 'Organization', name: 'InboxForNow', url: 'https://inboxfornow.com/about/' },
   publisher: { '@id': 'https://inboxfornow.com/#organization' },
   mainEntityOfPage: url,
@@ -37,8 +39,12 @@ const breadcrumb = {
     { '@type': 'ListItem', position: article ? 3 : 2, name: heading, item: url },
   ],
 };
+const faqSchema = faqs && {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
 ---
-<Layout title={title} description={description} additionalJsonLd={[schema, breadcrumb]}>
+<Layout title={title} description={description} additionalJsonLd={[schema, breadcrumb, ...(faqSchema ? [faqSchema] : [])]}>
   <Header inboxControls={false} />
   <main class="field-guide">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">InboxForNow</a> / <a href="/guides/">Help & guides</a></nav>

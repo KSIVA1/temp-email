@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { guides } from '../src/data/usecase-guides.ts';
+import { eduGuide } from '../src/data/edu-guide.ts';
 
 const strip = (s) => s.replace(/<[^>]+>/g, '');
 const texts = (g) => [g.intro, ...g.sections.flatMap((s) => s.blocks.flatMap((b) => b.p ? [b.p] : b.ul ?? b.ol)), ...g.faqs.map((f) => f.a)];
@@ -156,4 +157,36 @@ test('twitter guide states no X-specific platform rules and says so', () => {
   inventedInbox(all, 'twitter');
   const words = all.split(/\s+/).length;
   assert.ok(words >= 1100 && words <= 1700, `twitter: ${words} words`);
+});
+
+// Official sources for the edu temp mail page: the .edu records and the student programmes' own pages.
+const EDU_OFFICIAL = /^https:\/\/(www\.iana\.org\/domains\/root\/db\/edu\.html|www\.ntia\.gov\/|support\.spotify\.com\/us\/article\/|docs\.github\.com\/en\/education\/|www\.myunidays\.com\/US\/en-US\/terms-of-service|www\.studentbeans\.com\/en-us\/us\/accounts\/info\/terms)/;
+const eduTexts = () => [eduGuide.intro, ...eduGuide.sections.flatMap((s) => [s.heading, ...s.blocks.flatMap((b) => b.p ? [b.p] : b.ul ?? b.ol)]), ...eduGuide.faqs.flatMap((f) => [f.q, f.a])];
+
+test('edu guide has depth, unique ids, a real FAQ and only official sources', () => {
+  const words = eduTexts().map(strip).join(' ').split(/\s+/).length;
+  assert.ok(words >= 1500 && words <= 2000, `edu: ${words} words`);
+  assert.ok(eduGuide.description.length >= 100 && eduGuide.description.length <= 200, `edu: description length ${eduGuide.description.length}`);
+  const ids = eduGuide.sections.map((s) => s.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok(!ids.includes('faq') && !ids.includes('sources'), 'page adds these ids itself');
+  assert.ok(eduGuide.faqs.length >= 6 && eduGuide.faqs.every((f) => f.q.endsWith('?') && f.a.length > 60));
+  for (const s of eduGuide.sources) assert.match(s.url, EDU_OFFICIAL, s.url);
+  const cited = new Set(eduGuide.sources.map((s) => s.url));
+  const inline = new Set(eduTexts().flatMap((t) => [...t.matchAll(/href="(https?:[^"]+)"/g)].map((m) => m[1])));
+  for (const href of inline) assert.ok(cited.has(href), `${href} used inline but not in sources`);
+  for (const url of cited) assert.ok(inline.has(url), `${url} listed but never linked inline`);
+});
+
+test('edu guide never offers .edu addresses or a way around student checks', () => {
+  const all = eduTexts().map(strip).join(' ');
+  assert.match(all, /does not provide \.edu email addresses/);
+  assert.match(all, /veqla\.com/);
+  assert.match(all, /“postsecondary institutions accredited by one of the agencies on the Department of Education list/);
+  assert.match(all, /“falsify any element of Verification\.”/);
+  assert.match(all, /“Impersonate others or misrepresent your consumer group status”/);
+  assert.match(all, /gives no method for getting a school address you are not entitled to/);
+  assert.doesNotMatch(all, /\b(we|InboxForNow) (offers?|provides?|gives?|generates?) (a |free )?\.edu/i);
+  assert.doesNotMatch(all, /bypass|evade|fool the|unlimited (free )?trials|automated reader|could not (read|load)|unable to read/i);
+  inventedInbox(all, 'edu');
 });
