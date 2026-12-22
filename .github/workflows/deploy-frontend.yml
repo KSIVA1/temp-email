@@ -13,6 +13,7 @@ on:
       - 'package-lock.json'
       - 'scripts/inbox-session.test.mjs'
       - 'scripts/address-qr.test.mjs'
+      - 'scripts/external-link.test.mjs'
       - 'scripts/email-fixtures.test.ts'
       - 'scripts/email-journey.test.ts'
       - 'scripts/examples/**'

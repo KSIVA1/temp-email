@@ -28,4 +28,9 @@ describe('mail sanitization', () => {
     expect(sanitized.html).toContain('/r?u=https%3A%2F%2Fexample.com%2Fpath%3Fq%3D1');
     expect(sanitized.stripCount).toBeGreaterThan(0);
   });
+
+  it('decodes HTML ampersands in link targets so multi-parameter links survive', () => {
+    const { html } = sanitizeMessageHtml('<a href="https://example.com/verify?token=T&amp;user=1">Verify</a>');
+    expect(html).toContain(`/r?u=${encodeURIComponent('https://example.com/verify?token=T&user=1')}`);
+  });
 });

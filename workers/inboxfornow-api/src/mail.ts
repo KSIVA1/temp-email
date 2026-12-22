@@ -58,7 +58,8 @@ export function sanitizeMessageHtml(input: string): { html: string; stripCount: 
       if (tag !== 'a') return `<${tag}>`;
 
       const href = attrs.match(/\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
-      const url = href?.[1] || href?.[2] || href?.[3] || '';
+      // HTML writes "&" as "&amp;" inside attributes; decode it or multi-parameter links break.
+      const url = (href?.[1] || href?.[2] || href?.[3] || '').replace(/&(?:amp|#0*38|#x0*26);/gi, '&');
       if (!/^https?:\/\//i.test(url)) return '<a>';
       return `<a href="/r?u=${encodeURIComponent(url)}" rel="noopener noreferrer nofollow">`;
     });

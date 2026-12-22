@@ -2,12 +2,6 @@
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/Header.astro';
 
-const rawUrl = Astro.url.searchParams.get('u') || '';
-let destination = '';
-try {
-  const parsed = new URL(rawUrl);
-  if (parsed.protocol === 'https:' || parsed.protocol === 'http:') destination = parsed.href;
-} catch {}
 ---
 <Layout
   title="External link — InboxForNow"
@@ -19,18 +13,29 @@ try {
     <section class="redirect__body">
       <p class="label"><span class="label__dot label__dot--idle" aria-hidden="true"></span>External link</p>
       <h1>Check this destination first</h1>
-      {destination ? (
-        <>
-          <p class="redirect__url">{destination}</p>
-          <p>Links in received emails can lead away from InboxForNow. Continue only if you trust the sender and expected this message.</p>
-          <a class="btn btn--primary" href={destination} rel="noopener noreferrer nofollow">Continue</a>
-        </>
-      ) : (
-        <p>This link is missing or invalid.</p>
-      )}
+      {/* The site is static, so the query string only exists in the browser. */}
+      <div id="redirect-found" hidden>
+        <p class="redirect__url" id="redirect-url"></p>
+        <p>Links in received emails can lead away from InboxForNow. Continue only if you trust the sender and expected this message.</p>
+        <a class="btn btn--primary" id="redirect-continue" rel="noopener noreferrer nofollow">Continue</a>
+      </div>
+      <p id="redirect-missing">This link is missing or invalid.</p>
+      <noscript><p>JavaScript is needed to show where this link goes.</p></noscript>
     </section>
   </main>
 </Layout>
+
+<script>
+  import { externalDestination } from '~/lib/external-link';
+
+  const destination = externalDestination(location.search);
+  if (destination) {
+    document.getElementById('redirect-url')!.textContent = destination;
+    document.getElementById('redirect-continue')!.setAttribute('href', destination);
+    document.getElementById('redirect-found')!.hidden = false;
+    document.getElementById('redirect-missing')!.hidden = true;
+  }
+</script>
 
 <style>
   .redirect { min-height: 60vh; display: grid; place-items: center; padding: clamp(2rem, 1.2rem + 3vw, 4rem) clamp(1rem, 0.5rem + 2vw, 2.2rem); }
