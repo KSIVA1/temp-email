@@ -33,4 +33,10 @@ describe('mail sanitization', () => {
     const { html } = sanitizeMessageHtml('<a href="https://example.com/verify?token=T&amp;user=1">Verify</a>');
     expect(html).toContain(`/r?u=${encodeURIComponent('https://example.com/verify?token=T&user=1')}`);
   });
+
+  // /guides/testing-signup-emails/ describes this behaviour; update the page if it changes.
+  it('renders complex templates the way the signup testing guide says', () => {
+    const { html } = sanitizeMessageHtml('<head><title>Title text</title></head><table width="600"><thead><tr><th>Head</th></tr></thead><tr><td colspan="2">Cell</td></tr></table><h5>Five</h5><button>Press</button><div style="display:none">Preheader</div><a href="myapp://open">App</a><a href="/relative">Rel</a><a href="mailto:a@example.com">Mail</a><form><p>Inside form</p></form><img src="x" alt="Alt text"><p>https://example.com/bare</p>');
+    expect(html).toBe('Title text<table><tr>Head</tr><tr><td>Cell</td></tr></table>FivePress<div>Preheader</div><a>App</a><a>Rel</a><a>Mail</a><p>https://example.com/bare</p>');
+  });
 });

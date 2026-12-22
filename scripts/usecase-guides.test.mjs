@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { guides } from '../src/data/usecase-guides.ts';
 import { eduGuide } from '../src/data/edu-guide.ts';
 
@@ -189,4 +190,18 @@ test('edu guide never offers .edu addresses or a way around student checks', () 
   assert.doesNotMatch(all, /\b(we|InboxForNow) (offers?|provides?|gives?|generates?) (a |free )?\.edu/i);
   assert.doesNotMatch(all, /bypass|evade|fool the|unlimited (free )?trials|automated reader|could not (read|load)|unable to read/i);
   inventedInbox(all, 'edu');
+});
+
+test('signup testing guide covers the QA subtopics, states that attachments are dropped and cites only reviewed sources', async () => {
+  const page = await readFile(new URL('../src/pages/guides/testing-signup-emails.astro', import.meta.url), 'utf8');
+  for (const id of ['alias', 'delivery', 'links', 'rendering', 'attachments']) {
+    assert.ok(page.includes(`id:'${id}'`) && page.includes(`<section id="${id}">`), `testing guide: ${id}`);
+  }
+  assert.match(page, /InboxForNow drops attachments\./);
+  assert.match(page, /10 minutes/);
+  assert.match(page, /24 hours/);
+  assert.match(page, /“must either pass SPF or be correctly signed with DKIM\. Emails that fail both checks are rejected\.”/);
+  const allowed = /^https:\/\/(www\.rfc-editor\.org\/rfc\/|support\.google\.com\/a\/users\/answer\/|developers\.cloudflare\.com\/email-service\/|github\.com\/(axllent\/mailpit|KSIVA1\/temp-email\/))/;
+  // Only the markup: the frontmatter holds a sample email whose example.com link is not a citation.
+  for (const [, href] of page.slice(page.indexOf('<GuideLayout')).matchAll(/href="(https?:[^"]+)"/g)) assert.match(href, allowed, href);
 });

@@ -1,11 +1,11 @@
 ---
 import GuideLayout from '~/layouts/GuideLayout.astro';
 import { emailQaCases } from '~/data/email-qa';
-const sections = [{id:'setup',title:'Set up one test'},{id:'fixture',title:'Use a simple fixture'},{id:'downloads',title:'Download tested examples'},{id:'journey',title:'Test the account journey'},{id:'checklist',title:'Run the checklist'},{id:'rendering',title:'Check rendering limits'},{id:'record',title:'Record the result'}];
+const sections = [{id:'setup',title:'Set up one test'},{id:'alias',title:'Disposable or alias?'},{id:'delivery',title:'Get the message accepted'},{id:'fixture',title:'Use a simple fixture'},{id:'downloads',title:'Download tested examples'},{id:'links',title:'Verification-link flows'},{id:'journey',title:'Test the account journey'},{id:'checklist',title:'Run the checklist'},{id:'rendering',title:'Test HTML rendering'},{id:'attachments',title:'Test attachments'},{id:'record',title:'Record the result'}];
 const reproduction = 'npm ci --prefix workers/inboxfornow-api\nnpm run test:mail-fixtures';
 const fixture = '<p>Verification code: 418229</p>\n<p><a href="https://example.com/verify?token=TEST_ONLY">Verify your test account</a></p>';
 ---
-<GuideLayout title="Testing Signup Emails with a Temporary Inbox · InboxForNow" heading="Test signup emails with a temporary inbox" description="Use a fresh InboxForNow address to manually check your own signup emails, verification codes, links, resend behavior, and expired-session handling." sections={sections}>
+<GuideLayout title="Testing Signup Emails with a Temporary Inbox · InboxForNow" heading="Test signup emails with a temporary inbox" description="Manually test your own signup emails: disposable inbox or real-address alias, verification links, HTML rendering, attachments, resends and expiry." sections={sections}>
   <section id="setup">
     <h2>Set up a small, repeatable test</h2>
     <p>A disposable inbox is useful for a manual smoke test of an application you control. Each new address separates a test from your personal inbox. It is not a replacement for an email provider’s delivery logs, a staging mail catcher, or testing across real email clients.</p>
@@ -15,6 +15,28 @@ const fixture = '<p>Verification code: 418229</p>\n<p><a href="https://example.c
       <li>Give the message a unique subject, for example <code>signup-smoke-01</code>. Record the recipient and send time so you can match the provider event with the inbox message.</li>
       <li>Keep this tab open. Extend the initial 10-minute timer before expiry if your queue takes longer. Reloading this tab reconnects to the same active inbox when browser session storage is available; it does not reset the timer. New address deliberately selects a different mailbox.</li>
     </ol>
+  </section>
+  <section id="alias">
+    <h2>Disposable inbox or an alias of a real address?</h2>
+    <p>Both give each test run its own recipient. An alias keeps the mail in a mailbox you already control. Plus addressing is the familiar form: <a href="https://www.rfc-editor.org/rfc/rfc5233">RFC 5233</a> calls it subaddressing, “the practice of augmenting the local-part” of an address with extra detail. Google’s help page for work and school accounts says to <a href="https://support.google.com/a/users/answer/9282734">add a plus sign (+) and any word before the @ sign</a>, and the mail arrives in your current inbox. So <code>you+signup-01@your-domain.example</code> can separate one run from the next without creating a mailbox. Not every provider or signup form supports the plus sign, so try it first.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">What you need</th><th scope="col">InboxForNow address</th><th scope="col">Alias or plus address</th></tr></thead><tbody>
+      <tr><td>Start a test</td><td>Open the page and copy the address; no account.</td><td>Needs a mailbox you control and a provider that supports the alias.</td></tr>
+      <tr><td>A recipient your mail system has not seen</td><td>A new random address each time.</td><td>A new detail each time, all on one mailbox and domain.</td></tr>
+      <tr><td>Come back days later</td><td>No. The timer starts at 10 minutes and can reach at most 24 hours ahead.</td><td>Yes, for as long as you keep the mailbox.</td></tr>
+      <tr><td>Attachments and full design</td><td>Attachments dropped, styling and images removed.</td><td>Shown however your mail client shows them.</td></tr>
+      <tr><td>Form validation</td><td>Your app may block disposable domains. Test that rule on purpose.</td><td>Your app may reject the plus sign. That is worth testing too.</td></tr>
+    </tbody></table></div>
+    <p>A practical split: use a disposable inbox for a quick end-to-end check that a brand-new external address receives the message, an alias for flows that unfold over days, and a local mail catcher for repeatable automated runs. InboxForNow does not publish a public API for test automation.</p>
+  </section>
+  <section id="delivery">
+    <h2>Make sure the message can be accepted at all</h2>
+    <p>Mail for our receiving domain arrives through Cloudflare Email Routing, so its receiving rules apply before InboxForNow sees anything. A staging environment is a common place to have them unmet:</p>
+    <ul>
+      <li><strong>Authenticate the sender.</strong> Cloudflare’s <a href="https://developers.cloudflare.com/email-service/reference/postmaster/">postmaster page</a> says an incoming email “must either pass SPF or be correctly signed with DKIM. Emails that fail both checks are rejected.” It also rejects mail that fails the sender domain’s DMARC policy.</li>
+      <li><strong>Stay within the size limit.</strong> The <a href="https://developers.cloudflare.com/email-service/platform/limits/">Email Routing limits</a> list an inbound message size of 25 MiB; larger messages are rejected.</li>
+      <li><strong>Send to a live address.</strong> Mail for an address that was never created, or has expired, is rejected.</li>
+    </ul>
+    <p>If the message is missing, look for that rejection in your sending provider’s log before changing your template.</p>
   </section>
   <section id="fixture">
     <h2>Begin with a plain, readable fixture</h2>
@@ -40,6 +62,27 @@ const fixture = '<p>Verification code: 418229</p>\n<p><a href="https://example.c
     <p>You can reproduce the checks from the <a href="https://github.com/KSIVA1/temp-email/blob/main/scripts/email-fixtures.test.ts">fixture test source</a>:</p>
     <pre><code>{reproduction}</code></pre>
     <p class="note">These are local processing results. They do not test SMTP delivery, sender authentication, inbox placement, latency, or how Gmail, Outlook and other clients render the message. The example link and sample code do not verify a real account.</p>
+  </section>
+  <section id="links">
+    <h2>Test verification-link flows</h2>
+    <p>Links are where this inbox differs most from a normal mail client. These rules come from the receiving code:</p>
+    <ul>
+      <li><strong>Only absolute <code>http</code> and <code>https</code> links stay clickable.</strong> Custom app schemes, <code>mailto:</code> and relative links keep their text but lose the destination. Test app deep links on a device.</li>
+      <li><strong>A link opens a check page first.</strong> It shows the full destination with a Continue button. Before continuing, confirm the host is your staging host, the path is right and every query parameter is present.</li>
+      <li><strong>Plain-text URLs are not turned into links.</strong> In a text-only email, copy the address into your browser.</li>
+      <li><strong>The HTML part wins.</strong> When an email has both HTML and plain text, the reader shows the HTML. To read your text version, send a text-only variant.</li>
+      <li><strong>Keep the inbox open.</strong> A link opens in the same tab unless you choose to open it in a new one.</li>
+      <li><strong>No referrer is sent.</strong> The Continue link asks the browser to omit it, so your verification page must not depend on one.</li>
+    </ul>
+    <p>InboxForNow’s receiving handler does not request the links in a message, so simply arriving here should not use up a one-time token. That says nothing about what other mail systems do with links, so test those you care about.</p>
+    <p>Then run the flow past the first successful click:</p>
+    <ol>
+      <li>Open the link once and confirm the expected account is now verified, not just that a success page appears.</li>
+      <li>Open the same link again. You should get a clear “already used” or “already verified” result.</li>
+      <li>Request a resend, then try the older link and the newer one. Record which your application is meant to honor.</li>
+      <li>Wait past your token lifetime and confirm the page offers a new email. Extend the inbox first if that wait is longer than the timer.</li>
+      <li>Copy the destination from the check page into a different browser or a private window. This shows whether your flow requires the session that started signup.</li>
+    </ol>
   </section>
   <section id="journey">
     <h2>Go beyond receiving the message</h2>
@@ -69,21 +112,39 @@ const fixture = '<p>Verification code: 418229</p>\n<p><a href="https://example.c
     <p>Token expiry and inbox expiry are different. Your application controls its verification token; InboxForNow controls access to the temporary mailbox. Use a fresh inbox for each independent run.</p>
   </section>
   <section id="rendering">
-    <h2>Know what this inbox intentionally removes</h2>
-    <div class="table-wrap"><table><thead><tr><th scope="col">Email content</th><th scope="col">InboxForNow behavior</th></tr></thead><tbody>
-      <tr><td>Text and basic HTML</td><td>Received text is displayed; supported HTML is sanitized before storage.</td></tr>
-      <tr><td>Images, scripts, styles, embedded forms</td><td>Removed from the received HTML. Image-only instructions are not a usable fixture here.</td></tr>
-      <tr><td>HTTP and HTTPS links</td><td>Rewritten through a link-opening page. Check the destination before continuing.</td></tr>
-      <tr><td>Attachments</td><td>Not exposed in the inbox. Test attachment behavior with a suitable mail client or staging catcher.</td></tr>
+    <h2>Test HTML rendering, and know what this inbox removes</h2>
+    <p>This inbox answers one rendering question well: does your message still make sense when almost all design is stripped away? It keeps paragraphs, links, bold and italic, line breaks, lists, block quotes, spans, divs, headings one to four, and basic table rows and cells. It removes every attribute except link destinations.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">In your template</th><th scope="col">What you see here</th></tr></thead><tbody>
+      <tr><td>Inline styles, style blocks, classes, widths</td><td>Gone. No colors, button styling or column layout; merged cells are no longer merged.</td></tr>
+      <tr><td>Hidden preheader text</td><td>Visible, because the style that hid it is removed.</td></tr>
+      <tr><td>A <code>&lt;title&gt;</code> in the document head</td><td>Its text can appear at the top of the message.</td></tr>
+      <tr><td>Header cells, <code>h5</code>, <code>h6</code>, buttons</td><td>The tag is dropped and the text stays, without the structure.</td></tr>
+      <tr><td>Images</td><td>Removed along with their alt text. The reader’s “Show images” control cannot bring them back.</td></tr>
+      <tr><td>Forms</td><td>Removed together with everything inside them.</td></tr>
+      <tr><td>Plain-text email</td><td>Line breaks are not preserved in the reader.</td></tr>
       <tr><td>Reply and outbound mail</td><td>Unsupported. Use a sender you control to test reply handling.</td></tr>
     </tbody></table></div>
-    <p class="note">This is a functional receiving test, not a full email-design preview. Test responsive layouts, accessibility, dark mode, attachment support, and client-specific CSS in the mail clients your users actually use.</p>
+    <p>Check that the code or link is still obvious, that nothing essential lives only in an image, and that no stray preheader or title text confuses the first line.</p>
+    <p class="note">This is a functional receiving test, not a design preview. For layout, dark mode and client-specific CSS, open the message in the mail clients your users actually use. A local catcher can help earlier: the <a href="https://github.com/axllent/mailpit">Mailpit project</a> lists an HTML check for mail client compatibility and a link check.</p>
+  </section>
+  <section id="attachments">
+    <h2>Testing attachments</h2>
+    <p><strong>InboxForNow drops attachments.</strong> They are not stored, shown or offered for download, and the message carries no marker that a file was there. You cannot verify an invoice PDF or a calendar invite in this inbox.</p>
+    <p>What you can check here is narrower: that a message with a small attachment still arrives and that its text reads sensibly. The rendering example above includes a synthetic text attachment for exactly that case.</p>
+    <p>Test the file itself somewhere that keeps it. <a href="https://github.com/axllent/mailpit">Mailpit</a> lists viewing MIME attachments among its features, or send to a real mailbox through your alias. Then check:</p>
+    <ul>
+      <li>The filename and extension are what a recipient should see.</li>
+      <li>The declared content type matches the file.</li>
+      <li>The file opens and contains the right account’s data, using synthetic records.</li>
+      <li>The total message stays within the limits of your sending provider and your recipients’ providers.</li>
+      <li>The email body says what is attached and offers a signed-in download route if the file is important.</li>
+    </ul>
   </section>
   <section id="record">
     <h2>Keep a small test record</h2>
     <p>Record the application version, environment, recipient, subject, request time, provider event, inbox arrival observation, and pass/fail result. Save only synthetic test evidence before expiry, then delete the test inbox when finished. Do not use a temporary inbox as a log archive.</p>
     <p>If a message does not arrive, use the <a href="/guides/email-not-arriving/">delivery troubleshooting guide</a> to separate address rejection, sender queues, expired sessions, and browser retrieval errors.</p>
-    <p>The service behavior in this guide was reviewed against the receiving code and automated tests on October 11, 2026; the downloadable examples were added and tested on October 13. Those tests cover mailbox lifetime, sanitization, code extraction, link rewriting, and cleanup in a controlled test environment. They do not establish real-world delivery latency, inbox placement, or third-party signup compatibility.</p>
+    <p>The service behavior in this guide was reviewed against the receiving code and automated tests on October 11, 2026; the downloadable examples were added and tested on October 13. Those tests cover mailbox lifetime, sanitization, code extraction, link rewriting, and cleanup in a controlled test environment. They do not establish real-world delivery latency, inbox placement, or third-party signup compatibility. The alias, delivery, link, rendering and attachment sections were added on December 22, 2026 from the receiving code and the pages linked in them.</p>
   </section>
 </GuideLayout>
 <style>
