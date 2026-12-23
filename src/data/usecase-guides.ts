@@ -15,7 +15,7 @@ export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] }
 export type GuideFaq = { q: string; a: string };
 export type GuideSource = { title: string; url: string; fact: string };
 export type UseCaseGuide = {
-  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook' | 'paypal' | 'twitch' | 'roblox' | 'epic-games' | 'telegram' | 'slack';
+  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook' | 'stripe' | 'paypal' | 'twitch' | 'roblox' | 'epic-games' | 'telegram' | 'slack';
   /** Overrides the default "Temporary Email for X" document title. */
   title?: string;
   /** Overrides the default social-image description. */
@@ -2383,6 +2383,136 @@ export const guides: UseCaseGuide[] = [
       'Whether PayPal accepts or blocks disposable email domains, including ours',
       'The current on-screen steps for changing a primary email (PayPal’s help pages were not reviewed)',
       'Outcome of any recovery or dispute after an address is lost',
+    ],
+  },
+  {
+    slug: 'stripe',
+    title: 'Temp Mail for Stripe: Real Accounts vs Test Email',
+    heading: 'Temp mail for Stripe: keep it off the account, mind it in testing',
+    imageAlt: 'Lasting email for Stripe accounts, and sandbox email testing — InboxForNow',
+    description:
+      'Keep temp mail off a real Stripe account. For developers: what Stripe sandboxes email, who can receive it and how to test your own app’s mail.',
+    reviewed: '2026-12-23',
+    intro:
+      'Never register a real Stripe account with a temporary address. The account controls payments and payouts for a business, and Stripe’s agreement treats a notice emailed to you as received, whether or not you can still open the inbox. In testing, the surprise runs the other way: Stripe sandboxes send no customer email by default.',
+    sections: [
+      {
+        id: 'stripe-uses',
+        heading: 'What Stripe does with the account email',
+        blocks: [
+          { ul: [
+            '<strong>Login name:</strong> your username is <a href="https://support.stripe.com/questions/trouble-signing-in">the address you registered</a>.',
+            '<strong>Legal notices:</strong> under the <a href="https://stripe.com/legal/ssa">Stripe Services Agreement</a>, dispute notices go to the account email, and a message counts as received once it is sent by email, posted to the Dashboard or delivered another listed way.',
+            '<strong>Proving it is you:</strong> changing the account email can require a link sent to the current or backup address.',
+            '<strong>Security alerts and support:</strong> Stripe lets you add a backup email for these, which is worth doing.',
+          ] },
+          { p: 'On age, the agreement’s general terms start at 13, require an adult representative below the age of majority, and are stricter in some countries.' },
+        ],
+      },
+      {
+        id: 'stripe-expiry',
+        heading: 'What an expired inbox does to a Stripe account',
+        blocks: [
+          { p: 'Our inboxes are short-lived by design. Each one opens with 10 minutes, accepts extensions only while alive and only up to 24 hours out, and is cleared by a task that runs every 5 minutes after expiry. Against a business account that means:' },
+          { ul: [
+            '<strong>Verification links have nowhere to go,</strong> so a routine change of details can stall.',
+            '<strong>Bounces can stick.</strong> Stripe says that after a message bounces it <a href="https://support.stripe.com/questions/not-receiving-email-sent-from-stripe">might stop sending to that address</a>.',
+            '<strong>Self-service ends.</strong> If you cannot sign in and cannot read the address, Stripe’s help treats the owner account as inaccessible and you have to <a href="https://support.stripe.com/questions/change-the-email-address-associated-with-a-stripe-account">change the account owner</a> through its process.',
+          ] },
+        ],
+      },
+      {
+        id: 'stripe-fit',
+        heading: 'When a disposable inbox is reasonable, and when it is not',
+        blocks: [
+          { ul: [
+            '<strong>Never:</strong> the owner or administrator login, a connected account you will be paid through, or a team member’s seat.',
+            '<strong>Reasonable:</strong> as a pretend customer while testing the email your own application sends, with invented data and test keys.',
+            '<strong>Also not:</strong> opening accounts to dodge a review, a restriction or the restricted business rules. We will not help with that.',
+          ] },
+          { p: 'For the owner login, use an address the company controls and more than one person can reach in an emergency, such as a role alias on your own domain.' },
+        ],
+      },
+      {
+        id: 'stripe-sandbox',
+        heading: 'What Stripe emails from a sandbox',
+        blocks: [
+          { p: 'A <a href="https://docs.stripe.com/sandboxes">sandbox</a> is an isolated test environment where card networks never see the payment. Its email behaviour catches many developers out:' },
+          { ul: [
+            '<strong>Nothing by default.</strong> Paying an invoice does not mail a receipt, according to Stripe’s <a href="https://docs.stripe.com/testing-use-cases">testing use cases</a>.',
+            '<strong>Manual sends are possible</strong> from the Dashboard for an invoice or a paid receipt. To check them, Stripe says to set your team’s email on the Customer object or in <code>receipt_email</code>.',
+            '<strong>Billing reminders</strong> such as failed payment or trial ending notices can be tested with the <a href="https://docs.stripe.com/billing/revenue-recovery/customer-emails">confirmed address of an active team member</a>.',
+            '<strong>API sends are silent:</strong> calling <a href="https://docs.stripe.com/api/invoices/send">send invoice</a> in a sandbox fires the event but emails nobody.',
+          ] },
+          { p: 'In short, to see mail that Stripe itself sends, use a team mailbox. A temporary address is the wrong tool for that job.' },
+        ],
+      },
+      {
+        id: 'stripe-yourmail',
+        heading: 'Where InboxForNow helps: your own fulfilment email',
+        blocks: [
+          { p: 'Most integrations send their own message after a payment succeeds, usually from a webhook. That mail leaves your system, so you can point it anywhere in a test.' },
+          { ol: [
+            'Copy a fresh address from the inbox below.',
+            'Pass it as <code>customer_email</code> when your test code creates a Checkout Session.',
+            'Pay with one of Stripe’s <a href="https://docs.stripe.com/testing">test cards</a>.',
+            'Wait for your app’s email and check the total, product, links and unsubscribe or support details.',
+            'Repeat with a declined test card to confirm that no “thank you” goes out.',
+          ] },
+          { p: 'One catch specific to us: InboxForNow matches the address exactly and rejects tagged variants. Stripe’s special formats, such as <code>+location_US</code> for simulating a country or <code>+test_email</code> for ACH debit mail, need a mailbox that supports plus addressing. Our <a href="/guides/testing-signup-emails/">QA checklist for test email</a> and the <a href="/use-case/paypal/">PayPal sandbox notes</a> may also help.' },
+        ],
+      },
+      {
+        id: 'stripe-move',
+        heading: 'Move a Stripe account off a temporary address',
+        blocks: [
+          { ol: [
+            'Extend the inbox first if it still exists: the old address may need to approve the change.',
+            'In the Dashboard, open the profile menu and choose Personal details.',
+            'Enter the company address and save, then pick a verification method you can complete.',
+            'Click the link in the current mailbox if asked, then confirm from the new one.',
+            'Sign in with the new address and add a backup email.',
+          ] },
+          { p: 'Signed in but unable to verify? Stripe says to contact support and explain exactly that. Locked out completely, follow its owner-change route and expect to prove who you are.' },
+        ],
+      },
+      {
+        id: 'stripe-code',
+        heading: 'Stripe email not arriving?',
+        blocks: [
+          { ol: [
+            'Check whether you are in a sandbox. Silence there is normal for automatic customer mail.',
+            'Confirm the address under Personal details, and look for a warning that sending has failed.',
+            'Search spam and filters; company mail systems may need to allow @stripe.com.',
+            'Request the message again, since Stripe says blocked emails are not resent on their own.',
+            'For your app’s mail on InboxForNow, check sending logs and the countdown, then see <a href="/guides/email-not-arriving/">troubleshooting undelivered email</a>.',
+          ] },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I create a Stripe account with temp mail?', a: 'You should not. The address is your username, receives verification links and counts for notices, so losing it can lock a business out of its own payments.' },
+      { q: 'Does Stripe block disposable email addresses?', a: 'We have no verified answer and have not attempted a signup. The Services Agreement we read does not mention disposable addresses, which is not an invitation to use one.' },
+      { q: 'Why does my test payment not send a receipt email?', a: 'Sandboxes do not email customers by default. You can send a receipt manually from the Dashboard, using your team’s email address to verify it.' },
+      { q: 'Can I use example.com or a temporary address as a test customer?', a: 'For data your own code handles, a temporary address lets you read what your app sends. For email that Stripe sends from a sandbox, use a confirmed team member address instead.' },
+      { q: 'Does InboxForNow support the plus suffixes Stripe uses in testing?', a: 'No. Only the exact address shown is accepted, so location and test_email suffixes will be rejected. Use a mailbox with plus addressing for those cases.' },
+      { q: 'Should a freelancer set up a client’s Stripe account with a throwaway email?', a: 'No. Have the client create it with an address they control, then invite you as a team member, so ownership never depends on an inbox that vanishes.' },
+    ],
+    sources: [
+      { title: 'Stripe Services Agreement (last modified September 28, 2026)', url: 'https://stripe.com/legal/ssa', fact: 'Age rules, electronic communications and dispute notices.' },
+      { title: 'Stripe Support: change the account email', url: 'https://support.stripe.com/questions/change-the-email-address-associated-with-a-stripe-account', fact: 'Verification steps, confirmation and the owner-change route.' },
+      { title: 'Stripe Support: trouble signing in', url: 'https://support.stripe.com/questions/trouble-signing-in', fact: 'The registered email is the username.' },
+      { title: 'Stripe Support: not receiving email', url: 'https://support.stripe.com/questions/not-receiving-email-sent-from-stripe', fact: 'Bounces, resending, backup email and allowed domains.' },
+      { title: 'Stripe Docs: sandboxes', url: 'https://docs.stripe.com/sandboxes', fact: 'Isolated testing without card network processing.' },
+      { title: 'Stripe Docs: testing use cases', url: 'https://docs.stripe.com/testing-use-cases', fact: 'No customer email by default; manual sends.' },
+      { title: 'Stripe Docs: customer emails', url: 'https://docs.stripe.com/billing/revenue-recovery/customer-emails', fact: 'Confirmed team member address for sandbox reminders.' },
+      { title: 'Stripe API: send an invoice', url: 'https://docs.stripe.com/api/invoices/send', fact: 'No email from sandbox requests.' },
+      { title: 'Stripe Docs: testing', url: 'https://docs.stripe.com/testing', fact: 'Test cards, location suffixes and the ACH test_email format.' },
+    ],
+    unverified: [
+      'Whether Stripe accepts or blocks disposable email domains, including ours',
+      'Whether a manually sent sandbox receipt would reach an address outside your team',
+      'What evidence Stripe asks for during an owner change',
     ],
   },
 ];
