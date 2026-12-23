@@ -38,7 +38,7 @@ export const guides: UseCaseGuide[] = [
     title: 'Temp Mail for Instagram: Signup Codes and Recovery',
     heading: 'Temporary email for Instagram: Instagram’s own warning about recovery',
     description:
-      'Thinking of a temp mail address for Instagram? Instagram’s help page says to use an email only you can access, because you need it to get back in. See what that means for a 10-minute inbox.',
+      'Temp mail for Instagram? Instagram’s help page says to use an email only you can access, because you need it to get back in. See when a 10-minute inbox fits.',
     reviewed: '2026-12-13',
     intro:
       'Instagram’s help page for creating a profile carries a warning that decides this question: if you sign up with email, choose an address that only you can access, because you will need it to get back in after a forgotten password. An inbox that expires after ten minutes cannot do that job, so keep temp mail for a profile you are happy to lose.',
@@ -127,7 +127,7 @@ export const guides: UseCaseGuide[] = [
     title: 'Temp Mail for TikTok: Signup, Login Codes and Resets',
     heading: 'Temp mail for TikTok: one email, one account, and a login that depends on it',
     description:
-      'Looking for a temporary email for TikTok? TikTok ties an email to one account and uses it to log in, reset a password and verify. See why a 10-minute inbox only suits a throwaway test.',
+      'Temp mail for TikTok? TikTok ties an email to one account and uses it for login, resets and codes. See why a temporary email only suits a throwaway test.',
     reviewed: '2026-12-13',
     intro:
       'TikTok uses the email on an account for logging in, resetting a password and two-step verification, and it allows each email to belong to only one account. That makes a disposable inbox a weak choice for anything you want to keep, though fine for something you can walk away from.',
@@ -223,7 +223,7 @@ export const guides: UseCaseGuide[] = [
     title: 'Temp Mail for YouTube: What Google’s Help Pages Say',
     heading: 'Disposable email for YouTube: what Google’s own help pages say',
     description:
-      'Can you use a disposable email for YouTube? Google’s help pages: YouTube needs a Google Account, a non-Gmail address must verify with a code, and recovery depends on addresses you keep.',
+      'Temp mail for YouTube? You need a Google Account, a code sent to your email and a way to recover it. See what Google’s help pages say about each.',
     reviewed: '2026-12-13',
     intro:
       'YouTube sign-in is handled by a Google Account. When you register that account with an outside email address, Google sends a code to it and the account is not created until you verify it. A temporary inbox can technically receive that message, but it is a weak foundation for a channel.',
@@ -295,7 +295,7 @@ export const guides: UseCaseGuide[] = [
     title: 'Temp Mail for Venmo: Why You Need an Inbox You Keep',
     heading: 'Temporary email for Venmo: why a payment account needs an inbox you keep',
     description:
-      'Can you use temp mail for Venmo? Venmo is a regulated money app that verifies your email, phone and identity. See why a 10-minute inbox is a bad fit and how to switch to a lasting address.',
+      'Can you use temp mail for Venmo? It verifies your email, phone and identity. See why a 10-minute inbox is a bad fit and how to switch to a lasting address.',
     reviewed: '2026-12-19',
     intro:
       'A temporary inbox is a bad idea for a Venmo account that will ever hold or move money. Venmo asks you to verify an email address, a phone number and later possibly your identity, and the email is how security alerts, receipts and account notices reach you. An inbox that disappears takes that route with it.',
@@ -459,7 +459,7 @@ export const guides: UseCaseGuide[] = [
     title: 'Temp Mail for Spotify: Free Tier, Premium and Resets',
     heading: 'Temp mail for Spotify: fine for a free-tier try, wrong for Premium',
     description:
-      'Temp mail for Spotify: is it safe? See what Spotify uses your email for, why a 10-minute inbox is a poor fit for Premium or a family plan, and how to change the email later.',
+      'Temp mail for Spotify: is it safe? See what Spotify uses your email for, why a 10-minute inbox is a poor fit for Premium, and how to change the email later.',
     reviewed: '2026-12-19',
     intro:
       'A temporary inbox can be enough to look around the free tier of Spotify, but it is a bad idea for a paid Premium or family account. Spotify uses your email to sign you in, reset a forgotten password and verify the account, and an expired inbox cannot do any of those jobs later. This guide separates what Spotify says from what we infer.',
@@ -541,7 +541,7 @@ export const guides: UseCaseGuide[] = [
     title: 'Temp Mail for Amazon: Orders, 2SV and Account Recovery',
     heading: 'Temp mail for Amazon: fine for reading one message, wrong for an account that orders',
     description:
-      'Temp mail for Amazon: is it safe? See what a disposable address can and cannot do for orders, two-step verification and account recovery, with steps and a checklist for before it expires.',
+      'Temp mail for Amazon: is it safe? See what a temporary email can and cannot do for orders, two-step verification and account recovery, with a checklist.',
     reviewed: '2026-12-21',
     intro:
       'A temporary inbox can receive one message from Amazon while you look around, but it is a poor home for an account that places orders. Orders, returns, invoices and account recovery all carry on after a ten-minute inbox is gone, and Amazon’s own recovery steps begin with the phone number or email on the account. This guide separates what Amazon’s help pages say from what we infer.',
@@ -775,7 +775,7 @@ export const guides: UseCaseGuide[] = [
     title: 'Temp Mail for Steam: Steam Guard Codes and Lockout Risk',
     heading: 'Temp mail for Steam: Steam Guard sends its codes to the address you register',
     description:
-      'Temp mail for Steam: is it safe? Steam Guard emails go to your registered address, so an expired inbox can lock you out. See the steps, timing and a checklist for before it expires.',
+      'Temp mail for Steam: is it safe? Steam Guard codes go to your registered email, so an expired inbox can lock you out. See the steps, timing and a checklist.',
     reviewed: '2026-12-21',
     intro:
       'Steam sends its Steam Guard codes to the email address registered on the account, and Steam’s own help warns that a password “can be reset with access to your email account.” A ten-minute temporary inbox therefore suits almost nothing you would want to keep on Steam, because a game library, purchases and items all outlive the inbox. This guide quotes Steam’s help pages and marks where we are inferring.',
