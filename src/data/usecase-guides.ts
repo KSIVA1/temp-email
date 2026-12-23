@@ -15,7 +15,7 @@ export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] }
 export type GuideFaq = { q: string; a: string };
 export type GuideSource = { title: string; url: string; fact: string };
 export type UseCaseGuide = {
-  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook' | 'roblox' | 'epic-games' | 'telegram' | 'slack';
+  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook' | 'twitch' | 'roblox' | 'epic-games' | 'telegram' | 'slack';
   /** Overrides the default "Temporary Email for X" document title. */
   title?: string;
   heading: string;
@@ -2134,6 +2134,131 @@ export const guides: UseCaseGuide[] = [
       'Whether Roblox accepts or blocks disposable email domains, including ours',
       'Roblox’s current steps for adding or changing an email, and its Terms of Use',
       'How Roblox Support handles an account whose email is lost',
+    ],
+  },
+  {
+    slug: 'twitch',
+    title: 'Temp Mail for Twitch: Login Codes, Chat and Recovery',
+    heading: 'Temp mail for Twitch: the new-device code is the trap',
+    description:
+      'Temp mail for Twitch: a new-device login can send a code to your email. See what an expired inbox breaks, chat checks and how to change it.',
+    reviewed: '2026-12-23',
+    intro:
+      'Keep temporary mail away from a Twitch account you plan to use again. Twitch can email a six-character code when you sign in from a device it does not recognise, and it uses the same address for password recovery. An inbox that expired last week cannot receive either one. A second account does not need a new address anyway: Twitch lets one verified email serve several.',
+    sections: [
+      {
+        id: 'twitch-uses',
+        heading: 'Why Twitch wants an email address',
+        blocks: [
+          { p: 'You can <a href="https://help.twitch.tv/s/article/creating-an-account-with-twitch?language=en_US">create a Twitch account</a> with either a phone number or an email, or through Google, Apple or Amazon. If you pick email, a six-digit code arrives and has to be entered within 5 minutes. After signup the address keeps working for you:' },
+          { ul: [
+            '<strong>Security checks:</strong> the <a href="https://help.twitch.tv/s/article/new-device-and-location-verification?language=en_US">login verification code</a> goes by email when the address is verified and two-factor authentication is off.',
+            '<strong>Recovery and notices:</strong> Twitch’s <a href="https://help.twitch.tv/s/article/twitch-account-settings?language=en_US">settings guide</a> lists account recovery, notifications and newsletters.',
+            '<strong>Chat:</strong> a streamer can <a href="https://help.twitch.tv/s/article/chat-verification-settings?language=en_US">require a verified email</a> before you may type in their channel.',
+            '<strong>Two-factor setup:</strong> the email must be verified before you can <a href="https://help.twitch.tv/s/article/two-factor-authentication?language=en_US">turn on 2FA</a>, which Affiliates are required to do.',
+          ] },
+        ],
+      },
+      {
+        id: 'twitch-expiry',
+        heading: 'What an expired inbox breaks, in order',
+        blocks: [
+          { p: 'First, the numbers for this inbox: it starts with 10 minutes, can be topped up while live to a maximum of 24 hours ahead, and is wiped by a job that runs every 5 minutes once it lapses. Twitch accounts have no such deadline, so the failures show up later.' },
+          { ul: [
+            '<strong>Next week:</strong> you log in on a phone or a new computer and the code goes to an address that no longer exists.',
+            '<strong>After clearing cookies:</strong> Twitch says a familiar device can be asked to verify again, so “I never log out” is not protection.',
+            '<strong>Forgotten password:</strong> the reset link needs the old inbox, unless a phone number is on the account.',
+            '<strong>Lost phone as well:</strong> with neither contact method and no backup codes, Twitch’s <a href="https://help.twitch.tv/s/article/twitch-account-access-login-issues-guide?language=en_US">access guide</a> leaves support as the remaining route.',
+          ] },
+          { p: 'What is at risk depends on the account: followed channels and subscriptions for a viewer; a channel name, an audience and possibly payouts for a streamer.' },
+        ],
+      },
+      {
+        id: 'twitch-rules',
+        heading: 'Rules that matter before you pick an address',
+        blocks: [
+          { ul: [
+            '<strong>Age:</strong> the <a href="https://legal.twitch.com/en/legal/terms-of-service/">Terms of Service</a> set 13 as the minimum, 16 in Australia, or higher where local law says so. Anyone under adult age needs a supervising parent or guardian who agrees to the terms.',
+            '<strong>Accurate details:</strong> the same terms ask for registration information that is true and current.',
+            '<strong>Shared consequences:</strong> Twitch says that when an email-verified account is suspended, accounts tied to that address are suspended too.',
+            '<strong>Removed users:</strong> the terms require that you have not previously been removed from Twitch. A fresh address changes nothing about that, and we offer no way around it.',
+          ] },
+          { p: 'We saw no sentence about disposable email in the terms or the articles used here. Treat that as unknown, not as approval.' },
+        ],
+      },
+      {
+        id: 'twitch-fit',
+        heading: 'When is temporary mail reasonable for Twitch users?',
+        blocks: [
+          { ul: [
+            '<strong>Reasonable:</strong> previewing the emails your own stream tool or companion site sends, with test data.',
+            '<strong>Poor idea:</strong> your viewing account, any channel you stream from, anything with a subscription, and a teenager’s account.',
+          ] },
+          { p: 'If the real aim is fewer marketing messages, switch them off under notification settings. You keep login codes arriving while the newsletters stop.' },
+        ],
+      },
+      {
+        id: 'twitch-alternatives',
+        heading: 'Alternatives that keep the codes coming',
+        blocks: [
+          { ul: [
+            '<strong>Your existing address:</strong> because one email can cover more than one Twitch account, a separate alt for moderation or testing does not call for a throwaway.',
+            '<strong>A plus address or alias:</strong> Gmail delivers <a href="https://support.google.com/mail/answer/22370">yourname+twitch@gmail.com</a> to your normal inbox, where a filter can tidy it.',
+            '<strong>A streaming mailbox:</strong> creators often keep channel business apart from personal mail. Make it a lasting one with its own strong password and two-step sign-in.',
+          ] },
+        ],
+      },
+      {
+        id: 'twitch-move',
+        heading: 'Already on a temporary address? Switch before you log out',
+        blocks: [
+          { ol: [
+            'Do not sign out, and do not clear cookies.',
+            'Extend the inbox if it is still alive, using <strong>+ 24 hours</strong> on the panel below.',
+            'Visit twitch.tv/settings/security and change the email to a lasting one.',
+            'Verify the new address from its own mailbox.',
+            'Add a phone number as a second route back, then consider two-factor authentication and save its backup codes.',
+          ] },
+          { p: 'Accounts created with a social login may not allow the email to be edited. Twitch directs those users to support.' },
+          { p: 'Inbox already gone and you are signed out? Use a phone number if the account has one. Otherwise contact Twitch Support with your username and whatever old contact details you remember. A new InboxForNow address does not help.' },
+        ],
+      },
+      {
+        id: 'twitch-code',
+        heading: 'Twitch code not arriving?',
+        blocks: [
+          { ol: [
+            'Use the Resend code option, then give it 10 to 15 minutes. Too many requests can trigger a limit that Twitch says lasts 24 hours.',
+            'Look in spam, and in a regular mailbox check blocked senders and forwarding rules.',
+            'Add no-reply@twitch.tv and account-notifications@twitch.tv to your safe senders, as Twitch suggests.',
+            'If the code is rejected, wait a few minutes, request a new one and paste it without spaces.',
+            'On InboxForNow, check that the timer is running. Twitch may not send to our domain, in which case only a different address helps; our <a href="/guides/email-not-arriving/">email delivery checklist</a> explains how to narrow it down.',
+          ] },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I use temp mail for Twitch?', a: 'For an account you will return to, no. The signup code is only the first message; device checks and password resets follow, and they go to the address on file. Delivery to our domains is untested.' },
+      { q: 'Can I make a second Twitch account with the same email?', a: 'Yes. Twitch says a verified email or phone number can be used on more than one account, so there is no need to invent a new address for a legitimate second channel.' },
+      { q: 'How long do I have to enter the Twitch signup code?', a: 'Twitch’s account creation article says to enter the six-digit code within 5 minutes. If it lapses, check the address and request another.' },
+      { q: 'Do I need a verified email to chat on Twitch?', a: 'It depends on the channel. Streamers can require a verified email, a verified phone number, both or neither, and can exempt some viewers.' },
+      { q: 'I turned on two-factor authentication. Does email still matter?', a: 'Yes. A verified email is needed to set it up and stays the address for password resets and notices. The codes themselves come by text message or authenticator app.' },
+      { q: 'Does Twitch block disposable email addresses?', a: 'Unknown. Nothing we reviewed says either way, and an address that receives one code still disappears when its timer finishes.' },
+    ],
+    sources: [
+      { title: 'Twitch Help: creating an account', url: 'https://help.twitch.tv/s/article/creating-an-account-with-twitch?language=en_US', fact: 'Phone, email or social signup; 5-minute code; one email on several accounts.' },
+      { title: 'Twitch Help: new device and location verification', url: 'https://help.twitch.tv/s/article/new-device-and-location-verification?language=en_US', fact: 'Six-character email code, resend, rate limit and sender addresses.' },
+      { title: 'Twitch Help: account access and login issues', url: 'https://help.twitch.tv/s/article/twitch-account-access-login-issues-guide?language=en_US', fact: 'Options after losing email, phone or both.' },
+      { title: 'Twitch Help: account settings', url: 'https://help.twitch.tv/s/article/twitch-account-settings?language=en_US', fact: 'What the bound email is used for.' },
+      { title: 'Twitch Help: chat verification settings', url: 'https://help.twitch.tv/s/article/chat-verification-settings?language=en_US', fact: 'Channel email and phone requirements; suspension across tied accounts.' },
+      { title: 'Twitch Help: two-factor authentication', url: 'https://help.twitch.tv/s/article/two-factor-authentication?language=en_US', fact: 'Verified email required before setup; Affiliates need 2FA.' },
+      { title: 'Twitch Terms of Service', url: 'https://legal.twitch.com/en/legal/terms-of-service/', fact: 'Minimum age, supervision, accurate information and prior removal.' },
+      { title: 'Gmail Help: use Gmail aliases', url: 'https://support.google.com/mail/answer/22370', fact: 'Plus-tag delivery to one mailbox.' },
+    ],
+    unverified: [
+      'Whether Twitch accepts or blocks disposable email domains, including ours',
+      'Whether support can restore an account whose only email is lost',
+      'How often a particular device will be asked to verify again',
     ],
   },
 ];
