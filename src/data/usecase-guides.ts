@@ -15,7 +15,7 @@ export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] }
 export type GuideFaq = { q: string; a: string };
 export type GuideSource = { title: string; url: string; fact: string };
 export type UseCaseGuide = {
-  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook' | 'stripe' | 'paypal' | 'twitch' | 'roblox' | 'epic-games' | 'telegram' | 'slack';
+  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook' | 'claude' | 'stripe' | 'paypal' | 'twitch' | 'roblox' | 'epic-games' | 'telegram' | 'slack';
   /** Overrides the default "Temporary Email for X" document title. */
   title?: string;
   /** Overrides the default social-image description. */
@@ -2513,6 +2513,127 @@ export const guides: UseCaseGuide[] = [
       'Whether Stripe accepts or blocks disposable email domains, including ours',
       'Whether a manually sent sandbox receipt would reach an address outside your team',
       'What evidence Stripe asks for during an owner change',
+    ],
+  },
+  {
+    slug: 'claude',
+    title: 'Temp Mail for Claude: The Email Cannot Be Changed',
+    heading: 'Temp mail for Claude: a choice you cannot undo later',
+    description:
+      'Temp mail for Claude is a one-way door: Claude can sign you in by email link and the account address cannot be changed. See what to use instead.',
+    reviewed: '2026-12-23',
+    intro:
+      'Do not create a Claude account with a temporary email address. Anthropic’s help center says the email on a Claude account cannot currently be changed, and email sign-in works through a link sent to it, with no password to fall back on. When the inbox expires, you cannot move the account and you may not be able to open it again.',
+    sections: [
+      {
+        id: 'claude-uses',
+        heading: 'How Claude uses your email address',
+        blocks: [
+          { ul: [
+            '<strong>Signing in:</strong> choosing Continue with email sends a message titled “Secure link to log in to Claude.ai”. Opening it on a second device shows a code to type on the first one. Google and Apple sign-in are the other routes on the <a href="https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account">login help page</a>.',
+            '<strong>No password:</strong> the same page says you cannot set a dedicated Claude password.',
+            '<strong>Other devices:</strong> you reach the same chats elsewhere by entering the same address.',
+            '<strong>Legal notices:</strong> Anthropic’s <a href="https://www.anthropic.com/legal/consumer-terms">Consumer Terms</a> say messages sent using your account information satisfy legal notice requirements.',
+          ] },
+          { p: 'A new account also asks for a <a href="https://support.claude.com/en/articles/8287232-verify-your-phone-number">phone number that can receive a text</a>. An email inbox cannot do that, and internet-based numbers such as Google Voice are not accepted.' },
+        ],
+      },
+      {
+        id: 'claude-expiry',
+        heading: 'What you lose when the inbox expires',
+        blocks: [
+          { p: 'A new inbox on this site counts down from 10 minutes. You can add time while it is open, to no more than 24 hours ahead, and after it lapses a clean-up running every 5 minutes erases it. Now put a Claude account on top of that timer:' },
+          { ul: [
+            '<strong>Signed out, new phone or cleared browser:</strong> the login link goes to an address that rejects mail.',
+            '<strong>Saved conversations and projects:</strong> they stay in an account you can no longer get into.',
+            '<strong>A paid plan:</strong> the charge is tied to your payment method, not to whether you can read the inbox. Anthropic asks people who lost their email to write to support from a working address, copying the old one, to have the subscription cancelled.',
+            '<strong>Your phone number:</strong> it stays linked to the old account. One number can verify at most three accounts, and freeing it means asking support.',
+          ] },
+        ],
+      },
+      {
+        id: 'claude-terms',
+        heading: 'What Anthropic’s rules say',
+        blocks: [
+          { ul: [
+            'You must be at least 18, or older if the consent age where you live is higher.',
+            'Account information has to be correct, current and complete. An expired address is not current.',
+            'You may not share your login, or let someone else use the account.',
+            'The <a href="https://www.anthropic.com/legal/aup">Usage Policy</a> forbids creating accounts to avoid detection or getting around a ban with another account. We give no help with either.',
+          ] },
+          { p: 'Neither document mentions disposable email by name. If you use a work address, note that the terms say the account may be linked to your organisation’s account, with notice to you first.' },
+        ],
+      },
+      {
+        id: 'claude-fit',
+        heading: 'Is there a sensible use for a temporary address?',
+        blocks: [
+          { p: 'Not as the login for an assistant you intend to return to, even on the free plan. Chat history is usually what people miss, and it builds up faster than expected. A temporary inbox is reasonable for testing email from an app you are building with Claude’s API, where the test recipient is your own throwaway and the Claude account itself sits on a lasting address.' },
+        ],
+      },
+      {
+        id: 'claude-alternatives',
+        heading: 'What to use if you want privacy or less clutter',
+        blocks: [
+          { ul: [
+            '<strong>Apple Hide My Email:</strong> Claude’s help page covers it. The private relay address forwards to your real inbox, so keep forwarding switched on.',
+            '<strong>A lasting alias:</strong> an address used only for AI tools, pointing at a mailbox you keep.',
+            '<strong>Google sign-in:</strong> convenient if that Google account is itself permanent.',
+            '<strong>A plus address:</strong> Gmail documents <a href="https://support.google.com/mail/answer/22370">tagged addresses</a>; Claude’s pages do not say whether they are accepted, so test before paying.',
+          ] },
+          { p: 'Choosing between assistants? Compare the account notes for <a href="/use-case/chatgpt/">ChatGPT</a> and <a href="/use-case/gemini/">Gemini</a>.' },
+        ],
+      },
+      {
+        id: 'claude-switch',
+        heading: 'You already used a temporary address',
+        blocks: [
+          { p: 'There is no email edit, so the fix is a fresh account on a lasting address. Act while you can still sign in.' },
+          { ol: [
+            'Keep the signed-in browser or app open and do not log out.',
+            'Export your data from the account before anything else.',
+            'If you pay, cancel under Settings, then Billing. Anthropic asks for this at least 24 hours before the next billing date to avoid another charge.',
+            'Ask support to unlink your phone number if you want to verify the new account with it.',
+            'Create the new account, then delete the old one under Settings, then Account. Deletion is permanent.',
+          ] },
+          { p: 'Apps where you signed in with Claude may treat the new account as a stranger, so add another login to them first. The <a href="https://support.claude.com/en/articles/8452276-how-do-i-change-the-email-address-associated-with-my-account">change-of-email help page</a> sets out this sequence.' },
+        ],
+      },
+      {
+        id: 'claude-code',
+        heading: 'Claude login email not arriving?',
+        blocks: [
+          { ol: [
+            'Confirm the address on screen, including the ending.',
+            'Check spam and any server quarantine for mail from @mail.anthropic.com, and allow that domain.',
+            'Wait a few minutes, then try once more.',
+            'If the link opens on the wrong device, copy the code it shows back to the device that asked.',
+            'On a work or school address, ask IT about email filtering. On InboxForNow, the sender may simply not deliver to our domain; use another address, and see our <a href="/guides/email-not-arriving/">guide to missing sign-in email</a>.',
+          ] },
+          { p: 'A message about your phone number is a separate step, covered by the phone verification article.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I use temp mail for Claude?', a: 'It is a poor idea. Even if a login link reaches the temporary inbox, you will need another link later and the account address cannot be swapped. We have not tested whether delivery works.' },
+      { q: 'Can I change the email on my Claude account?', a: 'No. Anthropic says it is not currently possible. The workaround is to cancel any plan, unlink the phone number if needed, delete the old account and open a new one.' },
+      { q: 'Does Claude have a password I could use instead of email?', a: 'There is no dedicated Claude password. You sign in with an emailed link, with Google or with Apple, depending on how the account was made and which app you use.' },
+      { q: 'Can temp mail get around Claude’s phone verification?', a: 'No. The phone step is a text message to a real number from a supported location, and an email address plays no part in it.' },
+      { q: 'Does Anthropic block disposable email domains?', a: 'We have not found a published statement. The terms ask for current account details, which is reason enough to choose an address that will keep existing.' },
+      { q: 'I lost the inbox but still pay for Claude. What now?', a: 'Write to Anthropic support from an address you can read, copy the lost one, and ask them to cancel the subscription tied to it. Keep an eye on your card statement.' },
+    ],
+    sources: [
+      { title: 'Claude Help: log in to your Claude account', url: 'https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account', fact: 'Email link, code on a second device, no password, Apple relay, sender domain.' },
+      { title: 'Claude Help: change the account email', url: 'https://support.claude.com/en/articles/8452276-how-do-i-change-the-email-address-associated-with-my-account', fact: 'Email cannot be changed; cancel, unlink, delete; export first.' },
+      { title: 'Claude Help: verify your phone number', url: 'https://support.claude.com/en/articles/8287232-verify-your-phone-number', fact: 'SMS requirement, excluded number types, three accounts per number.' },
+      { title: 'Anthropic Consumer Terms', url: 'https://www.anthropic.com/legal/consumer-terms', fact: 'Age, current account information, notices, credential sharing, work domains.' },
+      { title: 'Anthropic Usage Policy', url: 'https://www.anthropic.com/legal/aup', fact: 'No ban circumvention or accounts created to avoid detection.' },
+      { title: 'Gmail Help: use Gmail aliases', url: 'https://support.google.com/mail/answer/22370', fact: 'How tagged Gmail addresses deliver.' },
+    ],
+    unverified: [
+      'Whether Claude accepts or blocks disposable email domains, including ours',
+      'Whether Claude accepts plus-tagged addresses',
+      'What Anthropic support can restore for an account with a lost inbox',
     ],
   },
 ];
