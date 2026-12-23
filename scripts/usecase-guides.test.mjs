@@ -339,3 +339,13 @@ test('signup testing guide covers the QA subtopics, states that attachments are 
   // Only the markup: the frontmatter holds a sample email whose example.com link is not a citation.
   for (const [, href] of page.slice(page.indexOf('<GuideLayout')).matchAll(/href="(https?:[^"]+)"/g)) assert.match(href, allowed, href);
 });
+
+// People search "temp mail for <site>" far more than "temporary email for <site>". X and GitHub keep the default
+// title as the comparison group until the January 2027 review.
+test('every guide except X and GitHub leads its title with the searched phrase', () => {
+  for (const g of guides) {
+    if (g.slug === 'twitter') { assert.equal(g.title, undefined); continue; }
+    assert.match(g.title ?? '', /^Temp (Mail|Email) for /, `${g.slug}: title`);
+    assert.ok(g.title.length <= 60, `${g.slug}: title ${g.title.length}`);
+  }
+});

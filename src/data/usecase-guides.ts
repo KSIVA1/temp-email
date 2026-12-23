@@ -35,6 +35,7 @@ export type UseCaseGuide = {
 export const guides: UseCaseGuide[] = [
   {
     slug: 'instagram',
+    title: 'Temp Mail for Instagram: Signup Codes and Recovery',
     heading: 'Temporary email for Instagram: Instagram’s own warning about recovery',
     description:
       'Thinking of a temp mail address for Instagram? Instagram’s help page says to use an email only you can access, because you need it to get back in. See what that means for a 10-minute inbox.',
@@ -123,6 +124,7 @@ export const guides: UseCaseGuide[] = [
   },
   {
     slug: 'tiktok',
+    title: 'Temp Mail for TikTok: Signup, Login Codes and Resets',
     heading: 'Temp mail for TikTok: one email, one account, and a login that depends on it',
     description:
       'Looking for a temporary email for TikTok? TikTok ties an email to one account and uses it to log in, reset a password and verify. See why a 10-minute inbox only suits a throwaway test.',
@@ -218,6 +220,7 @@ export const guides: UseCaseGuide[] = [
   },
   {
     slug: 'youtube',
+    title: 'Temp Mail for YouTube: What Google’s Help Pages Say',
     heading: 'Disposable email for YouTube: what Google’s own help pages say',
     description:
       'Can you use a disposable email for YouTube? Google’s help pages: YouTube needs a Google Account, a non-Gmail address must verify with a code, and recovery depends on addresses you keep.',
@@ -289,6 +292,7 @@ export const guides: UseCaseGuide[] = [
   },
   {
     slug: 'venmo',
+    title: 'Temp Mail for Venmo: Why You Need an Inbox You Keep',
     heading: 'Temporary email for Venmo: why a payment account needs an inbox you keep',
     description:
       'Can you use temp mail for Venmo? Venmo is a regulated money app that verifies your email, phone and identity. See why a 10-minute inbox is a bad fit and how to switch to a lasting address.',
@@ -368,6 +372,7 @@ export const guides: UseCaseGuide[] = [
   },
   {
     slug: 'reddit',
+    title: 'Temp Mail for Reddit: When It Is Fine and When It Is Risky',
     heading: 'Temp mail for Reddit: what an email does for an account you want to keep',
     description:
       'Temp mail for Reddit: when a 10-minute inbox is fine, when it can cost you the account, and how to move to a lasting email before it expires.',
@@ -451,6 +456,7 @@ export const guides: UseCaseGuide[] = [
   },
   {
     slug: 'spotify',
+    title: 'Temp Mail for Spotify: Free Tier, Premium and Resets',
     heading: 'Temp mail for Spotify: fine for a free-tier try, wrong for Premium',
     description:
       'Temp mail for Spotify: is it safe? See what Spotify uses your email for, why a 10-minute inbox is a poor fit for Premium or a family plan, and how to change the email later.',
@@ -532,6 +538,7 @@ export const guides: UseCaseGuide[] = [
   },
   {
     slug: 'amazon',
+    title: 'Temp Mail for Amazon: Orders, 2SV and Account Recovery',
     heading: 'Temp mail for Amazon: fine for reading one message, wrong for an account that orders',
     description:
       'Temp mail for Amazon: is it safe? See what a disposable address can and cannot do for orders, two-step verification and account recovery, with steps and a checklist for before it expires.',
@@ -765,6 +772,7 @@ export const guides: UseCaseGuide[] = [
   },
   {
     slug: 'steam',
+    title: 'Temp Mail for Steam: Steam Guard Codes and Lockout Risk',
     heading: 'Temp mail for Steam: Steam Guard sends its codes to the address you register',
     description:
       'Temp mail for Steam: is it safe? Steam Guard emails go to your registered address, so an expired inbox can lock you out. See the steps, timing and a checklist for before it expires.',
@@ -878,6 +886,7 @@ export const guides: UseCaseGuide[] = [
   },
   {
     slug: 'netflix',
+    title: 'Temp Mail for Netflix: What Breaks When It Expires',
     heading: 'Temp mail for Netflix: what stops working when the inbox expires',
     description:
       'Temp mail for Netflix: what the email address is used for, what fails when a 10-minute inbox expires, safer alias options and fixes for missing codes.',
