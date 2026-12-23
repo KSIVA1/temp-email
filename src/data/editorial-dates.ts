@@ -8,7 +8,7 @@ export const editorialDates: Record<string, string> = {
   // Inbox pages gained manual receiving checks and successful-check feedback.
   ...Object.fromEntries(platforms.map(p => [`/use-case/${p.slug}/`, '2026-10-14'])),
   '/use-case/amazon/': '2026-12-21',
-  '/use-case/github/': '2026-12-12',
+  '/use-case/github/': '2026-12-22',
   '/use-case/instagram/': '2026-12-13',
   '/use-case/tiktok/': '2026-12-13',
   '/use-case/youtube/': '2026-12-13',
