@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { guides } from '../src/data/usecase-guides.ts';
 import { eduGuide } from '../src/data/edu-guide.ts';
 
+const EXTRA_OFFICIAL = { netflix: /^https:\/\/(help\.netflix\.com\/en\/|support\.google\.com\/mail\/)/ };
 const strip = (s) => s.replace(/<[^>]+>/g, '');
 const texts = (g) => [g.intro, ...g.sections.flatMap((s) => s.blocks.flatMap((b) => b.p ? [b.p] : b.ul ?? b.ol)), ...g.faqs.map((f) => f.a)];
 // These guides add depth to pages that keep other content, so they need fewer FAQs and words.
@@ -12,8 +13,8 @@ const ADDON = new Set(['venmo', 'reddit', 'spotify', 'amazon', 'twitter', 'steam
 const UNSOURCED = new Set(['reddit', 'twitter']);
 const OFFICIAL = /^https:\/\/(help\.instagram\.com|support\.tiktok\.com|www\.tiktok\.com\/support|help\.venmo\.com|support\.google\.com\/(youtube|accounts)|support\.spotify\.com|help\.steampowered\.com|digprjsurvey\.amazon\.com\/csad\/help)\//;
 
-test('covers instagram, tiktok, youtube, venmo, reddit, spotify, amazon, twitter and steam', () => {
-  assert.deepEqual(guides.map((g) => g.slug).sort(), ['amazon', 'instagram', 'reddit', 'spotify', 'steam', 'tiktok', 'twitter', 'venmo', 'youtube']);
+test('covers instagram, tiktok, youtube, venmo, reddit, spotify, amazon, twitter, steam and netflix', () => {
+  assert.deepEqual(guides.map((g) => g.slug).sort(), ['amazon', 'instagram', 'netflix', 'reddit', 'spotify', 'steam', 'tiktok', 'twitter', 'venmo', 'youtube']);
 });
 
 test('each guide has depth, unique ids and a real FAQ', () => {
@@ -45,7 +46,7 @@ test('no sentence is repeated across platforms', () => {
 test('sources are official help pages and every inline help link is listed', () => {
   for (const g of guides) {
     if (!UNSOURCED.has(g.slug)) assert.ok(g.sources.length >= 1, `${g.slug}: needs at least one official source`);
-    for (const s of g.sources) assert.match(s.url, OFFICIAL, `${g.slug}: ${s.url}`);
+    for (const s of g.sources) assert.match(s.url, EXTRA_OFFICIAL[g.slug] ?? OFFICIAL, `${g.slug}: ${s.url}`);
     const cited = new Set(g.sources.map((s) => s.url));
     for (const t of texts(g)) for (const [, href] of t.matchAll(/href="(https?:[^"]+)"/g)) {
       assert.ok(cited.has(href), `${g.slug}: ${href} used inline but not in sources`);
@@ -125,6 +126,18 @@ test('amazon guide quotes its two sources and never invents order-email or 2SV-m
   inventedInbox(all, 'amazon');
   const words = all.split(/\s+/).length;
   assert.ok(words >= 1100 && words <= 1700, `amazon: ${words} words`);
+});
+
+test('netflix guide is safety-first, sourced and refuses trial or sharing abuse', () => {
+  const g = guides.find((x) => x.slug === 'netflix');
+  const all = texts(g).map(strip).join(' ');
+  assert.match(all, /does not offer free trials/);
+  assert.match(all, /poor choice/);
+  assert.match(all, /Our reading is/);
+  assert.match(all, /we do not help with getting around account, sharing or payment rules/);
+  assert.doesNotMatch(all, /bypass|evade|unlimited (free )?trials/i);
+  assert.ok(g.unverified.some((u) => /plus addresses/i.test(u)));
+  inventedInbox(all, 'netflix');
 });
 
 test('steam guide quotes its three sources, flags the 30-minute vs 10-minute mismatch and refuses ban evasion', () => {

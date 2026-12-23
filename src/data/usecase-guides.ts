@@ -1,4 +1,4 @@
-// Long-form guidance for the Instagram, TikTok, YouTube, Venmo, Reddit, Spotify, Amazon, X (Twitter) and Steam use-case pages.
+// Long-form guidance for the Instagram, TikTok, YouTube, Venmo, Reddit, Spotify, Amazon, X (Twitter), Steam and Netflix use-case pages.
 //
 // Rules for editing this file:
 // - A platform behaviour (email required, phone alternative, code sent, change-email rules,
@@ -14,7 +14,7 @@ export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] }
 export type GuideFaq = { q: string; a: string };
 export type GuideSource = { title: string; url: string; fact: string };
 export type UseCaseGuide = {
-  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam';
+  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix';
   heading: string;
   description: string;
   reviewed: string;
@@ -856,6 +856,152 @@ export const guides: UseCaseGuide[] = [
       'The steps in Steam’s account-email help after the account lookup form',
       'Why Steam’s help gives different waits for a missing code (30 minutes on the code page, 3 hours in the FAQ)',
       'Steam Subscriber Agreement wording on multiple accounts and account sharing',
+    ],
+  },
+  {
+    slug: 'netflix',
+    heading: 'Temp mail for Netflix: what stops working when the inbox expires',
+    description:
+      'Temp mail for Netflix: what the email address is used for, what fails when a 10-minute inbox expires, safer alias options and fixes for missing codes.',
+    reviewed: '2026-12-22',
+    intro:
+      'A temporary address is a poor choice for a Netflix account you pay for. Netflix uses the address on the account for sign-in codes, password reset links and Household verification, while an InboxForNow inbox starts at 10 minutes and is deleted for good once its time runs out. Use a mailbox or alias you will still be able to open months from now.',
+    sections: [
+      {
+        id: 'netflix-uses',
+        heading: 'What Netflix uses your email address for',
+        blocks: [
+          { p: 'The address is more than a signup formality. Netflix’s help pages describe these messages:' },
+          { ul: [
+            '<strong>Signing in:</strong> on phones and in browsers you can enter your email and receive a <a href="https://help.netflix.com/en/node/311830241325668">4-digit sign-in code</a> that expires after 15 minutes. On some TVs you get a sign-in link instead.',
+            '<strong>Verifying the address:</strong> at signup Netflix may send a <a href="https://help.netflix.com/en/node/132104">Verify Email</a> button.',
+            '<strong>Resetting a password:</strong> you can ask for a <a href="https://help.netflix.com/en/node/365">reset link</a> by email, or by text if a phone number is on the account. The emailed link expires after 24 hours.',
+            '<strong>Household checks:</strong> to <a href="https://help.netflix.com/en/node/128339">update your Netflix Household</a>, Netflix emails a verification link that expires after 15 minutes.',
+            '<strong>Account and billing messages:</strong> you can switch off many marketing emails, but Netflix says you <a href="https://help.netflix.com/en/node/25">cannot unsubscribe</a> from account messages such as security alerts and billing.',
+          ] },
+          { p: 'Choosing a password does not end the need for email. Netflix’s sign-in page notes that a code is still sent by email or text even when you choose to sign in with a password.' },
+        ],
+      },
+      {
+        id: 'netflix-expiry',
+        heading: 'What breaks when a temporary inbox expires',
+        blocks: [
+          { p: 'An inbox here starts with 10 minutes, and you can extend it while it is live, up to 24 hours remaining. Once time runs out, access ends, mail to the address is rejected, and a cleanup that runs every 5 minutes deletes the inbox and its messages. A Netflix subscription, by contrast, <a href="https://help.netflix.com/en/legal/termsofuse">renews automatically until it is cancelled</a>. These are the problems that gap creates:' },
+          { ul: [
+            '<strong>Signing in on a new phone or TV:</strong> an emailed code or link has nowhere to go. A password or a verified phone number may still work, but you can no longer count on the email route.',
+            '<strong>A forgotten password:</strong> the reset email goes to the dead address. Netflix also offers card-based recovery in some regions, but its <a href="https://help.netflix.com/en/node/365">password help</a> says that route sends the reset email to the address already connected to the account.',
+            '<strong>A forgotten temporary address:</strong> random inbox names are hard to remember, and Netflix’s <a href="https://help.netflix.com/en/node/126425">lost-access page</a> sends people who cannot reach their email to customer service.',
+            '<strong>Bounced mail:</strong> Netflix shows an <a href="https://help.netflix.com/en/node/23">invalid-email banner</a> when a message bounces or is blocked, and its <a href="https://help.netflix.com/en/node/127200">Household help</a> says an invalid email can hide the options for fixing a blocked TV. Our reading is that an expired inbox, which rejects mail, can lead there.',
+          ] },
+        ],
+      },
+      {
+        id: 'netflix-household',
+        heading: 'Household and temporary access codes go to the account owner',
+        blocks: [
+          { p: 'If a TV or device shows that it is not part of your Netflix Household, and you are travelling or watching temporarily, Netflix can email a link to a temporary code. Its <a href="https://help.netflix.com/en/node/127200">Household help page</a> says the link goes to the account owner’s email address, the 4-digit code expires after 15 minutes, and there is a limit on how many codes a device can request. If the account has no email on file, a text is offered instead.' },
+          { p: 'So the person who controls the mailbox effectively controls these checks. If that mailbox was temporary, nobody can open the message. Netflix says to ask someone with access to the account contacts for the code, to share codes only with members of your Household, and notes that if no one has access, you can change the email or phone number.' },
+        ],
+      },
+      {
+        id: 'netflix-fit',
+        heading: 'When a temporary address is reasonable, and when it is not',
+        blocks: [
+          { ul: [
+            '<strong>Reasonable:</strong> receiving test messages from a signup flow you are building yourself, or a one-off message from a sender where no account, money or recovery depends on the address.',
+            '<strong>Not reasonable:</strong> a paid membership, a family or shared-Household account, an account with viewing history and profiles you care about, or anything you may need to sign back into.',
+            '<strong>Not a shortcut to free viewing:</strong> Netflix’s help center states that it <a href="https://help.netflix.com/en/node/16282">does not offer free trials</a>, so a new address does not unlock one.',
+          ] },
+          { p: 'Netflix’s terms also say the service may not be shared outside your household unless you buy an Extra Member account. A spare address changes none of that, and we do not help with getting around account, sharing or payment rules.' },
+        ],
+      },
+      {
+        id: 'netflix-alternatives',
+        heading: 'Better options: plus addressing, an alias or a second mailbox',
+        blocks: [
+          { p: 'If the goal is to keep your main inbox tidy, you can do that without losing the account:' },
+          { ul: [
+            '<strong>Plus addressing:</strong> Gmail documents <a href="https://support.google.com/mail/answer/22370">adding a tag after your username</a>, such as yourname+netflix@gmail.com. The mail arrives in your normal inbox, where a filter can label or archive it.',
+            '<strong>A forwarding alias:</strong> an alias service gives you a separate address that relays to your real mailbox. You can switch it off later, but keep it on while the Netflix account exists.',
+            '<strong>A second free mailbox:</strong> a lasting account used only for subscriptions. Save its password, and open it from time to time so it stays in use.',
+          ] },
+          { p: 'Netflix’s <a href="https://help.netflix.com/en/node/134335">email change page</a> sets two limits worth knowing: the address must be between 4 and 50 characters, so a long alias may not fit, and it cannot already be used on another account.' },
+        ],
+      },
+      {
+        id: 'netflix-steps',
+        heading: 'Steps: set up Netflix on an address you can keep',
+        blocks: [
+          { ol: [
+            'Pick the address first: your own mailbox, a plus address or an alias that forwards to it.',
+            'Enter it at signup. Netflix sends a sign-up link, or you can choose to create a password instead.',
+            'Verify the address. If no button arrived, open the Security section of your account, select <strong>Email</strong>, then <strong>Send Link</strong>, and tap <strong>Verify Email</strong> in the message.',
+            'Add a phone number on the Account page. Netflix says it <a href="https://help.netflix.com/en/node/244">makes sign-in easier</a> and can help you get back in.',
+            'Create a password you use nowhere else and store it in a password manager.',
+            'Test the recovery route once: request a reset email at netflix.com/loginhelp and check that it arrives.',
+          ] },
+        ],
+      },
+      {
+        id: 'netflix-move',
+        heading: 'Already used a temporary address? Move the account now',
+        blocks: [
+          { ol: [
+            'If the inbox is still open, extend it before doing anything else. Press <strong>+ 24 hours</strong> on the inbox further down this page.',
+            'While signed in to Netflix, go to its <a href="https://help.netflix.com/en/node/134335">Change Email page</a>. Leave any Kids profile first.',
+            'Enter a lasting address and complete any identity check Netflix asks for. If that check goes to the temporary inbox, you can still read it while the timer runs.',
+            'Look for the confirmation email, then request a password reset to prove the new address works.',
+          ] },
+          { p: 'If the inbox has already expired, we cannot restore it. A device that is still signed in may let you reach the Change Email page. If not, or if Netflix asks for something you no longer have, contact Netflix customer service. Creating a new inbox here gives you a different address, not the old one.' },
+        ],
+      },
+      {
+        id: 'netflix-code',
+        heading: 'Netflix code or link not arriving? Check these in order',
+        blocks: [
+          { ol: [
+            'Compare the address on the Netflix screen with the one you copied, character by character.',
+            'Allow a couple of minutes. Netflix says <a href="https://help.netflix.com/en/node/529303577956964">most links and codes arrive within 2 minutes</a>.',
+            'Look in spam, junk and promotions folders if you use a regular mailbox.',
+            'Press <strong>Resend code</strong> once and use only the newest one. Links and codes expire 15 minutes after you request them.',
+            'With the account owner’s email or phone, choose <strong>Get Help</strong>, then <strong>Use password instead</strong>.',
+            'In a regular mailbox, add info@account.netflix.com to your contacts, which Netflix <a href="https://help.netflix.com/en/node/23">recommends</a> when its mail is being blocked.',
+            'On an InboxForNow address, check that the timer is still running and the page is connected. If nothing arrives, the sender may not deliver to our domain, so switch to a lasting address. The <a href="/guides/email-not-arriving/">missing-email checklist</a> covers the rest.',
+          ] },
+          { p: 'If Netflix says it cannot send another code right now, you may have requested too many. Wait a few minutes before trying again, or sign in with your password.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I use temp mail for Netflix?', a: 'You can type a temporary address into a form, but we do not recommend it for a Netflix account. Sign-in codes, password resets and Household checks go to that address, and an InboxForNow inbox cannot receive anything after it expires. We have not tested our domains with Netflix.' },
+      { q: 'Does Netflix block temporary or disposable email addresses?', a: 'We do not know. The Netflix help pages we read do not state a rule about disposable domains, and we have not run a signup to test ours. Even an address that is accepted today can stop receiving when the timer ends.' },
+      { q: 'Can I get a Netflix free trial with a new email address?', a: 'No. Netflix’s help center says it does not offer free trials, although you can change your plan or cancel online at any time. A new email address does not change that.' },
+      { q: 'How long is a Netflix sign-in code valid?', a: 'Netflix says sign-in codes and links expire 15 minutes after you request them. Password reset links sent by email last 24 hours. If you asked more than once, use the most recent message.' },
+      { q: 'What happens to my Netflix account if the temporary email expires?', a: 'The account is separate from the inbox, so it does not vanish, and billing is handled through your payment method. What you lose is every email route: codes, reset links and Household checks. Change the address from a signed-in device, or contact Netflix customer service.' },
+      { q: 'Where is the Netflix Household or temporary access code sent?', a: 'To the email address on the account, which belongs to the account owner, or by text if there is no email on file. If you are not the owner, ask someone in your Netflix Household who can open that mailbox.' },
+      { q: 'Can I use a Gmail plus address for Netflix?', a: 'Gmail delivers plus addresses to your normal inbox. The Netflix pages we read neither permit nor forbid them, so send yourself a password reset after signup to confirm delivery, and keep the address within Netflix’s 50-character limit.' },
+    ],
+    sources: [
+      { title: 'How to sign in to Netflix', url: 'https://help.netflix.com/en/node/311830241325668', fact: '4-digit sign-in codes expire in 15 minutes; TVs can use a sign-in link; a code is still sent when you choose a password.' },
+      { title: 'Fix issues with sign-in or sign-up codes, links, or one-time passwords', url: 'https://help.netflix.com/en/node/529303577956964', fact: 'Most arrive within 2 minutes and expire after 15; resend, use the newest, or use the password with the owner’s email or phone.' },
+      { title: 'Email verification', url: 'https://help.netflix.com/en/node/132104', fact: 'Netflix may ask you to verify your email at signup; the Security section can send a new link.' },
+      { title: 'How to change or reset your password', url: 'https://help.netflix.com/en/node/365', fact: 'Reset by email or text; emailed link lasts 24 hours; card recovery, where available, emails the address on the account.' },
+      { title: 'How to update a Netflix Household', url: 'https://help.netflix.com/en/node/128339', fact: 'A verification link is sent to the account email and expires after 15 minutes.' },
+      { title: 'Your TV/device isn’t part of the Netflix Household', url: 'https://help.netflix.com/en/node/127200', fact: 'Temporary access code links go to the account owner’s email; request limits; invalid email can hide options.' },
+      { title: 'How to manage email from Netflix', url: 'https://help.netflix.com/en/node/25', fact: 'Account messages such as security alerts and billing cannot be unsubscribed.' },
+      { title: 'Netflix says email address is invalid after sign-in', url: 'https://help.netflix.com/en/node/23', fact: 'The banner follows bounced or blocked mail; lists Netflix sender addresses.' },
+      { title: 'How to change your account email address', url: 'https://help.netflix.com/en/node/134335', fact: 'Change Email page, possible identity check, 4 to 50 characters, not used on another account.' },
+      { title: 'How to update Netflix account information', url: 'https://help.netflix.com/en/node/244', fact: 'A phone number eases sign-in and recovery; changes are confirmed by email.' },
+      { title: 'Forgot or lost access to email or phone number', url: 'https://help.netflix.com/en/node/126425', fact: 'Without access to the email or phone, contact Netflix customer service.' },
+      { title: 'Netflix Free Trial', url: 'https://help.netflix.com/en/node/16282', fact: 'Netflix does not offer free trials.' },
+      { title: 'Netflix Terms of Use', url: 'https://help.netflix.com/en/legal/termsofuse', fact: 'Automatic renewal until terminated; no sharing outside the household without an Extra Member account.' },
+      { title: 'Gmail Help: use Gmail aliases', url: 'https://support.google.com/mail/answer/22370', fact: 'Mail sent to username+tag addresses arrives in the same inbox and can be filtered.' },
+    ],
+    unverified: [
+      'Whether Netflix accepts or blocks disposable email domains, including ours',
+      'Whether Netflix accepts plus addresses or any particular alias service',
+      'What identity check Netflix asks for before an email change',
+      'How menus and recovery options differ by country, device and billing partner',
     ],
   },
 ];
