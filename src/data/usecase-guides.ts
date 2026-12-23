@@ -15,7 +15,7 @@ export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] }
 export type GuideFaq = { q: string; a: string };
 export type GuideSource = { title: string; url: string; fact: string };
 export type UseCaseGuide = {
-  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook' | 'slack';
+  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook' | 'telegram' | 'slack';
   /** Overrides the default "Temporary Email for X" document title. */
   title?: string;
   heading: string;
@@ -1777,6 +1777,123 @@ export const guides: UseCaseGuide[] = [
       'Whether Slack accepts or blocks disposable email domains, including ours',
       'How long a Slack confirmation code stays valid',
       'What Slack support asks from an owner who has lost the inbox',
+    ],
+  },
+  {
+    slug: 'telegram',
+    title: 'Temp Mail for Telegram: Phone Signup and Email Codes',
+    heading: 'Temp mail for Telegram: what email can and cannot do there',
+    description:
+      'Temp mail for Telegram will not replace a phone number. See where Telegram does use email, what an expired inbox breaks and how to move off one.',
+    reviewed: '2026-12-23',
+    intro:
+      'You cannot open a Telegram account with a temporary email address. Telegram accounts hang on a mobile number, and email only appears later, as an optional or requested way to receive login codes or to recover a password. A temporary inbox is a bad home for either job, because both are needed long after the address has gone.',
+    sections: [
+      {
+        id: 'telegram-signup',
+        heading: 'Signing up takes a phone number, not an email address',
+        blocks: [
+          { p: 'Telegram’s <a href="https://telegram.org/faq">FAQ</a> says accounts can only be connected to a mobile number, landlines are not supported, and the number is how Telegram identifies you. A code arrives by SMS or phone call, or inside the Telegram app on a device where you are already signed in. InboxForNow receives email only, so it cannot take any of those codes.' },
+          { p: 'That also means a throwaway address does not make you anonymous. Your number stays attached to the account. In the EU, the UK and Australia, the <a href="https://telegram.org/tos">terms of service</a> require users to be at least 18.' },
+        ],
+      },
+      {
+        id: 'telegram-uses',
+        heading: 'The two places Telegram may ask for your email',
+        blocks: [
+          { ul: [
+            '<strong>Login email:</strong> Telegram’s <a href="https://telegram.org/privacy">privacy policy</a> says some users may be asked for an address so login codes come by email instead of SMS, with Sign in with Google or Apple as options. It is used only for authentication codes and kept until you change it or delete the account.',
+            '<strong>Recovery email:</strong> when you switch on Two-Step Verification, you may add an address that receives a code if you forget your password. The policy says it is used for nothing else.',
+          ] },
+          { p: 'The login email is not always a choice. Telegram’s <a href="https://core.telegram.org/api/auth">developer documentation</a> describes a request you can skip and a stricter one that blocks the app until an address is set up.' },
+        ],
+      },
+      {
+        id: 'telegram-expiry',
+        heading: 'What goes wrong once the temporary address dies',
+        blocks: [
+          { p: 'InboxForNow gives a new address 10 minutes. Extensions are possible while it is still running, up to a ceiling of 24 hours ahead, and expired inboxes are purged by a job that runs every 5 minutes. Telegram, on the other hand, deletes an unused account only after <a href="https://telegram.org/faq">18 months offline</a> by default. The mismatch shows up like this:' },
+          { ul: [
+            '<strong>Expired login email:</strong> the next code is sent to a dead address. The app’s own wording says you can <a href="https://translations.telegram.org/en/android/login/LoginEmailResetMessage">change the login email from another device that is signed in</a>; otherwise you can reset it with an SMS code after a waiting period shown on screen.',
+            '<strong>Paid reset in some countries:</strong> Telegram’s app text also says that where SMS is expensive, resetting by SMS can <a href="https://translations.telegram.org/en/ios/login/Login.Email.PremiumRequiredText">require a Telegram Premium account</a>.',
+            '<strong>Expired recovery email:</strong> you believe you have a safety net and you do not. A signed-in device can <a href="https://core.telegram.org/api/srp">request a password reset that takes 7 days</a>. With no signed-in device and no reachable email, the remaining route in the developer documentation is deleting the account.',
+          ] },
+        ],
+      },
+      {
+        id: 'telegram-fit',
+        heading: 'When is a temporary inbox reasonable around Telegram?',
+        blocks: [
+          { ul: [
+            '<strong>Reasonable:</strong> checking the email that your own bot, website or mini app sends during a test, using invented data and an address you will throw away.',
+            '<strong>Not reasonable:</strong> the login email or recovery email on any account with chats, groups, channels or purchases in it.',
+            '<strong>Not on offer here:</strong> getting around a ban or a limit on a phone number. A different email address does not change the number, and we will not suggest ways around it.',
+          ] },
+          { p: 'We found no clause about disposable addresses in Telegram’s terms. That silence does not tell you a code will be delivered to our domain.' },
+        ],
+      },
+      {
+        id: 'telegram-alternatives',
+        heading: 'Safer choices than a disposable address',
+        blocks: [
+          { ul: [
+            '<strong>Google or Apple sign-in:</strong> if the login email screen offers it, the codes are tied to an account you already maintain.',
+            '<strong>A dedicated alias:</strong> a lasting forwarding address used only for Telegram keeps your main address out of the field and can still receive a recovery code years later.',
+            '<strong>A passkey:</strong> Telegram says you can set one up on a signed-in device and log in without an SMS code.',
+            '<strong>A password manager:</strong> storing the Two-Step Verification password means you rarely need the recovery message at all.',
+          ] },
+        ],
+      },
+      {
+        id: 'telegram-move',
+        heading: 'Already saved a temporary address? Replace it now',
+        blocks: [
+          { ol: [
+            'Keep at least one device signed in to Telegram until you finish.',
+            'If the temporary inbox is still live, add time to it so that any confirmation sent there can be read.',
+            'Recovery email: open Settings, then Privacy and Security, then Two-Step Verification, and replace the address. Telegram <a href="https://core.telegram.org/api/srp">verifies a recovery email with a code</a>, so confirm from the new mailbox.',
+            'Login email: change it from the signed-in app and enter the code sent to the new address.',
+            'Check the list under Settings, then Devices, and remove sessions you do not recognise.',
+          ] },
+          { p: 'If the inbox already expired, do the same from a signed-in device without delay. A new InboxForNow address is a different one and cannot collect mail meant for the old.' },
+        ],
+      },
+      {
+        id: 'telegram-code',
+        heading: 'Telegram code not arriving?',
+        blocks: [
+          { ol: [
+            'Read the login screen: it says whether the code went to the app, to SMS or to an email address.',
+            'Look for the chat named Telegram, with a blue check, on your other devices.',
+            'Enter your number in full international format, starting with the country code.',
+            'For an email code, search spam and check the address shown for typos.',
+            'If the address is an InboxForNow one, confirm the timer has not ended. Telegram may not deliver to our domain, and the <a href="/guides/email-not-arriving/">missing email steps</a> show how to tell the difference.',
+            'Still stuck: the FAQ points to the login support form and the official @smstelegram account. Never send anyone the code itself.',
+          ] },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I make a Telegram account with temp mail?', a: 'No. Registration is tied to a mobile number. An email address, temporary or not, is only a secondary channel for codes and password recovery after the account exists.' },
+      { q: 'Does Telegram require an email address?', a: 'Not from everyone. Telegram says some users are asked to set a login email, and its developer documents show that the request can be made mandatory before the app can be used.' },
+      { q: 'Is a temporary email safe as a Telegram recovery email?', a: 'It is worse than useless after expiry, because the settings screen suggests you are covered while the reset code has nowhere to go. Choose a mailbox you expect to own for years.' },
+      { q: 'What if I cannot access my Telegram login email?', a: 'Change it from another device that is still signed in. Without one, the app offers a reset by SMS code after a wait, and in some countries it says that needs Telegram Premium.' },
+      { q: 'Does Telegram block disposable email addresses?', a: 'We do not know. The FAQ, privacy policy and terms we read say nothing about disposable domains, and we have not tried ours on the login email screen.' },
+      { q: 'Will temp mail hide my phone number on Telegram?', a: 'No. The address and the number are separate fields, and changing one does nothing to the other. Who can see your number is controlled inside Telegram’s privacy settings.' },
+    ],
+    sources: [
+      { title: 'Telegram FAQ', url: 'https://telegram.org/faq', fact: 'Mobile numbers only, code delivery, passkeys, Devices list, 18-month inactivity default, login support.' },
+      { title: 'Telegram Privacy Policy', url: 'https://telegram.org/privacy', fact: 'Separate login and recovery addresses and what each is used for.' },
+      { title: 'Telegram Terms of Service', url: 'https://telegram.org/tos', fact: 'Minimum age of 18 for the EU, UK and Australia.' },
+      { title: 'Telegram API: authorization', url: 'https://core.telegram.org/api/auth', fact: 'Skippable and mandatory login email setup; email reset.' },
+      { title: 'Telegram API: two-factor authentication', url: 'https://core.telegram.org/api/srp', fact: 'Recovery email verification, 7-day reset from a signed-in session, account deletion as last resort.' },
+      { title: 'Telegram app text: reset login email', url: 'https://translations.telegram.org/en/android/login/LoginEmailResetMessage', fact: 'Change from another device, or reset by SMS after a wait.' },
+      { title: 'Telegram app text: Premium required for reset', url: 'https://translations.telegram.org/en/ios/login/Login.Email.PremiumRequiredText', fact: 'SMS reset can require Premium where SMS is costly.' },
+    ],
+    unverified: [
+      'Whether Telegram accepts or blocks disposable email domains, including ours',
+      'Who is asked for a login email, and how long the reset wait is',
+      'The exact menu path for changing a login email in each Telegram app',
     ],
   },
 ];
