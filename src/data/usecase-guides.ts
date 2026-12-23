@@ -15,7 +15,7 @@ export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] }
 export type GuideFaq = { q: string; a: string };
 export type GuideSource = { title: string; url: string; fact: string };
 export type UseCaseGuide = {
-  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook' | 'claude' | 'stripe' | 'paypal' | 'twitch' | 'roblox' | 'epic-games' | 'telegram' | 'slack';
+  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook' | 'gemini' | 'claude' | 'stripe' | 'paypal' | 'twitch' | 'roblox' | 'epic-games' | 'telegram' | 'slack';
   /** Overrides the default "Temporary Email for X" document title. */
   title?: string;
   /** Overrides the default social-image description. */
@@ -2634,6 +2634,126 @@ export const guides: UseCaseGuide[] = [
       'Whether Claude accepts or blocks disposable email domains, including ours',
       'Whether Claude accepts plus-tagged addresses',
       'What Anthropic support can restore for an account with a lost inbox',
+    ],
+  },
+  {
+    slug: 'gemini',
+    title: 'Temp Mail for Gemini: Check If You Need an Account',
+    heading: 'Temp mail for Gemini: you are really making a Google Account',
+    description:
+      'Temp mail for Gemini is rarely needed, as some features work signed out. See what a Google Account on an expiring email loses and how to fix it.',
+    reviewed: '2026-12-23',
+    intro:
+      'If you just want to try Gemini, open gemini.google.com first: Google says some features work without signing in. Anything more, including saved history, needs a Google Account, and that account should not rest on a temporary address. It is the sign-in for far more than a chatbot, and its notices and recovery messages can follow the email you gave.',
+    sections: [
+      {
+        id: 'gemini-noaccount',
+        heading: 'Do you need an email address at all?',
+        blocks: [
+          { p: 'Google’s <a href="https://support.google.com/gemini/answer/13278668">sign-in requirements for Gemini Apps</a> say you can use some features of the web app signed out. To save your history or use more, you sign in with a personal Google Account, or with a work or school account that an administrator has enabled.' },
+          { p: 'You may already have one. Google notes that anyone who has signed in to <a href="https://support.google.com/accounts/answer/27441">Gmail, Maps, YouTube or another product</a> has a Google Account and can reuse it. That removes the need for any new address.' },
+          { p: 'Ages matter: 13 or your country’s minimum for a personal or school account, and 18 with a work account.' },
+        ],
+      },
+      {
+        id: 'gemini-uses',
+        heading: 'What Google sends to a non-Gmail sign-up address',
+        blocks: [
+          { p: 'You can create a Google Account with an address you already own. When you do, that mailbox takes on several jobs:' },
+          { ul: [
+            '<strong>Account creation:</strong> Google sends a <a href="https://support.google.com/accounts/answer/63950">verification code</a>, and without verifying you cannot finish creating the account.',
+            '<strong>Sign-in name:</strong> the address is how you identify yourself to Google services.',
+            '<strong>Notifications:</strong> account messages go to the non-Google address you signed up with unless you change the contact email.',
+          ] },
+          { p: 'So a temporary inbox may get you through the first screen and then sit at the centre of an account that also covers Drive, YouTube and Play.' },
+        ],
+      },
+      {
+        id: 'gemini-expiry',
+        heading: 'What an expired inbox breaks',
+        blocks: [
+          { p: 'Here an address begins with 10 minutes. While it is running you can add time, though never more than 24 hours from the current moment, and our scheduled clean-up, which runs every 5 minutes, then deletes expired inboxes and their mail. A Google Account outlives that by years.' },
+          { ul: [
+            '<strong>Security alerts arrive nowhere,</strong> so a stranger’s sign-in can pass unnoticed.',
+            '<strong>Verification prompts stall</strong> if Google asks you to confirm the address again.',
+            '<strong>Recovery gets harder.</strong> Google says recovery information cannot be added once you are locked out or in the recovery process.',
+            '<strong>Your chats go with the account.</strong> Losing access to it means losing access to saved Gemini history.',
+          ] },
+        ],
+      },
+      {
+        id: 'gemini-fit',
+        heading: 'Reasonable and unreasonable uses',
+        blocks: [
+          { ul: [
+            '<strong>Reasonable:</strong> using our inbox as the recipient while testing mail from a program you wrote, including one that calls the Gemini API.',
+            '<strong>Not reasonable:</strong> the sign-up or recovery address of any Google Account you want to keep, above all one with a paid plan, files or photos.',
+            '<strong>Not something we support:</strong> churning out accounts to stretch free limits or to get around an age rule or an account block.',
+          ] },
+        ],
+      },
+      {
+        id: 'gemini-alternatives',
+        heading: 'Better choices than a disposable address',
+        blocks: [
+          { ul: [
+            '<strong>Stay signed out</strong> for a quick question, and keep personal details out of the prompt.',
+            '<strong>Use the account you have,</strong> after checking its recovery phone and email.',
+            '<strong>Make a separate Gmail address</strong> if you want AI experiments apart from your main life. It comes with its own lasting inbox.',
+            '<strong>Use another permanent mailbox</strong> you already own, if you prefer no new Gmail.',
+          ] },
+          { p: 'Weighing other assistants too? See the email rules we found for <a href="/use-case/claude/">Claude</a> and <a href="/use-case/chatgpt/">ChatGPT</a>.' },
+        ],
+      },
+      {
+        id: 'gemini-fix',
+        heading: 'Built a Google Account on temporary mail? Repair it now',
+        blocks: [
+          { p: 'Timing matters here. Google warns that after you change recovery details it <a href="https://support.google.com/accounts/answer/183723">may send codes to the previous ones for 7 days</a>, longer than our longest inbox. Stay signed in throughout.' },
+          { ol: [
+            'Extend the temporary inbox to the maximum while it still exists.',
+            'Add a recovery email and a recovery phone that you control. A new phone number can take up to 7 days to take effect.',
+            'Add a lasting <a href="https://support.google.com/accounts/answer/176347">alternate email</a> and click the link Google sends to it.',
+            'For a permanent fix, Google says a non-Gmail account can switch by <a href="https://support.google.com/accounts/answer/19870">adding Gmail to the account</a>.',
+            'Check the contact email, so notifications reach a mailbox you read.',
+          ] },
+          { p: 'Already locked out and the inbox gone? Try Google’s account recovery; Google decides the outcome. We cannot bring back the old address, because ours are generated at random.' },
+        ],
+      },
+      {
+        id: 'gemini-code',
+        heading: 'Google verification code not arriving?',
+        blocks: [
+          { ol: [
+            'Check the address you typed. A small typo means the code went to someone else’s mailbox or nowhere.',
+            'Look in spam and bulk folders.',
+            'Add account-verification-noreply@google.com to your address book and ask for a new message.',
+            'If a verification link fails, paste it into the address bar, or request a fresh one if it expired.',
+            'On InboxForNow, confirm the countdown has time left. Google may not send to our domain; switch to a lasting address rather than retrying. Our <a href="/guides/email-not-arriving/">guide to codes that never show up</a> helps separate the causes.',
+          ] },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I use Gemini with temp mail?', a: 'Only indirectly, as the address on a new Google Account, and we advise against it. A temporary inbox is not a Gmail account and will usually be gone by the time the account next writes to you.' },
+      { q: 'Can I use Gemini without signing in?', a: 'Google says some features of the web app are available without signing in. Saving history and other features need a Google Account.' },
+      { q: 'Does Google accept disposable email addresses for new accounts?', a: 'We do not know. Google documents sign-up with an existing address and a code, but we have not tested whether that code reaches our domains.' },
+      { q: 'How old do I have to be to use Gemini?', a: 'With a personal or school Google Account, at least 13 or the minimum age in your country. With a work account, 18.' },
+      { q: 'Is a Google Account the same as a Gmail address?', a: 'No. Google treats them as separate: an account can sign in with a non-Google address, and Gmail is one of the services it can include.' },
+      { q: 'Can a work or school address be used instead?', a: 'A work or school Google Account works with Gemini only if the administrator allows it, and the organization controls that account. Keep personal chats on a personal one.' },
+    ],
+    sources: [
+      { title: 'Gemini Apps Help: what you need to sign in', url: 'https://support.google.com/gemini/answer/13278668', fact: 'Signed-out use, account types and age limits.' },
+      { title: 'Google Account Help: create a Google Account', url: 'https://support.google.com/accounts/answer/27441', fact: 'Existing email sign-up, account versus Gmail, notification address.' },
+      { title: 'Google Account Help: verify your account', url: 'https://support.google.com/accounts/answer/63950', fact: 'Code to a non-Google address and delivery troubleshooting.' },
+      { title: 'Google Account Help: recovery information', url: 'https://support.google.com/accounts/answer/183723', fact: 'Recovery details, lockout limit and the 7-day transition.' },
+      { title: 'Google Account Help: alternate email', url: 'https://support.google.com/accounts/answer/176347', fact: 'Adding and verifying another sign-in address.' },
+      { title: 'Google Account Help: change your account email', url: 'https://support.google.com/accounts/answer/19870', fact: 'Moving from a non-Gmail to a Gmail address.' },
+    ],
+    unverified: [
+      'Whether Google accepts or blocks disposable email domains, including ours',
+      'Whether a particular new account will also be asked for a phone number',
+      'What Google’s account recovery will decide in any case',
     ],
   },
 ];

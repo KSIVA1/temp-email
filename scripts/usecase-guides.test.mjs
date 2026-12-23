@@ -13,6 +13,7 @@ const EXTRA_OFFICIAL = {
   paypal: /^https:\/\/(www\.paypal\.com\/us\/legalhub\/|developer\.paypal\.com\/sandbox-testing\/)/,
   stripe: /^https:\/\/(stripe\.com\/legal\/|support\.stripe\.com\/questions\/|docs\.stripe\.com\/)/,
   claude: /^https:\/\/(support\.claude\.com\/en\/articles\/|www\.anthropic\.com\/legal\/|support\.google\.com\/mail\/)/,
+  gemini: /^https:\/\/support\.google\.com\/(gemini|accounts)\/answer\//,
   facebook: /^https:\/\/(www\.facebook\.com\/(help\/\d+|terms)$|support\.google\.com\/a\/users\/answer\/)/,
   discord: /^https:\/\/(support\.discord\.com\/hc\/en-us\/articles\/|discord\.com\/(terms|guidelines)$|support\.google\.com\/a\/users\/answer\/)/,
   netflix: /^https:\/\/(help\.netflix\.com\/en\/|support\.google\.com\/mail\/)/,
@@ -29,6 +30,7 @@ const OFFICIAL = /^https:\/\/(help\.instagram\.com|support\.tiktok\.com|www\.tik
 
 // Guides that replaced a template page, each with the statements it must keep.
 const REPLACED_TEMPLATE = {
+  gemini: [/some features work without signing in/, /for 7 days/, /13 or your country’s minimum/, /Not something we support/],
   claude: [/Do not create a Claude account with a temporary email address/, /cannot currently be changed/, /at least 18/, /We give no help with either/, /phone number that can receive a text/],
   // Money: refusal first. Our inbox matches addresses exactly, so Stripe's tagged test formats must be flagged.
   stripe: [/Never register a real Stripe account with a temporary address/, /send no customer email by default/, /matches the address exactly and rejects tagged variants/, /We will not help with that/],
