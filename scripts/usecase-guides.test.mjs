@@ -5,6 +5,7 @@ import { guides } from '../src/data/usecase-guides.ts';
 import { eduGuide } from '../src/data/edu-guide.ts';
 
 const EXTRA_OFFICIAL = {
+  slack: /^https:\/\/(slack\.com\/(help\/articles\/|terms-of-service\/user$)|www\.salesforce\.com\/en-us\/wp-content\/uploads\/sites\/4\/documents\/legal\/|support\.google\.com\/mail\/)/,
   facebook: /^https:\/\/(www\.facebook\.com\/(help\/\d+|terms)$|support\.google\.com\/a\/users\/answer\/)/,
   discord: /^https:\/\/(support\.discord\.com\/hc\/en-us\/articles\/|discord\.com\/(terms|guidelines)$|support\.google\.com\/a\/users\/answer\/)/,
   netflix: /^https:\/\/(help\.netflix\.com\/en\/|support\.google\.com\/mail\/)/,
@@ -19,8 +20,28 @@ const ADDON = new Set(['venmo', 'reddit', 'spotify', 'amazon', 'twitter', 'steam
 const UNSOURCED = new Set(['reddit', 'twitter']);
 const OFFICIAL = /^https:\/\/(help\.instagram\.com|support\.tiktok\.com|www\.tiktok\.com\/support|help\.venmo\.com|support\.google\.com\/(youtube|accounts)|support\.spotify\.com|help\.steampowered\.com|digprjsurvey\.amazon\.com\/csad\/help)\//;
 
-test('covers instagram, tiktok, youtube, venmo, reddit, spotify, amazon, twitter, steam, netflix, chatgpt, notion, discord and facebook', () => {
-  assert.deepEqual(guides.map((g) => g.slug).sort(), ['amazon', 'chatgpt', 'discord', 'facebook', 'instagram', 'netflix', 'notion', 'reddit', 'spotify', 'steam', 'tiktok', 'twitter', 'venmo', 'youtube']);
+// Guides that replaced a template page, each with the statements it must keep.
+const REPLACED_TEMPLATE = {
+  slack: [/Do not join or create a Slack workspace you care about with a temporary address/, /not available for consumer purposes/, /under 16/, /we do not help with that/],
+};
+
+test('covers the older guides and every replaced template page', () => {
+  assert.deepEqual(guides.map((g) => g.slug).sort(), ['amazon', 'chatgpt', 'discord', 'facebook', 'instagram', 'netflix', 'notion', 'reddit', 'spotify', 'steam', 'tiktok', 'twitter', 'venmo', 'youtube', ...Object.keys(REPLACED_TEMPLATE)].sort());
+});
+
+test('guides that replaced a template page answer first, keep their safety statements and stay in range', () => {
+  for (const [slug, required] of Object.entries(REPLACED_TEMPLATE)) {
+    const g = guides.find((x) => x.slug === slug);
+    const all = texts(g).map(strip).join(' ');
+    assert.ok(g.title.length <= 60, `${slug}: title ${g.title.length}`);
+    assert.ok(g.description.length >= 120 && g.description.length <= 155, `${slug}: description ${g.description.length}`);
+    for (const pattern of required) assert.match(all, pattern, `${slug}: ${pattern}`);
+    assert.doesNotMatch(all, /bypass|evade|unlimited (free )?(trials|accounts)/i, slug);
+    inventedInbox(all, slug);
+    const words = all.split(/\s+/).length;
+    assert.ok(words >= 800 && words <= 1500, `${slug}: ${words} words`);
+    assert.equal(new Set(g.sources.map((s) => s.url)).size, g.sources.length, `${slug}: duplicate source`);
+  }
 });
 
 test('each guide has depth, unique ids and a real FAQ', () => {

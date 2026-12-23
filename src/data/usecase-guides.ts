@@ -15,7 +15,7 @@ export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] }
 export type GuideFaq = { q: string; a: string };
 export type GuideSource = { title: string; url: string; fact: string };
 export type UseCaseGuide = {
-  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook';
+  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook' | 'slack';
   /** Overrides the default "Temporary Email for X" document title. */
   title?: string;
   heading: string;
@@ -1639,6 +1639,144 @@ export const guides: UseCaseGuide[] = [
       'How long a Facebook confirmation link or reset code stays valid',
       'Whether account recovery will succeed in any particular case',
       'Which menus and options you will see while Facebook moves people to Meta Accounts',
+    ],
+  },
+  {
+    slug: 'slack',
+    title: 'Temp Mail for Slack: Codes, Invites and Lost Access',
+    heading: 'Temp mail for Slack: your address is your way back into a workspace',
+    description:
+      'Temp mail for Slack: what Slack sends to your address, how an expired inbox can lock you out of a workspace, and how to change the email in time.',
+    reviewed: '2026-12-23',
+    intro:
+      'Do not join or create a Slack workspace you care about with a temporary address. Slack’s email sign-in asks you to type a code from your inbox, and password resets go there too. When an InboxForNow inbox expires, both routes stop, and getting back in usually depends on a workspace owner or admin.',
+    sections: [
+      {
+        id: 'slack-uses',
+        heading: 'What Slack sends to your email address',
+        blocks: [
+          { p: 'Slack treats the address as the key to your account and as the place for notices. Its help center describes these messages:' },
+          { ul: [
+            '<strong>Sign-in codes:</strong> after you enter your address on the <a href="https://slack.com/help/articles/212681477-Sign-in-to-Slack">sign-in screen</a>, you confirm with a passkey, a code from your inbox, or single sign-on where your company requires it.',
+            '<strong>Joining:</strong> entering your address at slack.com/signin brings a confirmation code, and an <a href="https://slack.com/help/articles/212675257-Join-a-Slack-workspace">invitation to a workspace</a> arrives as an email with a Join Now button.',
+            '<strong>Password reset:</strong> you need the inbox on the account to <a href="https://slack.com/help/articles/201909068-Reset-your-password">reset or add a password</a>.',
+            '<strong>Missed messages:</strong> direct message and mention alerts are emailed when you are not active in the app, <a href="https://slack.com/help/articles/218876627-Trouble-receiving-emails-from-Slack">bundled every 15 minutes or every hour</a>.',
+          ] },
+          { p: 'One address can belong to many workspaces, but Slack creates a separate account in each. Losing the inbox therefore affects every workspace that shares it.' },
+        ],
+      },
+      {
+        id: 'slack-expiry',
+        heading: 'What an expired inbox costs you in Slack',
+        blocks: [
+          { p: 'An inbox here opens with 10 minutes on the clock. While it is live you can add time, never beyond 24 hours from the present. After that it refuses new mail, and a sweep running every 5 minutes erases it. A Slack account normally has to last much longer. The damage depends on your role:' },
+          { ul: [
+            '<strong>Invited member:</strong> on a device that is already signed in you may carry on for a while. The next emailed code or password reset has nowhere to land.',
+            '<strong>Guest or contractor:</strong> the person who invited you can send a new invitation to a different address, which may mean starting again with a new account.',
+            '<strong>Person who created the workspace:</strong> you are its Primary Owner. Slack says nobody can <a href="https://slack.com/help/articles/204475027-Deactivate-a-members-account">deactivate the Primary Owner</a> until that person transfers ownership, so a dead address on the top account is an awkward thing to leave behind.',
+          ] },
+          { p: 'Your messages do not live in your mailbox. Under Slack’s <a href="https://slack.com/terms-of-service/user">User Terms</a>, content sent in a workspace belongs to the customer who runs it. Losing your address costs you access, while the conversation history stays with the workspace.' },
+        ],
+      },
+      {
+        id: 'slack-gate',
+        heading: 'Why a throwaway address may not get you in at all',
+        blocks: [
+          { ul: [
+            '<strong>Approved domains:</strong> owners and admins can <a href="https://slack.com/help/articles/115004856503-Manage-how-people-join-your-workspace">let anyone at a chosen email domain join</a>. A temporary domain will not match your company’s.',
+            '<strong>Single sign-on:</strong> where a company turns it on, it overrides those signup settings and you sign in through the employer’s identity system.',
+            '<strong>Invitations:</strong> an invite goes to one specific address. If the sender typed your work address, a different inbox receives nothing.',
+          ] },
+          { p: 'Read the rules too. Salesforce’s <a href="https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/Agreements/policies/ExternalFacing_Services_Policy.pdf">acceptable use policy</a>, which covers Slack, says Slack is not available for consumer purposes because it is meant for businesses and organizations. The User Terms also exclude anyone under 16. Neither document, as far as we read them, mentions temporary addresses, which is not the same as permission.' },
+        ],
+      },
+      {
+        id: 'slack-fit',
+        heading: 'When is a temporary address reasonable for Slack?',
+        blocks: [
+          { p: 'Rarely. Slack accounts are built around people who come back, so the fair cases are narrow.' },
+          { ul: [
+            '<strong>Possibly fine:</strong> receiving one message while you test a signup or notification flow in software you own, with made-up data.',
+            '<strong>Poor idea:</strong> an employer or client workspace, a community you want to stay in, a paid workspace, or any workspace you create for other people.',
+            '<strong>Not acceptable:</strong> posing as a colleague, or coming back to a workspace that removed you. A new address does not change who was removed, and we do not help with that.',
+          ] },
+        ],
+      },
+      {
+        id: 'slack-alternatives',
+        heading: 'Better ways to keep Slack mail out of your main inbox',
+        blocks: [
+          { ul: [
+            '<strong>Work address for work:</strong> Slack suggests your work email when joining, and a company-domain address when you create a workspace for your business.',
+            '<strong>Turn down the email, keep the account:</strong> if clutter is the worry, change notification preferences inside Slack and leave the sign-in address alone.',
+            '<strong>Plus addressing:</strong> Gmail lets you add a tag such as yourname+slack@gmail.com and <a href="https://support.google.com/mail/answer/22370">filter what arrives</a>.',
+            '<strong>A second mailbox or forwarding alias:</strong> useful for hobby communities, as long as you keep it switched on for as long as you want the membership.',
+          ] },
+        ],
+      },
+      {
+        id: 'slack-change',
+        heading: 'Already used a temporary address? Change it while the inbox is open',
+        blocks: [
+          { p: 'Slack’s <a href="https://slack.com/help/articles/207262907-Change-your-email-address">email change steps</a> ask for your password, so deal with that first.' },
+          { ol: [
+            'Add time to the inbox with the <strong>+ 24 hours</strong> button further down this page.',
+            'No password yet? Choose the reset option in your Slack account settings while the temporary inbox can still receive the link.',
+            'Open my.slack.com/account, expand <strong>Email Address</strong>, enter your password and the new address, then select <strong>Update Email</strong>.',
+            'In the new mailbox, open the message titled “Confirm your new email address” and confirm it.',
+            'If Slack asks you to sign in at that point, use the old address, then save the change.',
+            'Repeat for every workspace, because each account is separate.',
+          ] },
+          { p: 'Companies with single sign-on may block members from editing personal details. In that case ask your IT team to make the change.' },
+        ],
+      },
+      {
+        id: 'slack-lost',
+        heading: 'The inbox is already gone: what you can still do',
+        blocks: [
+          { p: 'Ask a workspace owner or admin to update the address on your account. Slack’s password help names this as the route when you cannot reach the mailbox, and notes that admins cannot see or set your password. If two-factor codes are the obstacle, an owner or admin can also <a href="https://slack.com/help/articles/204509068-Set-up-two-factor-authentication">switch off 2FA for your account</a>.' },
+          { p: 'If you were the only owner, there is nobody inside the workspace to ask, and your remaining option is Slack support. We do not know what proof it requires. Making a new inbox here will not help, because it produces a different address.' },
+        ],
+      },
+      {
+        id: 'slack-code',
+        heading: 'Slack code or invitation not arriving?',
+        blocks: [
+          { ol: [
+            'Check the address for typos, and try your other work or personal address: people often created the account with the one they forgot about.',
+            'Search spam, junk and any mailbox filters.',
+            'On a company mailbox, ask IT to allow mail from @slack.com and @slack-mail.com. Slack mentions both domains.',
+            'For a missing invitation, ask the sender to confirm the address and send it again. Owners and admins can see pending invitations.',
+            'On an InboxForNow address, check that the timer is running and the page is connected. A sender can refuse our domain, so switch to a lasting address if nothing arrives. The <a href="/guides/email-not-arriving/">delivery troubleshooting guide</a> goes further.',
+          ] },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I use temp mail for Slack?', a: 'A temporary inbox can display a Slack message if Slack delivers to its domain, which we have not tested. The problem comes later: sign-in codes and resets keep going to that address after the inbox has been deleted.' },
+      { q: 'Does Slack block disposable email addresses?', a: 'We found no published rule either way in the help pages or terms we read. A particular workspace can still shut you out by limiting signups to its own email domain or by requiring single sign-on.' },
+      { q: 'Can I create a Slack account without an email address?', a: 'Plan on having one. Slack offers Apple and Google sign-in as well as email, but those accounts carry an address too, and frontline members who sign in with a username still receive a verification code by email.' },
+      { q: 'Can I change the email on my Slack account later?', a: 'Yes, from your account settings, with your password and a confirmation from the new mailbox. Single sign-on workspaces may not allow it, and each workspace account is changed separately.' },
+      { q: 'What happens to my Slack messages if the temporary email expires?', a: 'They stay in the workspace. What you lose is a way to prove the account is yours when Slack asks for a code, so ask an owner or admin to update the address before you need to sign in.' },
+      { q: 'I signed in with Apple using a hidden address. Can I move it?', a: 'Slack says you can request a password reset, set a password and then enter a different email in your account settings, or revoke Apple access and create a new account with a visible address.' },
+    ],
+    sources: [
+      { title: 'Sign in to Slack', url: 'https://slack.com/help/articles/212681477-Sign-in-to-Slack', fact: 'Passkey, emailed code or SSO; Apple relay email options.' },
+      { title: 'Join a Slack workspace', url: 'https://slack.com/help/articles/212675257-Join-a-Slack-workspace', fact: 'Confirmation code, invitations, separate account per workspace.' },
+      { title: 'Change your email address', url: 'https://slack.com/help/articles/207262907-Change-your-email-address', fact: 'Password, confirmation at the new address, SSO restriction.' },
+      { title: 'Reset your password', url: 'https://slack.com/help/articles/201909068-Reset-your-password', fact: 'Inbox required; an owner or admin can update the address.' },
+      { title: 'Trouble receiving emails from Slack', url: 'https://slack.com/help/articles/218876627-Trouble-receiving-emails-from-Slack', fact: 'Sender domains, invitations and notification batching.' },
+      { title: 'Manage how people join your workspace', url: 'https://slack.com/help/articles/115004856503-Manage-how-people-join-your-workspace', fact: 'Approved email domains and the SSO override.' },
+      { title: 'Deactivate a member’s account', url: 'https://slack.com/help/articles/204475027-Deactivate-a-members-account', fact: 'The Primary Owner must transfer ownership first.' },
+      { title: 'Set up two-factor authentication', url: 'https://slack.com/help/articles/204509068-Set-up-two-factor-authentication', fact: 'Owners and admins can disable 2FA for a locked-out member.' },
+      { title: 'Slack User Terms of Service (effective February 17, 2023)', url: 'https://slack.com/terms-of-service/user', fact: 'Workspace content ownership and the age requirement.' },
+      { title: 'Salesforce Acceptable Use and External-Facing Services Policy', url: 'https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/Agreements/policies/ExternalFacing_Services_Policy.pdf', fact: 'Slack is for businesses and organizations, not consumer use.' },
+      { title: 'Gmail Help: use Gmail aliases', url: 'https://support.google.com/mail/answer/22370', fact: 'Tagged addresses reach the same mailbox.' },
+    ],
+    unverified: [
+      'Whether Slack accepts or blocks disposable email domains, including ours',
+      'How long a Slack confirmation code stays valid',
+      'What Slack support asks from an owner who has lost the inbox',
     ],
   },
 ];

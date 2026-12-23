@@ -22,6 +22,7 @@ export const editorialDates: Record<string, string> = {
   '/use-case/steam/': '2026-12-21',
   '/use-case/venmo/': '2026-12-19',
   '/use-case/twitter/': '2026-12-21',
+  '/use-case/slack/': '2026-12-23',
   '/privacy/': '2026-10-11',
   '/terms/': '2026-10-09',
   '/guides/': '2026-12-22',
