@@ -363,7 +363,7 @@ export const guides: UseCaseGuide[] = [
     slug: 'reddit',
     heading: 'Temp mail for Reddit: what an email does for an account you want to keep',
     description:
-      'Thinking of temp mail for Reddit? An email on a Reddit account typically handles verification, password resets and notices. See where a 10-minute inbox is fine and where you risk losing the account.',
+      'Temp mail for Reddit: when a 10-minute inbox is fine, when it can cost you the account, and how to move to a lasting email before it expires.',
     reviewed: '2026-12-19',
     intro:
       'On most websites, including social ones like Reddit, the email on an account is what you use to verify it, reset a forgotten password and receive notifications. A temporary inbox that expires after ten minutes can receive the first message, but it cannot do any of the later jobs, so it only suits an account you are happy to lose.',
@@ -637,7 +637,7 @@ export const guides: UseCaseGuide[] = [
     slug: 'twitter',
     heading: 'Temp mail for X (Twitter): what an email does for an account you want to keep',
     description:
-      'Temp mail for X (formerly Twitter): see what an email address typically does on a social account, where a 10-minute inbox is fine, and where it puts the account at risk.',
+      'Temp mail for Twitter, now X: what the email on an account does, when a 10-minute inbox is fine, and when it puts your handle at risk.',
     reviewed: '2026-12-21',
     intro:
       'On a social network such as X, formerly Twitter, the email on an account usually does three jobs: it confirms the address is yours, it is a route back in after a forgotten password, and it carries notices. A temporary inbox can catch the first message, but it cannot do the later jobs once it expires, so it suits only an account you would not miss. This guide describes those general patterns and makes no claim about X’s own rules.',
