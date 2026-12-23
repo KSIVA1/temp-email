@@ -1924,13 +1924,13 @@ export const guides: UseCaseGuide[] = [
   },
   {
     slug: 'epic-games',
-    title: 'Temp Mail for Epic Games: Protect Your Game Library',
+    title: 'Temp Mail for Epic Games and Fortnite: What Can Go Wrong',
     heading: 'Temp mail for Epic Games: do not park a game library on a timer',
     description:
-      'Temp mail for Epic Games is risky for any account with games in it. See what an expired inbox breaks, safer options and how to move to a real email.',
+      'Temp mail for Epic Games or Fortnite puts your games and skins on a timer. See what breaks when the inbox expires, and safer ways to avoid spam.',
     reviewed: '2026-12-23',
     intro:
-      'Do not register an Epic Games account you intend to play on with a temporary address. Purchases and progress pile up over months, while an InboxForNow inbox is measured in minutes and hours. This page does not report Epic’s own account rules, because we have not reviewed its help pages or terms. It covers what an expiring address does and how to protect a game account.',
+      'Do not register an Epic Games account you intend to play on with a temporary address. That includes Fortnite, which uses the same account. Purchases and progress pile up over months, while an InboxForNow inbox is measured in minutes and hours. This page does not report Epic’s own account rules, because we have not reviewed its help pages or terms. It covers what an expiring address does and how to protect a game account.',
     sections: [
       {
         id: 'epic-stakes',
