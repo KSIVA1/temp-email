@@ -15,7 +15,7 @@ export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] }
 export type GuideFaq = { q: string; a: string };
 export type GuideSource = { title: string; url: string; fact: string };
 export type UseCaseGuide = {
-  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook' | 'telegram' | 'slack';
+  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook' | 'epic-games' | 'telegram' | 'slack';
   /** Overrides the default "Temporary Email for X" document title. */
   title?: string;
   heading: string;
@@ -1894,6 +1894,128 @@ export const guides: UseCaseGuide[] = [
       'Whether Telegram accepts or blocks disposable email domains, including ours',
       'Who is asked for a login email, and how long the reset wait is',
       'The exact menu path for changing a login email in each Telegram app',
+    ],
+  },
+  {
+    slug: 'epic-games',
+    title: 'Temp Mail for Epic Games: Protect Your Game Library',
+    heading: 'Temp mail for Epic Games: do not park a game library on a timer',
+    description:
+      'Temp mail for Epic Games is risky for any account with games in it. See what an expired inbox breaks, safer options and how to move to a real email.',
+    reviewed: '2026-12-23',
+    intro:
+      'Do not register an Epic Games account you intend to play on with a temporary address. Purchases and progress pile up over months, while an InboxForNow inbox is measured in minutes and hours. This page does not report Epic’s own account rules, because we have not reviewed its help pages or terms. It covers what an expiring address does and how to protect a game account.',
+    sections: [
+      {
+        id: 'epic-stakes',
+        heading: 'What a game account collects over time',
+        blocks: [
+          { p: 'A signup form makes the email field look like a formality. The value arrives later, and it is worth listing before you choose an address:' },
+          { ul: [
+            '<strong>Things you paid for:</strong> games, add-ons and any in-game currency or cosmetic items.',
+            '<strong>Things you earned:</strong> save progress, ranks, rewards and unlocks that money cannot replace.',
+            '<strong>Connections:</strong> friends lists and any console or platform profiles you link to the account.',
+            '<strong>Evidence:</strong> order confirmations that show when you bought something and with which address.',
+          ] },
+          { p: 'If even one line applies, the account deserves a mailbox that will still open next year.' },
+        ],
+      },
+      {
+        id: 'epic-expiry',
+        heading: 'What an expired inbox takes away',
+        blocks: [
+          { p: 'Here is the clock on our side. A new inbox lasts 10 minutes, you can push that out to at most 24 hours from the current time while it is still open, and a cleanup task that runs every 5 minutes removes inboxes whose time is up, messages included. Attachments are dropped on arrival, so this is no place to file a receipt either.' },
+          { p: 'Picture a normal sequence. You sign up on a Friday evening, read one confirmation and close the tab. Three weeks later you sign in on a friend’s console, or you forget the password after a school break. Most online services answer both moments by writing to the address on file. That address now rejects mail, and nobody, including us, can bring it back.' },
+          { ul: [
+            '<strong>A code sent by email</strong> has no destination.',
+            '<strong>A password reset</strong> cannot be completed from the dead inbox.',
+            '<strong>A warning about an unfamiliar sign-in</strong> is never seen, which is often the most costly gap.',
+            '<strong>An email change</strong> that requires approval from the old address may stall.',
+          ] },
+        ],
+      },
+      {
+        id: 'epic-fit',
+        heading: 'When a temporary address is reasonable for gamers',
+        blocks: [
+          { ul: [
+            '<strong>Reasonable:</strong> a throwaway message with no account behind it, or testing the signup email of a fan site or tournament tool that you are building yourself.',
+            '<strong>Unreasonable:</strong> any account you buy on, any account a child will keep playing, and any account linked to a console.',
+            '<strong>Off the table:</strong> extra accounts to repeat a giveaway, to get around a suspension or to sell on. Those can breach a game’s rules, and we give no instructions for them.',
+          ] },
+          { p: 'Giveaways are the usual temptation. A second account splits your library, so the free title ends up somewhere you may never sign into again.' },
+        ],
+      },
+      {
+        id: 'epic-family',
+        heading: 'Setting up an account for a child',
+        blocks: [
+          { p: 'Young players rarely think about recovery, so the adult should. Before handing over the controller:' },
+          { ul: [
+            'Use a mailbox a parent or guardian controls, not an address the child invented for one evening.',
+            'Keep the password with the adult, in a password manager, and check whether purchases can require approval.',
+            'Look through the account and device settings for parental controls, spending limits and chat options.',
+            'Tell the child that offers of free items in exchange for a password or login code are a common trick, and that codes are never shared.',
+          ] },
+        ],
+      },
+      {
+        id: 'epic-alternatives',
+        heading: 'Keep the spam down without losing the account',
+        blocks: [
+          { ul: [
+            '<strong>A plus address:</strong> Gmail documents <a href="https://support.google.com/mail/answer/22370">tags such as yourname+games@gmail.com</a>, which you can filter into their own label.',
+            '<strong>A gaming-only mailbox:</strong> one lasting account for every game store keeps marketing away from work and school mail.',
+            '<strong>A forwarding alias</strong> that you control and do not intend to switch off.',
+          ] },
+          { p: 'Then harden the account itself. The US cybersecurity agency CISA advises a <a href="https://www.cisa.gov/audiences/individuals-and-families/use-strong-passwords">unique password of at least 16 characters</a> for every account, ideally kept in a password manager, and <a href="https://www.cisa.gov/audiences/individuals-and-families/mfa">multifactor authentication</a> wherever it is offered. Protect the mailbox the same way, since whoever opens it can usually reset the rest.' },
+        ],
+      },
+      {
+        id: 'epic-move',
+        heading: 'Signed up with a temporary address already?',
+        blocks: [
+          { ol: [
+            'Stay signed in wherever you are, and open the inbox tab if it still exists.',
+            'Press <strong>+ 24 hours</strong> on the inbox further down this page before touching the account.',
+            'Find the email setting in your Epic account and enter a mailbox you own.',
+            'Read any approval message in whichever inbox receives it, old or new.',
+            'Sign out and back in, then request one password reset to prove that mail reaches the new address.',
+          ] },
+          { p: 'If the temporary inbox has gone, a session that is still signed in is your best chance, so do not log out to experiment. Failing that, contact Epic’s official support and gather what you can: the old address, your display name, payment records from your bank or card and any console profile that was linked. Do not pay strangers who promise to recover accounts.' },
+        ],
+      },
+      {
+        id: 'epic-code',
+        heading: 'Verification email not arriving?',
+        blocks: [
+          { ol: [
+            'Check the spelling of the address shown on the signup screen.',
+            'Search spam, junk and promotions folders in a regular mailbox.',
+            'Ask for one resend, then use only the latest message.',
+            'Confirm you are on Epic’s real website or app before typing any code.',
+            'With an InboxForNow address, make sure the countdown is still running. A sender may decline our domain, and requesting again will not fix that; change to a lasting address. See <a href="/guides/email-not-arriving/">why verification emails go missing</a>.',
+          ] },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I use temp mail for Epic Games or Fortnite?', a: 'We advise against it for any account you will play on. We have not tested whether Epic’s signup will deliver to our domains, and even a delivered code does not stop the address dying when its timer ends.' },
+      { q: 'Does Epic Games block disposable email addresses?', a: 'This page has no verified answer. We have not reviewed Epic’s rules, so check its current terms and signup messages rather than relying on reports from other players.' },
+      { q: 'Can I recover an Epic account if the temporary email is gone?', a: 'Not through this inbox. Try a device that is still signed in, then go to Epic’s official support with proof of ownership. Nobody can promise that support will restore it.' },
+      { q: 'Should my child use a temporary email to keep spam away?', a: 'No. A parent-controlled mailbox or alias keeps the spam contained and also lets an adult see security alerts and purchase confirmations.' },
+      { q: 'Is it safe to keep receipts in a temporary inbox?', a: 'No. Messages are deleted with the inbox and attachments are not kept. Purchase records belong in a mailbox you can search months later.' },
+      { q: 'What about the free games offered to new accounts?', a: 'Claim offers on the one account you actually keep. A second account made just for a giveaway scatters your library and may break the store’s rules.' },
+    ],
+    sources: [
+      { title: 'CISA: use strong passwords', url: 'https://www.cisa.gov/audiences/individuals-and-families/use-strong-passwords', fact: 'Long, unique passwords and password managers. General advice, not Epic-specific.' },
+      { title: 'CISA: turn on multifactor authentication', url: 'https://www.cisa.gov/audiences/individuals-and-families/mfa', fact: 'A second sign-in step where an account offers it. General advice.' },
+      { title: 'Gmail Help: use Gmail aliases', url: 'https://support.google.com/mail/answer/22370', fact: 'Plus-tagged addresses deliver to the main mailbox.' },
+    ],
+    unverified: [
+      'Every Epic Games account rule: signup, verification, email changes, recovery and parental controls',
+      'Whether Epic accepts or blocks disposable email domains, including ours',
+      'What proof Epic support asks for when an email address is lost',
     ],
   },
 ];
