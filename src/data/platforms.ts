@@ -90,6 +90,26 @@ export const platforms: Platform[] = [
     ]
   },
   {
+    "slug": "facebook",
+    "name": "Facebook",
+    "category": "social",
+    "initials": "FB",
+    "oneLiner": "Social network owned by Meta.",
+    "guidance": "Use an email address you can keep for your Facebook account. You get one personal account, and its password resets and security alerts go to that address. A temporary inbox is a poor home for it.",
+    "suitability": "permanent-email",
+    "source": {
+      "title": "Facebook account confirmation requirements",
+      "url": "https://www.facebook.com/help/223900927622502",
+      "note": "Facebook asks you to confirm the email or mobile number used to create an account."
+    },
+    "relatedSlugs": [
+      "instagram",
+      "discord",
+      "twitter",
+      "reddit"
+    ]
+  },
+  {
     "slug": "instagram",
     "name": "Instagram",
     "category": "social",
@@ -101,7 +121,8 @@ export const platforms: Platform[] = [
       "tiktok",
       "twitter",
       "reddit",
-      "youtube"
+      "youtube",
+      "facebook"
     ]
   },
   {

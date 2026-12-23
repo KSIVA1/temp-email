@@ -5,6 +5,7 @@ import { guides } from '../src/data/usecase-guides.ts';
 import { eduGuide } from '../src/data/edu-guide.ts';
 
 const EXTRA_OFFICIAL = {
+  facebook: /^https:\/\/(www\.facebook\.com\/(help\/\d+|terms)$|support\.google\.com\/a\/users\/answer\/)/,
   discord: /^https:\/\/(support\.discord\.com\/hc\/en-us\/articles\/|discord\.com\/(terms|guidelines)$|support\.google\.com\/a\/users\/answer\/)/,
   netflix: /^https:\/\/(help\.netflix\.com\/en\/|support\.google\.com\/mail\/)/,
   chatgpt: /^https:\/\/(help\.openai\.com\/en\/articles\/|openai\.com\/policies\/|support\.google\.com\/mail\/)/,
@@ -18,8 +19,8 @@ const ADDON = new Set(['venmo', 'reddit', 'spotify', 'amazon', 'twitter', 'steam
 const UNSOURCED = new Set(['reddit', 'twitter']);
 const OFFICIAL = /^https:\/\/(help\.instagram\.com|support\.tiktok\.com|www\.tiktok\.com\/support|help\.venmo\.com|support\.google\.com\/(youtube|accounts)|support\.spotify\.com|help\.steampowered\.com|digprjsurvey\.amazon\.com\/csad\/help)\//;
 
-test('covers instagram, tiktok, youtube, venmo, reddit, spotify, amazon, twitter, steam, netflix, chatgpt, notion and discord', () => {
-  assert.deepEqual(guides.map((g) => g.slug).sort(), ['amazon', 'chatgpt', 'discord', 'instagram', 'netflix', 'notion', 'reddit', 'spotify', 'steam', 'tiktok', 'twitter', 'venmo', 'youtube']);
+test('covers instagram, tiktok, youtube, venmo, reddit, spotify, amazon, twitter, steam, netflix, chatgpt, notion, discord and facebook', () => {
+  assert.deepEqual(guides.map((g) => g.slug).sort(), ['amazon', 'chatgpt', 'discord', 'facebook', 'instagram', 'netflix', 'notion', 'reddit', 'spotify', 'steam', 'tiktok', 'twitter', 'venmo', 'youtube']);
 });
 
 test('each guide has depth, unique ids and a real FAQ', () => {
@@ -196,6 +197,24 @@ test('discord guide keeps the old anchors, states the recovery limits and refuse
   inventedInbox(all, 'discord');
   const words = all.split(/\s+/).length;
   assert.ok(words >= 1400 && words <= 2000, `discord: ${words} words`);
+});
+
+test('facebook guide advises a lasting address, states the one-account rule and coaches no second account', () => {
+  const g = guides.find((x) => x.slug === 'facebook');
+  const all = texts(g).map(strip).join(' ');
+  assert.ok(g.title.length <= 60, g.title);
+  assert.ok(g.description.length >= 120 && g.description.length <= 155, `facebook: description ${g.description.length}`);
+  assert.match(g.intro, /Do not put your Facebook account on a temporary address/);
+  assert.match(all, /create only one account/);
+  assert.match(all, /one year of inactivity/);
+  assert.match(all, /January 15, 2027/);
+  assert.match(all, /We do not help with either/);
+  assert.doesNotMatch(all, /bypass|evade|unlimited (free )?(trials|accounts)/i);
+  // Facebook states no lifetime for its links or codes, so none may be claimed.
+  assert.doesNotMatch(all, /(codes?|links?) (expires?|lasts?|is valid)/i);
+  inventedInbox(all, 'facebook');
+  const words = all.split(/\s+/).length;
+  assert.ok(words >= 1400 && words <= 2000, `facebook: ${words} words`);
 });
 
 test('steam guide quotes its three sources, flags the 30-minute vs 10-minute mismatch and refuses ban evasion', () => {

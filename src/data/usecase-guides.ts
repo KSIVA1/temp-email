@@ -1,5 +1,5 @@
 // Long-form guidance for the Instagram, TikTok, YouTube, Venmo, Reddit, Spotify, Amazon, X (Twitter), Steam, Netflix,
-// ChatGPT, Notion and Discord use-case pages.
+// ChatGPT, Notion, Discord and Facebook use-case pages.
 //
 // Rules for editing this file:
 // - A platform behaviour (email required, phone alternative, code sent, change-email rules,
@@ -15,7 +15,7 @@ export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] }
 export type GuideFaq = { q: string; a: string };
 export type GuideSource = { title: string; url: string; fact: string };
 export type UseCaseGuide = {
-  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord';
+  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook';
   /** Overrides the default "Temporary Email for X" document title. */
   title?: string;
   heading: string;
@@ -43,7 +43,7 @@ export const guides: UseCaseGuide[] = [
         heading: 'What Instagram asks for when you create a profile',
         blocks: [
           { p: 'According to Instagram’s <a href="https://help.instagram.com/155940534568753">Create a new Instagram profile</a> page, you can open an account in the Instagram app or on Instagram.com, and you must be at least 13 years old. In the app you tap <strong>Create New Account</strong> and enter either an email address or a mobile number.' },
-          { p: 'Instagram then sends a confirmation code to whichever you gave, and you enter it to continue. After that you set a password, enter your birthday, name and username, and agree to the terms. The same page says you can instead create the account with an existing Facebook account, in which case both use the same login information.' },
+          { p: 'Instagram then sends a confirmation code to whichever you gave, and you enter it to continue. After that you set a password, enter your birthday, name and username, and agree to the terms. The same page says you can instead create the account with an existing <a href="/use-case/facebook/">Facebook account</a>, in which case both use the same login information.' },
           { p: 'Because the code goes to the address you typed, a temporary inbox has to be open and receiving at that moment. It cannot take a text message, so it is no help when you choose the mobile-number route.' },
         ],
       },
@@ -1487,6 +1487,158 @@ export const guides: UseCaseGuide[] = [
       'How long a Discord verification or password-reset link stays valid',
       'Whether and when Discord asks you to confirm a new login by email',
       'Which signup and verification prompts your account, device or region will show',
+    ],
+  },
+  {
+    slug: 'facebook',
+    title: 'Temp Mail for Facebook: Why It Can Lock You Out',
+    heading: 'Temp mail for Facebook: one account, so give it an address you keep',
+    description:
+      'Temp mail for Facebook is risky: you get one personal account and resets go to that address. See what expiry breaks and how to move your email.',
+    reviewed: '2026-12-22',
+    intro:
+      'Do not put your Facebook account on a temporary address. Facebook’s terms tell you to create only one account, and that account leans on its email or phone number for password resets and security alerts. A temporary inbox can receive a confirmation link only while it is open: 10 minutes at first, and never more than 24 hours ahead. We have not tested whether Facebook delivers to our domain. If you already signed up that way, the steps to move are below.',
+    sections: [
+      {
+        id: 'facebook-signup',
+        heading: 'What Facebook asks for when you sign up',
+        blocks: [
+          { p: 'Facebook’s <a href="https://www.facebook.com/help/188157731232424">account creation steps</a> say you must be at least 13. On a computer you go to facebook.com, choose <strong>Create new account</strong>, enter your name, email or mobile number, password, date of birth and gender, then confirm the contact you gave.' },
+          { p: 'For email, <a href="https://www.facebook.com/help/223900927622502">confirming means opening the link</a> in the message Facebook sends; for a mobile number it is a code by text. Facebook says you may not be able to use the account until you confirm, and an unconfirmed account may be deleted after one year of inactivity.' },
+          { p: 'An email address can belong to only one account. Facebook’s page on <a href="https://www.facebook.com/help/175050382551472">signup problems with email</a> adds that keeping more than one personal account is against its Community Standards.' },
+        ],
+      },
+      {
+        id: 'facebook-uses',
+        heading: 'What Facebook uses your email for afterwards',
+        blocks: [
+          { ul: [
+            '<strong>Resetting a password:</strong> a <a href="https://www.facebook.com/help/213395615347144">reset link goes to your email</a>, and you can only reset a limited number of times a day.',
+            '<strong>Finding your account:</strong> if you lose access to the email or the phone number on it, Facebook says <a href="https://www.facebook.com/help/297947214257999">you can use the other one to look it up</a>.',
+            '<strong>Safety alerts:</strong> the same page lists notices about account activity, including unrecognized logins, and an extra way to verify yourself at a security checkpoint.',
+            '<strong>Adding a new contact:</strong> a <a href="https://www.facebook.com/help/162801153783275">confirmation code goes to the new address</a>.',
+          ] },
+          { p: 'People often reach for temp mail to avoid tracking, so note that Facebook also says it uses contact information to help improve its ads services. It offers controls over who can see your contact details and who is shown your profile because of them. A separate mailbox you own limits what else is tied to that address without risking your way back in.' },
+        ],
+      },
+      {
+        id: 'facebook-expiry',
+        heading: 'What happens when the temporary inbox expires',
+        blocks: [
+          { p: 'On InboxForNow, the clock starts at 10 minutes. Adding time never leaves more than 24 hours remaining. After it runs out, new mail bounces and a cleanup job that runs every 5 minutes removes the mailbox and its messages. The Facebook account is separate, so here is what is left stranded:' },
+          { ul: [
+            '<strong>An unconfirmed signup.</strong> The confirmation link disappears with the inbox, and you would have to put a different contact on the account.',
+            '<strong>Password reset links.</strong> They are sent to a mailbox that no longer exists.',
+            '<strong>Login alerts.</strong> Someone else signing in would not produce a warning you can read.',
+            '<strong>Recovery.</strong> Facebook has a route for people without their email, but it asks you to prove the account is yours and its help page does not promise success.',
+          ] },
+          { p: 'Say you sign up at 18:00 on a Friday and press <strong>+ 24 hours</strong> straight away. The inbox closes at 18:00 on Saturday. If you forget your password the following Friday evening, it has been gone for six days. Holding it open for a year would take at least 365 extensions from the same tab, with no day missed.' },
+        ],
+      },
+      {
+        id: 'facebook-fit',
+        heading: 'When a temporary address is reasonable, and when it is not',
+        blocks: [
+          { ul: [
+            '<strong>Reasonable:</strong> a one-off message that has nothing to do with your Facebook login, such as a coupon or download form advertised in a post, or checking the email your own website or app sends.',
+            '<strong>Not reasonable:</strong> your personal account, anything you use to run a Page, group, ads or Marketplace sales, or an account other apps sign you in through.',
+            '<strong>Not allowed:</strong> a throwaway or second account. The <a href="https://www.facebook.com/terms">Meta Terms of Service</a> require one account of your own, the name you use in everyday life and accurate information. If your account is disabled for a violation, you agree not to create another without permission. We do not help with either.',
+          ] },
+          { p: 'We know of no good reason to put a personal Facebook account on an address that expires. If you were thinking of an extra profile instead, Facebook says <a href="https://www.facebook.com/help/177166961075240">additional profiles can no longer be created</a> and will be permanently deleted after January 15, 2027.' },
+        ],
+      },
+      {
+        id: 'facebook-alternatives',
+        heading: 'Better options than a temporary inbox',
+        blocks: [
+          { ul: [
+            '<strong>A mailbox for social accounts.</strong> A free address used only for these keeps promotions away from your main inbox and will still be there for a reset.',
+            '<strong>A tagged Gmail-style address.</strong> Google documents that <a href="https://support.google.com/a/users/answer/9282734">a word added after a plus sign</a> still delivers to your own inbox, where you can filter it. The Facebook pages we read do not say whether signup takes such addresses.',
+            '<strong>Your mobile number.</strong> Facebook lets you sign up with one instead of email. InboxForNow cannot receive text messages, so this has to be a phone you control.',
+            '<strong>A second contact.</strong> Adding another email or number you own gives you something to fall back on if one is lost.',
+          ] },
+          { p: 'Setting up Instagram as well? It <a href="/use-case/instagram/">warns about the same recovery problem</a> at signup. For chat communities, see how <a href="/use-case/discord/">Discord handles temporary addresses</a>.' },
+        ],
+      },
+      {
+        id: 'facebook-move',
+        heading: 'Signed up with temp mail? Move it while the inbox is open',
+        blocks: [
+          { p: 'Press <strong>+ 24 hours</strong> first and keep that tab open. Then pick the route that matches your account.' },
+          { p: '<strong>Not confirmed yet:</strong> Facebook documents a fix for a <a href="https://www.facebook.com/help/211541112212070">wrong signup email</a> which, in our reading, suits this case too. Go to <code>facebook.com/confirmemail.php</code>, choose <strong>Update Contact Info</strong>, enter a lasting email or mobile number, click <strong>Add</strong> and confirm it.' },
+          { p: '<strong>Already confirmed</strong>, on a computer:' },
+          { ol: [
+            'Click your profile picture, then <strong>Settings &amp; privacy → Settings → Accounts Center → Personal details → Contact info</strong>.',
+            'Choose <strong>Add new contact → Add email</strong>, enter the lasting address, pick the account and click <strong>Next</strong>.',
+            'Enter the confirmation code from the new mailbox.',
+            'Make the new address your primary one. Facebook says you can change which email is primary.',
+            'Select the temporary address and <strong>Delete email</strong>. You may be asked for your Facebook password.',
+            'Sign out on one device and back in with the new address before you let the old inbox go.',
+          ] },
+          { p: 'Facebook’s page describes changing an address as removing one and adding another. We put adding first so the account is never left relying on nothing you can read. Facebook also says it is moving people to Meta Accounts, so menu names may differ for you.' },
+        ],
+      },
+      {
+        id: 'facebook-lost',
+        heading: 'Inbox already expired? What Facebook offers',
+        blocks: [
+          { ol: [
+            'If any device is still signed in, add a lasting address under Contact info before you sign out.',
+            'Try every other email or phone number that might be on the account.',
+            'On a device you have used for Facebook before, open <code>facebook.com/login/identify</code> and search for the account.',
+            'Choose <strong>No longer have access to these?</strong> if it appears (you may see <strong>Forgot account?</strong> or <strong>Recover</strong> instead) and follow the prompts. Any new contact you give must not have been used on your Facebook account before.',
+            'If you think someone else got in, start at <code>facebook.com/hacked</code> on a familiar device.',
+          ] },
+          { p: 'These come from Facebook’s <a href="https://www.facebook.com/help/132243923516844">recovery page for a lost email or phone</a>. It also suggests asking your email provider to restore the mailbox, which we cannot do: an expired InboxForNow address is deleted, and opening a new one gives you a different address.' },
+        ],
+      },
+      {
+        id: 'facebook-code',
+        heading: 'Facebook confirmation email or code not arriving?',
+        blocks: [
+          { ol: [
+            'Check the address letter by letter. If it was wrong, correct it with Update Contact Info.',
+            'In a regular mailbox, look in spam or junk; Facebook says Gmail users should also <a href="https://www.facebook.com/help/224320090914202">check the Social tab</a>.',
+            'Waiting on a reset code? Facebook advises checking your connection, waiting a few minutes and <a href="https://www.facebook.com/help/105487009541643">requesting a new one</a>.',
+            'On InboxForNow, confirm the timer is running. There is no spam folder or Social tab here. If nothing arrives, switch to a lasting mailbox or a mobile number and see the <a href="/guides/email-not-arriving/">missing-email checklist</a>.',
+          ] },
+          { p: 'Before you click anything in an ordinary mailbox, <a href="https://www.facebook.com/help/1634546593478660">check the sender</a>. Facebook lists fb.com, facebook.com, facebookmail.com, instagram.com, meta.com and metamail.com, plus their subdomains, and says it will never ask for your password by email.' },
+          { p: 'If you get a message about an account you never made, someone may have typed your address by mistake. Facebook says it <a href="https://www.facebook.com/help/174210495970197">is not added to their account unless confirmed</a>.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I use temp mail for Facebook?', a: 'You can type an InboxForNow address into the signup form, but we advise against it. You are limited to one personal account and its password resets go to that address, which stops existing when the timer ends.' },
+      { q: 'Does Facebook block temporary email addresses?', a: 'We do not know. The Facebook help pages and terms we read state no rule about disposable domains, and we have not run a signup with ours. Getting through the form would not keep the inbox open.' },
+      { q: 'Can I sign up for Facebook without an email address?', a: 'Yes. Facebook’s signup accepts a mobile number instead, confirmed with a text message code. InboxForNow has no phone numbers, so that number needs to be yours.' },
+      { q: 'Can I make a second Facebook account with a temporary email?', a: 'No. Meta’s terms say to create only one account, and Facebook says more than one personal account breaks its Community Standards. We do not help people work around that.' },
+      { q: 'How do I recover Facebook if the temporary email no longer exists?', a: 'Try other contacts on the account, then use facebook.com/login/identify on a familiar device and choose the option saying you no longer have access. You must show the account is yours, and success is not guaranteed.' },
+      { q: 'How do I change the email on my Facebook account?', a: 'Open Accounts Center, then Personal details and Contact info. Add the new address, confirm the code, make it primary and delete the old one. Do this while you can still read the old inbox.' },
+      { q: 'Will Facebook delete an account I never confirmed?', a: 'It may. Facebook says an account that is not confirmed may be deleted after one year of inactivity, and that you might not be able to use it until you confirm.' },
+    ],
+    sources: [
+      { title: 'How to create a Facebook profile', url: 'https://www.facebook.com/help/188157731232424', fact: 'Minimum age 13; email or mobile number at signup, then confirmation.' },
+      { title: 'Confirm your email or mobile number', url: 'https://www.facebook.com/help/223900927622502', fact: 'Email link or SMS code; unconfirmed accounts may be deleted after a year of inactivity.' },
+      { title: 'Possible issues creating an account with your email', url: 'https://www.facebook.com/help/175050382551472', fact: 'One account per email; no more than one personal account.' },
+      { title: 'Change or reset your password', url: 'https://www.facebook.com/help/213395615347144', fact: 'Reset link by email; daily limit on resets.' },
+      { title: 'How Facebook uses your email or mobile number', url: 'https://www.facebook.com/help/297947214257999', fact: 'Login, lookup, safety notices, checkpoints and ads services.' },
+      { title: 'Add or remove an email', url: 'https://www.facebook.com/help/162801153783275', fact: 'Accounts Center steps, confirmation code, primary address.' },
+      { title: 'Change a wrong signup email', url: 'https://www.facebook.com/help/211541112212070', fact: 'Update Contact Info before confirming.' },
+      { title: 'Recover without your email or phone', url: 'https://www.facebook.com/help/132243923516844', fact: 'Other contacts, familiar device, proof of ownership, hacked route.' },
+      { title: 'Can’t find your confirmation email', url: 'https://www.facebook.com/help/224320090914202', fact: 'Spam, Gmail Social tab, address check, mobile number instead.' },
+      { title: 'Recover your account if you can’t log in', url: 'https://www.facebook.com/help/105487009541643', fact: 'What to check when a reset code does not arrive.' },
+      { title: 'Check if an email is really from Facebook', url: 'https://www.facebook.com/help/1634546593478660', fact: 'Sender domains; no password requests by email.' },
+      { title: 'About email confirmations', url: 'https://www.facebook.com/help/174210495970197', fact: 'Unconfirmed addresses are not added to another person’s account.' },
+      { title: 'About additional Facebook profiles', url: 'https://www.facebook.com/help/177166961075240', fact: 'No new additional profiles; deletion after January 15, 2027.' },
+      { title: 'Meta Terms of Service', url: 'https://www.facebook.com/terms', fact: 'One account, everyday name, accurate information, no new account after disabling. Effective January 1, 2025.' },
+      { title: 'Google Workspace: plus-sign addresses', url: 'https://support.google.com/a/users/answer/9282734', fact: 'Plus-tagged addresses arrive in the same inbox.' },
+    ],
+    unverified: [
+      'Whether Facebook accepts or blocks disposable email domains, including ours',
+      'Whether Facebook accepts plus-tagged addresses or particular alias services',
+      'How long a Facebook confirmation link or reset code stays valid',
+      'Whether account recovery will succeed in any particular case',
+      'Which menus and options you will see while Facebook moves people to Meta Accounts',
     ],
   },
 ];

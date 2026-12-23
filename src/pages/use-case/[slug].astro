@@ -36,7 +36,7 @@ const PortfolioPromotion = guideOnly ? (await import('~/components/PortfolioProm
 
 const guide = guideMap[platform.slug];
 // Where people arrive to use the inbox, it stays above the long guide.
-const inboxFirst = ['discord'].includes(platform.slug);
+const inboxFirst = ['discord', 'facebook'].includes(platform.slug);
 // Venmo, Reddit and Twitter guides add depth; Reddit and Twitter keep the generic how-it-works and FAQ blocks, Venmo has its own guide.
 const replacesGeneric = !!guide && !['venmo', 'reddit', 'twitter'].includes(platform.slug);
 const title = guide?.title ?? `Temporary Email for ${platform.name} — Limits & Guidance`;
@@ -59,6 +59,8 @@ const imageAlt = platform.slug === 'github'
   ? 'Temporary email guidance and commit email privacy for GitHub — InboxForNow'
   : platform.slug === 'discord'
   ? 'Discord email verification and temporary inbox limits — InboxForNow'
+  : platform.slug === 'facebook'
+  ? 'Temporary email risks and account access for Facebook — InboxForNow'
   : platform.slug === 'chatgpt'
   ? 'Temporary email limits and account access guidance for ChatGPT — InboxForNow'
   : platform.slug === 'venmo'
@@ -119,6 +121,7 @@ const sub = 'Use this receive-only inbox for permitted one-time messages. Platfo
       <UseCaseHero platform={platform} />
 
       {platform.slug === 'discord' && <nav class="guide-jumps" aria-label="Discord guide sections"><span>Need help with Discord?</span><a href="#discord-verification">Choose your verification step</a><a href="#discord-email">Resend an email</a><a href="#discord-server">Server requirements</a></nav>}
+      {platform.slug === 'facebook' && <nav class="guide-jumps" aria-label="Facebook guide sections"><span>Before you sign up</span><a href="#facebook-fit">Is temp mail a good idea?</a><a href="#facebook-move">Move to a lasting email</a><a href="#facebook-code">Email or code not arriving</a></nav>}
       {platform.slug === 'github' && <>
         <nav class="guide-jumps" aria-label="GitHub guide sections"><span>Choose your task</span><a href="#github-account">Verify account email</a><a href="#github-change-email">Change account email</a><a href="#github-privacy">Protect commit email</a><a href="#github-check">Check a commit</a><a href="#github-blocked-push">Fix a blocked push</a><a href="#github-blocklists">Disposable domain lists</a><a href="#github-faq">Questions</a></nav>
         <GitHubEmailGuide />

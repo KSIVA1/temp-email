@@ -78,7 +78,8 @@ export function validateRankingSnapshot(c,s,now,verify) {
   if(!/^\d{4}-\d{2}-\d{2}$/.test(s.day??'')||!Number.isFinite(Date.parse(s.day))||s.day>measurementDay(now,c.measurementTimeZone))errors.push('Invalid measurement date');
   const records=Array.isArray(s.observations)?s.observations:[],queries=records.map(r=>r.query);
   if(new Set(queries).size!==queries.length)errors.push('Duplicate query');
-  for(const t of c.targets)if(!queries.includes(t.query))errors.push('Missing query: '+t.query);
+  // A target added later cannot be missing from a snapshot taken before it was selected.
+  for(const t of c.targets)if(!(s.day<t.selectedOn)&&!queries.includes(t.query))errors.push('Missing query: '+t.query);
   for(const r of records)errors.push(...validateRecord(c,s,r,now,verify));return errors;
 }
 export function rankingProgress(c,snapshots,now,verify) {

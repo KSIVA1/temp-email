@@ -21,7 +21,8 @@
     "temp email for chatgpt",
     "temp email for github",
     "temp mail notion",
-    "temporary email for amazon"
+    "temporary email for amazon",
+    "temp mail for facebook"
   ],
   "goal": "Every priority query must have verified actual page-one organic placement, rank at most 10, on seven consecutive compatible daily checks including today; manually review originals before completion. First-place progress is separate.",
   "measurementStatus": "The Search Console API OAuth token still returns RefreshError. On October 12, current read-only Search Console reports became available through the existing signed-in Chrome session, separately from the API. Record report windows and last-update dates; never treat delayed indexing summaries as post-fix data. Signed-out Google US English desktop checks continue separately, with null ranks for first-page absence.",
@@ -150,6 +151,14 @@
       "priority": true,
       "reason": "Existing shopping account guide; orders and recovery need lasting access.",
       "selectedOn": "2026-10-13"
+    },
+    {
+      "query": "temp mail for facebook",
+      "path": "/use-case/facebook/",
+      "category": "Social",
+      "priority": false,
+      "reason": "New account-safety guide. Tracked outside the priority goal so existing streaks keep their history.",
+      "selectedOn": "2026-12-23"
     }
   ]
 }
