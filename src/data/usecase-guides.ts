@@ -8,8 +8,9 @@
 //   was actually read, and that page must be listed in `sources` and linked inline.
 // - No official page read so far says whether any platform accepts or blocks disposable
 //   domains, so none of the guides make that claim; they list it under `unverified`.
-// - Reddit and X (Twitter) have `sources: []` because their official help pages were not readable;
-//   those guides state only general patterns and list what is unverified.
+// - Reddit has `sources: []` because its official help pages were not readable; that guide states
+//   only general patterns and lists what is unverified. X's Help Center was not readable either, so
+//   the X guide cites only X's Privacy Policy and Terms of Service.
 // - Inline HTML is limited to <a>, <strong> and <code>; it is rendered with set:html.
 export type GuideBlock = { p: string } | { ul: string[] } | { ol: string[] };
 export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] };
@@ -644,9 +645,9 @@ export const guides: UseCaseGuide[] = [
     heading: 'Temp mail for X (Twitter): what an email does for an account you want to keep',
     description:
       'Temp mail for Twitter, now X: what the email on an account does, when a 10-minute inbox is fine, and when it puts your handle at risk.',
-    reviewed: '2026-12-21',
+    reviewed: '2026-12-23',
     intro:
-      'On a social network such as X, formerly Twitter, the email on an account usually does three jobs: it confirms the address is yours, it is a route back in after a forgotten password, and it carries notices. A temporary inbox can catch the first message, but it cannot do the later jobs once it expires, so it suits only an account you would not miss. This guide describes those general patterns and makes no claim about X’s own rules.',
+      'On a social network such as X, formerly Twitter, the email on an account usually does three jobs: it confirms the address is yours, it is a route back in after a forgotten password, and it carries notices. A temporary inbox can catch the first message, but it cannot do the later jobs once it expires, so it suits only an account you would not miss. Where X’s own Privacy Policy or Terms of Service settle a point, this guide links to them; the rest is general guidance and is marked as such.',
     sections: [
       {
         id: 'twitter-role',
@@ -657,7 +658,13 @@ export const guides: UseCaseGuide[] = [
             '<strong>Recovery:</strong> the usual way back into an account after a forgotten password or a lost device, and often the only way.',
             '<strong>Notices:</strong> alerts about sign-ins, changes and messages, if you leave them switched on.',
           ] },
-          { p: 'These are general patterns, not a statement of X’s settings. We have not confirmed X’s signup requirements, which verification it uses, or exactly how its email options work, because we have not checked those details against X’s official help pages. Read X’s Help Center for the current rules before you rely on anything here.' },
+          { p: 'Those three jobs are general patterns. X’s own documents add some specifics:' },
+          { ul: [
+            '<strong>Email or phone at signup:</strong> X’s <a href="https://x.com/en/privacy">Privacy Policy</a> lists what you must provide to create an account: a display name, a username, a password, an email address or phone number, a date of birth and your display language, plus sign-in details if you use a third-party login.',
+            '<strong>Kept while the account exists:</strong> the same policy says X keeps your email address for the duration of your account.',
+            '<strong>Used for account notices:</strong> X’s <a href="https://x.com/en/tos">Terms of Service</a> say that if it suspends or terminates an account, it will make reasonable efforts to notify you at the account’s email address or the next time you try to sign in. Prolonged inactivity is one of the listed reasons.',
+          ] },
+          { p: 'We have not reviewed X’s Help Center, so the exact steps for confirming an address or resetting a password are not covered here. Look them up there before you rely on them.' },
         ],
       },
       {
@@ -668,8 +675,8 @@ export const guides: UseCaseGuide[] = [
             '<strong>Fine: a message you read once.</strong> A confirmation code or link you use within minutes, on an account you are prepared to abandon.',
             '<strong>Fine: checking how your own app’s email looks.</strong> Our inbox renders sanitized HTML with external images blocked, which is enough to review a message you control.',
             '<strong>Risky: account recovery.</strong> A reset message sent to a deleted inbox is lost, and nobody can resend it for you.',
-            '<strong>Risky: a second sign-in step.</strong> Platforms differ on whether email, a phone number or an authenticator app supplies that step, and we have not confirmed which X uses. A receive-only inbox can only ever stand in for the email kind.',
-            '<strong>Risky: anything with a payment attached.</strong> If a platform sells a paid tier, receipts and billing notices would go to the address on file, and a dead mailbox misses them while charges continue. We have not confirmed what X sells or where it sends receipts.',
+            '<strong>Risky: a second sign-in step.</strong> X’s <a href="https://x.com/en/tos">Terms of Service</a> tell you to use two-factor authentication “via an authenticator app or security key.” An email inbox is neither.',
+            '<strong>Risky: anything with a payment attached.</strong> If a platform sells a paid tier, receipts and billing notices would go to the address on file, and a dead mailbox misses them while charges continue. We have not confirmed where X’s own receipts go.',
           ] },
         ],
       },
@@ -678,6 +685,7 @@ export const guides: UseCaseGuide[] = [
         heading: 'The risk: losing a handle with the inbox',
         blocks: [
           { p: 'If the only way back into an account is an address that no longer exists, a forgotten password or a new phone can end in a lost account. Followers, saved posts, direct messages and a handle that other people link to go with it, and nobody on our side can reopen an expired inbox or read its messages.' },
+          { p: 'Deactivating is time-limited too. X’s <a href="https://x.com/en/privacy">Privacy Policy</a> says an account that was deactivated by accident or wrongfully can still be restored for up to 30 days. The Terms also let X reclaim usernames, so do not count on a handle waiting for you.' },
           { p: 'The cost rises with the account’s value to you. A profile opened to read one thread costs little to lose. A profile you use for work, a community or a creator audience costs a great deal, and a lost handle is hard to explain to the people who follow it.' },
         ],
       },
@@ -720,9 +728,9 @@ export const guides: UseCaseGuide[] = [
         heading: 'Before the inbox expires: moving to a permanent email',
         blocks: [
           { ul: [
-            '<strong>Change the address while the old one works.</strong> Open the account settings, find the email option, add the lasting address and finish any verification step. X’s help pages hold the exact steps and we have not checked them, so follow those.',
+            '<strong>Change the address while the old one works.</strong> Open the account settings, find the email option, add the lasting address and finish any verification step. X’s help pages hold the exact steps and we have not reviewed them, so follow those.',
             '<strong>Prove the new route.</strong> Request a password reset and confirm the message reaches the lasting address.',
-            '<strong>Add a second sign-in step</strong> if the platform offers one, and note that an email inbox cannot supply a phone or authenticator code.',
+            '<strong>Add a second sign-in step</strong> with an authenticator app or security key, the two methods X’s Terms name.',
             '<strong>Delete the temporary inbox</strong> with <strong>Delete now</strong> once the change is confirmed.',
           ] },
         ],
@@ -731,22 +739,26 @@ export const guides: UseCaseGuide[] = [
         id: 'twitter-rules',
         heading: 'What we will not help with',
         blocks: [
-          { p: 'We do not support using throwaway addresses to run spam or bot accounts, harass people, or get back onto a platform after a suspension. X’s own rules govern what is allowed there, and our terms prohibit ban evasion and abuse. A temporary address is for keeping clutter out of your inbox, not for manipulating a network.' },
+          { p: 'We do not support using throwaway addresses to run spam or bot accounts, harass people, or get back onto a platform after a suspension. X’s <a href="https://x.com/en/privacy">Privacy Policy</a> says it may keep the email address or phone number used to create a suspended account indefinitely, to stop repeat offenders opening new ones, and our terms prohibit ban evasion and abuse. A temporary address is for keeping clutter out of your inbox, not for manipulating a network.' },
         ],
       },
     ],
     faqs: [
-      { q: 'Can I use temp mail to sign up for X (Twitter)?', a: 'You can try an InboxForNow address for an account you would not mind losing. We have not tested our domains with X, and an expired inbox cannot receive a password reset, so avoid it for any account with followers, messages or a handle you care about.' },
+      { q: 'Can I use temp mail to sign up for X (Twitter)?', a: 'X’s Privacy Policy says an account needs an email address or a phone number, so an email can be enough on paper. You can try an InboxForNow address for an account you would not mind losing. We have not tested our domains with X, and an expired inbox cannot receive a password reset, so avoid it for any account with followers, messages or a handle you care about.' },
       { q: 'What happens to an X account if its temporary inbox expires?', a: 'The account may keep existing, but a forgotten password could leave you with no route back in, because the reset message would go to a mailbox nobody can open. Add a lasting address while the temporary one still works.' },
-      { q: 'Does X block temporary email addresses?', a: 'We do not know. We have not confirmed X’s position on disposable domains from an official page and we have not tested ours, so we make no claim either way. A site that rejects an address does not guarantee a new one on the same domain will fare differently.' },
-      { q: 'Can an email inbox handle two-factor sign-in for X?', a: 'Only if the platform uses email for that step, and we have not confirmed that X does. A receive-only inbox cannot produce a phone or authenticator code, and if it expires the email route disappears with it. Check X’s Help Center for the methods it offers.' },
+      { q: 'Does X block temporary email addresses?', a: 'We do not know. X’s Terms of Service and Privacy Policy do not mention disposable addresses, we have not reviewed its Help Center, and we have not tested our domains, so we make no claim either way. A site that rejects an address does not guarantee a new one on the same domain will fare differently.' },
+      { q: 'Can an email inbox handle two-factor sign-in for X?', a: 'Do not plan on it. X’s Terms of Service tell users to use two-factor authentication through an authenticator app or security key, and an email inbox is neither. Set one of those up on any account you want to keep.' },
+      { q: 'Do I need a phone number to create an X account?', a: 'X’s Privacy Policy asks for an email address or a phone number, not both. That describes what you provide to open an account; X may still ask for more later, and we have not tested its signup form.' },
       { q: 'Is it okay to make several X accounts with temp mail?', a: 'Not to spam, run bots, harass people or return after a suspension. Our terms prohibit that kind of misuse, X’s own rules govern what is allowed on its platform, and we do not help with it.' },
       { q: 'How long does an InboxForNow address last for a social signup?', a: 'It starts at 10 minutes. You can add 10 minutes, 1 hour or 24 hours while it is live, up to 24 hours remaining, and then it is deleted for good. Extend before you begin the signup.' },
     ],
-    sources: [],
+    sources: [
+      { title: 'X Privacy Policy', url: 'https://x.com/en/privacy', fact: 'Effective January 15, 2026: what an account needs, how long the email is kept, suspended-account identifiers and the 30-day restore window.' },
+      { title: 'X Terms of Service', url: 'https://x.com/en/tos', fact: 'In force from October 9, 2026, with an update due January 17, 2027: notices by account email, inactivity, usernames and two-factor methods.' },
+    ],
     unverified: [
       'Whether X accepts or blocks disposable email domains, including ours',
-      'Whether X requires an email address, a phone number or either at signup',
+      'Whether X’s signup form asks for a phone number after you give an email address',
       'X’s exact steps for confirming or changing the email on an account',
       'X’s current rules wording on multiple accounts, automation and suspensions',
     ],

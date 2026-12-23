@@ -17,6 +17,7 @@ const EXTRA_OFFICIAL = {
   facebook: /^https:\/\/(www\.facebook\.com\/(help\/\d+|terms)$|support\.google\.com\/a\/users\/answer\/)/,
   discord: /^https:\/\/(support\.discord\.com\/hc\/en-us\/articles\/|discord\.com\/(terms|guidelines)$|support\.google\.com\/a\/users\/answer\/)/,
   netflix: /^https:\/\/(help\.netflix\.com\/en\/|support\.google\.com\/mail\/)/,
+  twitter: /^https:\/\/x\.com\/en\/(privacy|tos)$/,
   chatgpt: /^https:\/\/(help\.openai\.com\/en\/articles\/|openai\.com\/policies\/|support\.google\.com\/mail\/)/,
   notion: /^https:\/\/(www\.notion\.com\/help\/|notion\.notion\.site\/Personal-Use-Terms-of-Service-|support\.google\.com\/mail\/)/,
 };
@@ -24,8 +25,8 @@ const strip = (s) => s.replace(/<[^>]+>/g, '');
 const texts = (g) => [g.intro, ...g.sections.flatMap((s) => s.blocks.flatMap((b) => b.p ? [b.p] : b.ul ?? b.ol)), ...g.faqs.map((f) => f.a)];
 // These guides add depth to pages that keep other content, so they need fewer FAQs and words.
 const ADDON = new Set(['venmo', 'reddit', 'spotify', 'amazon', 'twitter', 'steam']);
-// Reddit's and X's official help centers were not readable, so those guides make no sourced platform claims.
-const UNSOURCED = new Set(['reddit', 'twitter']);
+// Reddit's official help center was not readable, so that guide makes no sourced platform claims.
+const UNSOURCED = new Set(['reddit']);
 const OFFICIAL = /^https:\/\/(help\.instagram\.com|support\.tiktok\.com|www\.tiktok\.com\/support|help\.venmo\.com|support\.google\.com\/(youtube|accounts)|support\.spotify\.com|help\.steampowered\.com|digprjsurvey\.amazon\.com\/csad\/help)\//;
 
 // Guides that replaced a template page, each with the statements it must keep.
@@ -276,14 +277,16 @@ test('steam guide quotes its three sources, flags the 30-minute vs 10-minute mis
   assert.ok(words >= 1100 && words <= 1700, `steam: ${words} words`);
 });
 
-test('twitter guide states no X-specific platform rules and says so', () => {
+test('twitter guide cites X’s policy and terms, and admits the Help Center was not read', () => {
   const g = guides.find((x) => x.slug === 'twitter');
   const all = texts(g).map(strip).join(' ');
-  assert.equal(g.sources.length, 0);
+  assert.equal(g.sources.length, 2);
   assert.ok(g.unverified.length >= 4);
   assert.doesNotMatch(all, /\b(x|twitter) (requires|asks for|sends|supports|lets you|allows)\b/i);
-  assert.match(all, /not a statement of X’s settings/);
-  assert.match(all, /we have not checked those details against X’s official help pages|have not checked them/);
+  assert.match(all, /We have not reviewed X’s Help Center/);
+  assert.match(all, /an email address or phone number/);
+  assert.match(all, /do not mention disposable addresses/);
+  assert.match(all, /authenticator app or security key/);
   assert.match(all, /alias/i);
   assert.match(all, /ban evasion/i);
   inventedInbox(all, 'twitter');
