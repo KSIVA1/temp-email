@@ -15,7 +15,7 @@ export const editorialDates: Record<string, string> = {
   '/use-case/youtube/': '2026-12-13',
   '/use-case/reddit/': '2026-12-19',
   '/use-case/netflix/': '2026-12-22',
-  '/use-case/notion/': '2026-10-17',
+  '/use-case/notion/': '2026-12-22',
   '/use-case/spotify/': '2026-12-19',
   '/use-case/steam/': '2026-12-21',
   '/use-case/venmo/': '2026-12-19',

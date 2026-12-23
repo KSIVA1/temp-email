@@ -7,6 +7,7 @@ import { eduGuide } from '../src/data/edu-guide.ts';
 const EXTRA_OFFICIAL = {
   netflix: /^https:\/\/(help\.netflix\.com\/en\/|support\.google\.com\/mail\/)/,
   chatgpt: /^https:\/\/(help\.openai\.com\/en\/articles\/|openai\.com\/policies\/|support\.google\.com\/mail\/)/,
+  notion: /^https:\/\/(www\.notion\.com\/help\/|notion\.notion\.site\/Personal-Use-Terms-of-Service-|support\.google\.com\/mail\/)/,
 };
 const strip = (s) => s.replace(/<[^>]+>/g, '');
 const texts = (g) => [g.intro, ...g.sections.flatMap((s) => s.blocks.flatMap((b) => b.p ? [b.p] : b.ul ?? b.ol)), ...g.faqs.map((f) => f.a)];
@@ -16,8 +17,8 @@ const ADDON = new Set(['venmo', 'reddit', 'spotify', 'amazon', 'twitter', 'steam
 const UNSOURCED = new Set(['reddit', 'twitter']);
 const OFFICIAL = /^https:\/\/(help\.instagram\.com|support\.tiktok\.com|www\.tiktok\.com\/support|help\.venmo\.com|support\.google\.com\/(youtube|accounts)|support\.spotify\.com|help\.steampowered\.com|digprjsurvey\.amazon\.com\/csad\/help)\//;
 
-test('covers instagram, tiktok, youtube, venmo, reddit, spotify, amazon, twitter, steam, netflix and chatgpt', () => {
-  assert.deepEqual(guides.map((g) => g.slug).sort(), ['amazon', 'chatgpt', 'instagram', 'netflix', 'reddit', 'spotify', 'steam', 'tiktok', 'twitter', 'venmo', 'youtube']);
+test('covers instagram, tiktok, youtube, venmo, reddit, spotify, amazon, twitter, steam, netflix, chatgpt and notion', () => {
+  assert.deepEqual(guides.map((g) => g.slug).sort(), ['amazon', 'chatgpt', 'instagram', 'netflix', 'notion', 'reddit', 'spotify', 'steam', 'tiktok', 'twitter', 'venmo', 'youtube']);
 });
 
 test('each guide has depth, unique ids and a real FAQ', () => {
@@ -157,6 +158,23 @@ test('chatgpt guide leads with the no-account option, keeps the move window righ
   inventedInbox(all, 'chatgpt');
   const words = all.split(/\s+/).length;
   assert.ok(words >= 1300 && words <= 2000, `chatgpt: ${words} words`);
+});
+
+test('notion guide is safety-first, offers the no-signup route and refuses limit evasion', () => {
+  const g = guides.find((x) => x.slug === 'notion');
+  const all = texts(g).map(strip).join(' ');
+  assert.ok(g.title.length <= 60, g.title);
+  assert.ok(g.description.length >= 120 && g.description.length <= 155, `notion: description ${g.description.length}`);
+  assert.match(g.intro, /Do not put a Notion workspace you care about on a temporary address/);
+  assert.match(all, /even if they are not Notion users/);
+  assert.match(all, /up to 30 hours/);
+  assert.match(all, /we do not help with that/);
+  assert.doesNotMatch(all, /bypass|evade|unlimited (free )?(trials|accounts)/i);
+  // Notion states a code lifetime for workspace deletion, not for login, so none may be claimed.
+  assert.doesNotMatch(all, /codes? (expires?|lasts?|is valid)/i);
+  inventedInbox(all, 'notion');
+  const words = all.split(/\s+/).length;
+  assert.ok(words >= 1300 && words <= 2000, `notion: ${words} words`);
 });
 
 test('steam guide quotes its three sources, flags the 30-minute vs 10-minute mismatch and refuses ban evasion', () => {

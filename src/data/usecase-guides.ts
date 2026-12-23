@@ -1,5 +1,5 @@
-// Long-form guidance for the Instagram, TikTok, YouTube, Venmo, Reddit, Spotify, Amazon, X (Twitter), Steam, Netflix
-// and ChatGPT use-case pages.
+// Long-form guidance for the Instagram, TikTok, YouTube, Venmo, Reddit, Spotify, Amazon, X (Twitter), Steam, Netflix,
+// ChatGPT and Notion use-case pages.
 //
 // Rules for editing this file:
 // - A platform behaviour (email required, phone alternative, code sent, change-email rules,
@@ -15,7 +15,7 @@ export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] }
 export type GuideFaq = { q: string; a: string };
 export type GuideSource = { title: string; url: string; fact: string };
 export type UseCaseGuide = {
-  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt';
+  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion';
   /** Overrides the default "Temporary Email for X" document title. */
   title?: string;
   heading: string;
@@ -1124,7 +1124,7 @@ export const guides: UseCaseGuide[] = [
             'If push approval fails and <strong>Try with email</strong> appears, choose it. You still need the account inbox.',
             'On InboxForNow, confirm the timer is running and the page is connected. There is no spam folder or allowlist here, so if nothing arrives, stop retrying and use a lasting address. See the <a href="/guides/email-not-arriving/">missing-email checklist</a>.',
           ] },
-          { p: 'Treat every code as a password: never send one to someone who asks for it, and do not use a shared screen to read it.' },
+          { p: 'Treat every code as a password: never send one to someone who asks for it, and do not use a shared screen to read it. Keeping notes on another service too? See how <a href="/use-case/notion/">Notion login codes depend on the inbox</a>.' },
         ],
       },
     ],
@@ -1159,6 +1159,158 @@ export const guides: UseCaseGuide[] = [
       'Whether any particular plus address or alias service is accepted at signup',
       'Which verification methods and signup options your account or country will show',
       'Terms outside the US version, including those for the EEA, Switzerland and the UK',
+    ],
+  },
+  {
+    slug: 'notion',
+    title: 'Temp Mail for Notion: Login Codes and Expiry Risks',
+    heading: 'Temp mail for Notion: your login codes may go to that inbox',
+    description:
+      'Temp mail for Notion can lock you out: login codes go to that address. See what breaks on expiry, how to move your account and fix missing codes.',
+    reviewed: '2026-12-22',
+    intro:
+      'Do not put a Notion workspace you care about on a temporary address. Notion can sign you in with a code sent to your email, and if you have no password, changing the address later may require the old inbox. An InboxForNow inbox starts at 10 minutes and cannot be reopened once it expires. We have not tested whether Notion delivers to our domains. If you only need to read a page someone shared publicly, you may not need an account at all.',
+    sections: [
+      {
+        id: 'notion-read',
+        heading: 'Only reading a shared page? Skip the signup',
+        blocks: [
+          { p: 'Notion’s <a href="https://www.notion.com/help/sharing-and-permissions">sharing help</a> says that when a page is set to <strong>Anyone on the web with link</strong>, people can open it even if they are not Notion users. You need to log in only to comment or edit. So try the link first.' },
+          { p: 'A private invitation is different: a <a href="https://www.notion.com/help/add-members-admins-guests-and-groups">guest receives an email</a> with a link and signs up if they do not already use Notion. The invitation is tied to the address the sender typed, so give a colleague or client an address you will still have.' },
+        ],
+      },
+      {
+        id: 'notion-uses',
+        heading: 'What Notion emails to your address',
+        blocks: [
+          { ul: [
+            '<strong>Login codes:</strong> one of the listed <a href="https://www.notion.com/help/log-in-and-out">ways to log in</a> is your email address plus a verification code sent to it.',
+            '<strong>New login alerts:</strong> a sign-in from a new device may trigger an email with a <strong>This was not me</strong> option.',
+            '<strong>Password reset links:</strong> <a href="https://www.notion.com/help/cant-log-in">Forgot password</a> emails a link.',
+            '<strong>Verification codes for new addresses:</strong> each <a href="https://www.notion.com/help/secondary-emails">email you add</a> has to be confirmed, and account notifications go to the primary one.',
+            '<strong>Export downloads:</strong> a workspace export arrives as an <a href="https://www.notion.com/help/export-your-content">emailed download link</a>.',
+          ] },
+        ],
+      },
+      {
+        id: 'notion-expiry',
+        heading: 'What breaks when a temporary inbox expires',
+        blocks: [
+          { p: 'On our side, the clock starts at 10 minutes. You can push it back while the inbox is live, never beyond 24 hours ahead, and only from the tab holding it. Then delivery is rejected, and a cleanup task running every 5 minutes removes the mailbox and messages. Your Notion pages keep existing, but these routes can stop working:' },
+          { ul: [
+            '<strong>Code sign-in.</strong> A new code has nowhere to land. A password, passkey, Google or Apple method you set up earlier may still work.',
+            '<strong>Changing the address.</strong> Notion says you can <a href="https://www.notion.com/help/cant-log-in">update it from settings if a password is set</a>. Without one, you may be asked to verify through the old address, and then you cannot finish the change there.',
+            '<strong>A full export.</strong> Notion allows up to 30 hours to process one, longer than a 24-hour extension. The link lasts 7 days, but it is useless in a mailbox that no longer exists. If email notifications are off, Notion puts the link in your in-app inbox instead.',
+            '<strong>Security warnings.</strong> You will not see an alert about a login you did not make.',
+          ] },
+        ],
+      },
+      {
+        id: 'notion-fit',
+        heading: 'When a temporary address is reasonable, and when it is not',
+        blocks: [
+          { ul: [
+            '<strong>Reasonable:</strong> checking the message your own tool or integration causes to be sent, using made-up data in a workspace you control.',
+            '<strong>Not reasonable:</strong> notes, a portfolio, client pages, a team workspace, a paid plan, or anything you would be upset to lose.',
+            '<strong>Not for limits or bans:</strong> another address is not a way around plan limits or a restriction on an account, and we do not help with that.',
+          ] },
+          { p: 'Notion’s <a href="https://notion.notion.site/Personal-Use-Terms-of-Service-00e4e5d0f2b9411cbee6493f15779500">Personal Use Terms</a> say you must be over 13 and may not share your login or password. Business use and some paid plans fall under a different agreement. The personal terms also say an organization that provided your email address may be able to see, manage or claim workspaces you make with it, so keep private notes off a work address.' },
+        ],
+      },
+      {
+        id: 'notion-alternatives',
+        heading: 'Better options than a temporary inbox',
+        blocks: [
+          { ul: [
+            '<strong>Plus address:</strong> Gmail lets you <a href="https://support.google.com/mail/answer/22370">add a tag to your username</a>, such as yourname+notion@gmail.com. Mail reaches your normal inbox, where a filter can sort it. Notion’s pages do not say whether it accepts these, so confirm the signup code arrives.',
+            '<strong>Google, Apple or Microsoft sign-in:</strong> Notion matches these to the <a href="https://www.notion.com/help/log-in-and-out">same email on your Notion account</a>.',
+            '<strong>Apple’s Hide My Email:</strong> Notion says this creates a brand new account with a relay address that works only with Notion, forwarding to your Apple email. It cannot later be linked to an account you already have.',
+            '<strong>A passkey:</strong> Notion supports <a href="https://www.notion.com/help/passkeys">up to five, with or without a password</a>. Add one after signup, but keep a reachable email as the fallback.',
+          ] },
+        ],
+      },
+      {
+        id: 'notion-setup',
+        heading: 'Steps: set up Notion so one lost inbox does not lock you out',
+        blocks: [
+          { ol: [
+            'Sign up with a mailbox or alias you expect to keep.',
+            'Add a second address as a backup: open <strong>Settings</strong>, your profile, then <strong>Manage emails</strong>, enter it and confirm the code. Notion allows <a href="https://www.notion.com/help/secondary-emails">up to 5 secondary emails</a>, and any verified one can log in.',
+            'Add a passkey under <strong>Account security</strong>. Organizations that require single sign-on cannot use this.',
+            'If you set a password, finish <a href="https://www.notion.com/help/two-step-verification">two-step verification</a> with an authenticator app or text message. Notion removes a new password if you do not.',
+            'Store the six single-use backup codes somewhere outside Notion.',
+            'Before you rely on it, sign in once with each address to confirm the codes arrive.',
+          ] },
+          { p: 'Workplace accounts can differ. Enterprise owners can disable secondary emails or limit them to approved domains.' },
+        ],
+      },
+      {
+        id: 'notion-lost-email',
+        heading: 'Already on a temporary address? Move the account now',
+        blocks: [
+          { ol: [
+            'If the inbox is still open, extend it first with <strong>+ 24 hours</strong>, and leave that tab open.',
+            'In Notion, open <strong>Settings</strong>, your profile, then <strong>Manage emails</strong>.',
+            'Add a lasting address and enter the code Notion sends there. Answer any check sent to the temporary one while you can still read it.',
+            'Use the menu beside the new address to select <strong>Make primary</strong>, following the <a href="https://www.notion.com/help/account-settings">account settings steps</a>.',
+            'Log out on one device and sign back in with the new address. Only then remove the old one.',
+          ] },
+          { p: 'If Notion says the lasting address already belongs to another account, do not delete anything in a hurry. Each address can sit on only one account, so it has to be removed from the other account, or that account deleted. <a href="https://www.notion.com/help/delete-your-account">Deletion is permanent</a> and removes workspaces where you were the only member or admin, so export first.' },
+          { p: 'If the temporary inbox has already expired, we cannot restore it. With a Notion password set and a working sign-in, change the email in settings. Without them, try Google, Apple or a passkey if already connected, then contact Notion support from the <a href="https://www.notion.com/help/cant-log-in">login help page</a>. A new inbox here is a different address and receives none of the old codes.' },
+        ],
+      },
+      {
+        id: 'notion-login',
+        heading: 'Signing in to an existing account',
+        blocks: [
+          { p: 'Use the method already attached to the account. Besides email codes and passwords, Notion lists passkeys, Google, Apple, Microsoft and, for some Business and Enterprise workspaces, SAML single sign-on. If pages seem to be missing after you log in, check which address you used before creating a new workspace. A backup address only helps if you added it while you still had access.' },
+          { p: 'Resetting a password works through an emailed link. If you open it and do not set a new password, Notion says the old one is removed and you sign in with temporary codes, which again depend on the inbox.' },
+        ],
+      },
+      {
+        id: 'notion-code',
+        heading: 'Notion code not arriving? Work through this',
+        blocks: [
+          { ol: [
+            'Check the address on the Notion screen letter by letter against the one you meant.',
+            'In a normal mailbox, search spam and filtered folders, including under any plus tag you used.',
+            'Request one new code and enter the latest one only.',
+            'Try another method already on the account, such as a passkey or your Google sign-in.',
+            'On a work address, ask your administrator whether the mail is being filtered or SSO is required.',
+            'With InboxForNow, make sure the timer has time left and the page shows a connection. If the message still never appears, the sender may not deliver to our domain, so use a lasting address. The <a href="/guides/email-not-arriving/">receiving checklist</a> explains each failure.',
+          ] },
+          { p: 'Never forward or read out a login code to someone who contacts you. Using ChatGPT on the same address? Its <a href="/use-case/chatgpt/">recovery rules differ</a>. Testing emails from your own product instead? Start with the <a href="/guides/testing-signup-emails/">signup and reset test checklist</a>.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I use temp mail for Notion?', a: 'You can type a temporary address into a form, but we advise against it for any workspace you want to keep. Notion can send login codes there, and an expired InboxForNow mailbox cannot receive them. We have not tested Notion signup with our domains.' },
+      { q: 'Does Notion block disposable email addresses?', a: 'We do not know. The Notion help pages and personal terms we read do not give a rule about disposable domains, and we have not run a test signup. Being accepted once would not keep the inbox alive for the next code.' },
+      { q: 'Can I view a Notion page without an account or email?', a: 'Yes, if the owner shared it with anyone on the web who has the link. Commenting or editing needs a login, and a private guest invitation goes to the email address the sender chose.' },
+      { q: 'Can I change my Notion email if I lost access to the old one?', a: 'Often only if a Notion password is set and you can reach settings. Without a password you may be asked to verify through the old address, which you cannot do once it is gone. Notion support is the remaining option.' },
+      { q: 'How many email addresses can one Notion account have?', a: 'Notion allows up to five secondary emails on one account. Each must be verified, any of them can be used to log in, and notifications go to the primary. Enterprise policies can restrict this.' },
+      { q: 'What happens to my Notion pages if the temporary email expires?', a: 'Expiry of an inbox does not delete a Notion account or its pages. What you lose is every email route to it, so keep any signed-in session, add a lasting address and export what matters.' },
+      { q: 'Should I use my work or school email for personal notes?', a: 'Preferably not. Notion’s personal terms say an organization that issued the address may be able to view, manage or take control of workspaces created with it, and you may lose the mailbox when you leave.' },
+    ],
+    sources: [
+      { title: 'Log in and out of Notion', url: 'https://www.notion.com/help/log-in-and-out', fact: 'Login methods, email codes, Apple private address, new login alerts.' },
+      { title: 'Can’t log in to Notion', url: 'https://www.notion.com/help/cant-log-in', fact: 'Password reset link; changing a lost email depends on a password.' },
+      { title: 'Secondary emails', url: 'https://www.notion.com/help/secondary-emails', fact: 'Up to 5, verified, one account per address, primary gets notifications, Enterprise limits.' },
+      { title: 'Account settings and preferences', url: 'https://www.notion.com/help/account-settings', fact: 'Changing the primary email; password then two-step setup.' },
+      { title: 'Two-step verification', url: 'https://www.notion.com/help/two-step-verification', fact: 'Required with a password; six single-use backup codes.' },
+      { title: 'Passkeys', url: 'https://www.notion.com/help/passkeys', fact: 'Up to five, with or without a password; not for required SSO.' },
+      { title: 'Sharing and permissions', url: 'https://www.notion.com/help/sharing-and-permissions', fact: 'Public links open without a Notion account; editing needs login.' },
+      { title: 'Add members, admins, guests and groups', url: 'https://www.notion.com/help/add-members-admins-guests-and-groups', fact: 'Guests get an email link and sign up if new.' },
+      { title: 'Export your content', url: 'https://www.notion.com/help/export-your-content', fact: 'Up to 30 hours to process; emailed link expires after 7 days; in-app delivery if email is off.' },
+      { title: 'Delete your account', url: 'https://www.notion.com/help/delete-your-account', fact: 'Permanent; sole-member and sole-admin workspaces are deleted.' },
+      { title: 'Notion Personal Use Terms of Service', url: 'https://notion.notion.site/Personal-Use-Terms-of-Service-00e4e5d0f2b9411cbee6493f15779500', fact: 'Over 13; no login sharing; organization-issued addresses. Last updated September 29, 2025.' },
+      { title: 'Gmail Help: use Gmail aliases', url: 'https://support.google.com/mail/answer/22370', fact: 'Plus-tagged addresses deliver to the same inbox and can be filtered.' },
+    ],
+    unverified: [
+      'Whether Notion accepts or blocks disposable email domains, including ours',
+      'Whether Notion accepts plus addresses or particular alias services',
+      'How long a Notion login code stays valid, which the login pages we read do not state',
+      'Which login and recovery options your workspace, region or plan will show',
     ],
   },
 ];
