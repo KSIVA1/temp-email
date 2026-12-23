@@ -1371,7 +1371,7 @@ export const guides: UseCaseGuide[] = [
             '<strong>Reasonable:</strong> one message that no Discord account depends on, such as a download or newsletter form a community points you to, or checking the mail your own bot dashboard sends.',
             '<strong>Only if losing everything is fine:</strong> a short trial account with no purchases, no server of your own and nobody you need to reach again.',
             '<strong>Not reasonable:</strong> your main account, a server you own or moderate, anything with Nitro or other purchases, or an account used for school, work or a community you care about.',
-            '<strong>Not allowed:</strong> Discord’s <a href="https://discord.com/guidelines">Community Guidelines</a> forbid making new accounts to get around a permanent removal, and forbid spam and helping it with account-creation tools. We do not help with either.',
+            '<strong>Not allowed:</strong> Discord’s <a href="https://discord.com/guidelines">Community Guidelines</a> forbid making new accounts to get around a permanent removal, and forbid spam, including supplying account-creation tools for it. We do not help with either.',
           ] },
           { p: 'The Terms of Service, effective December 15, 2026, require you to be at least 13 (or older where your country says so) and to give accurate information and keep it accurate. Our reading is that an address which stops working within a day is hard to square with that. The terms do not mention temporary email by name.' },
         ],
