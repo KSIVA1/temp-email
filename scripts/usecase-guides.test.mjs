@@ -8,6 +8,7 @@ const EXTRA_OFFICIAL = {
   slack: /^https:\/\/(slack\.com\/(help\/articles\/|terms-of-service\/user$)|www\.salesforce\.com\/en-us\/wp-content\/uploads\/sites\/4\/documents\/legal\/|support\.google\.com\/mail\/)/,
   telegram: /^https:\/\/(telegram\.org\/(faq|privacy|tos)$|core\.telegram\.org\/api\/|translations\.telegram\.org\/en\/)/,
   'epic-games': /^https:\/\/(www\.cisa\.gov\/audiences\/individuals-and-families\/|support\.google\.com\/mail\/)/,
+  roblox: /^https:\/\/(about\.roblox\.com\/(parental-controls|safety|community-standards)$|devforum\.roblox\.com\/t\/|support\.google\.com\/mail\/)/,
   facebook: /^https:\/\/(www\.facebook\.com\/(help\/\d+|terms)$|support\.google\.com\/a\/users\/answer\/)/,
   discord: /^https:\/\/(support\.discord\.com\/hc\/en-us\/articles\/|discord\.com\/(terms|guidelines)$|support\.google\.com\/a\/users\/answer\/)/,
   netflix: /^https:\/\/(help\.netflix\.com\/en\/|support\.google\.com\/mail\/)/,
@@ -24,6 +25,8 @@ const OFFICIAL = /^https:\/\/(help\.instagram\.com|support\.tiktok\.com|www\.tik
 
 // Guides that replaced a template page, each with the statements it must keep.
 const REPLACED_TEMPLATE = {
+  // Child audience: keep the adult-help and no-ban-evasion statements.
+  roblox: [/do not use one in place of a parent’s/, /ask a parent or guardian/, /Never give out a password or code/, /we will not help with it/],
   // Epic's site refused requests, so the guide must keep saying its rules were not reviewed.
   'epic-games': [/we have not reviewed its help pages or terms/, /Do not register an Epic Games account/, /parent or guardian/, /we give no instructions for them/],
   telegram: [/You cannot open a Telegram account with a temporary email address/, /mobile number/, /at least 18/, /we will not suggest ways around it/],

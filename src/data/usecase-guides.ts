@@ -15,7 +15,7 @@ export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] }
 export type GuideFaq = { q: string; a: string };
 export type GuideSource = { title: string; url: string; fact: string };
 export type UseCaseGuide = {
-  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook' | 'epic-games' | 'telegram' | 'slack';
+  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook' | 'roblox' | 'epic-games' | 'telegram' | 'slack';
   /** Overrides the default "Temporary Email for X" document title. */
   title?: string;
   heading: string;
@@ -2016,6 +2016,124 @@ export const guides: UseCaseGuide[] = [
       'Every Epic Games account rule: signup, verification, email changes, recovery and parental controls',
       'Whether Epic accepts or blocks disposable email domains, including ours',
       'What proof Epic support asks for when an email address is lost',
+    ],
+  },
+  {
+    slug: 'roblox',
+    title: 'Temp Mail for Roblox: Keep the Account Recoverable',
+    heading: 'Temp mail for Roblox: a note for players and parents',
+    description:
+      'Temp mail for Roblox is a poor idea, especially for children. See how parent controls and account recovery depend on an email you can still open.',
+    reviewed: '2026-12-23',
+    intro:
+      'Please do not put a Roblox account on a temporary email address, and do not use one in place of a parent’s. Parent controls are set up through email, and recovering a protected account can require it. A temporary inbox disappears long before a game account stops mattering. If you are a young player, ask a parent or guardian to help with this step.',
+    sections: [
+      {
+        id: 'roblox-uses',
+        heading: 'Where an email address matters on Roblox',
+        blocks: [
+          { ul: [
+            '<strong>Linking a parent:</strong> a child enters the parent’s address under Parental Controls, and Roblox <a href="https://about.roblox.com/parental-controls">emails instructions</a> for creating and linking the parent account.',
+            '<strong>Parent updates:</strong> linked parents get email when controls change as a child grows older.',
+            '<strong>Getting back in:</strong> for accounts with 2-Step Verification, Roblox’s security team announced that recovery typically needs <a href="https://devforum.roblox.com/t/upcoming-changes-to-account-recovery-for-users-with-2sv/4326491">two verification methods</a>. Its example pairs an email challenge with a phone challenge.',
+          ] },
+          { p: 'Phone numbers can be added only from age 13 under that announcement, while passkeys and backup codes are available at every age. For a younger player, losing the email route therefore leaves fewer ways back.' },
+        ],
+      },
+      {
+        id: 'roblox-expiry',
+        heading: 'What happens when a temporary inbox runs out',
+        blocks: [
+          { p: 'On InboxForNow an address lives for 10 minutes unless someone extends it, and no extension reaches more than 24 hours ahead. When the time is up the address stops taking mail, and a clean-up every 5 minutes deletes what was in it. There is no archive and no way for a parent to reopen it later.' },
+          { ul: [
+            '<strong>A linking email sent after expiry</strong> never reaches the adult, so the controls are not set up.',
+            '<strong>A parent account built on a dead address</strong> loses the updates meant to keep that adult informed.',
+            '<strong>A recovery check by email</strong> cannot be answered, which matters when a password is forgotten or an account is taken over.',
+          ] },
+        ],
+      },
+      {
+        id: 'roblox-parents',
+        heading: 'Parents: link your own email in a few minutes',
+        blocks: [
+          { p: 'Roblox describes two kinds of younger-user accounts, Roblox Kids (ages 5 to 8 in most regions) and Roblox Select (9 to 15 in most regions), and says parents can <a href="https://about.roblox.com/safety">manage settings through a linked account</a>.' },
+          { ol: [
+            'Sit with your child and open Settings, then Parental Controls, on their account.',
+            'Choose Add parent and type an address that only you can open.',
+            'Follow the message in your inbox. Have a government ID or a credit card ready, because Roblox verifies that you are an adult.',
+            'Once linked, review the content rating, chat, screen time and monthly spending limit.',
+          ] },
+          { p: 'Not ready for a separate account? Roblox says you can also approve requests on the child’s device and create a parent PIN. Rules and settings differ between countries, so trust what your own screen shows.' },
+        ],
+      },
+      {
+        id: 'roblox-safety',
+        heading: 'Keeping the account safe, whatever address you choose',
+        blocks: [
+          { ul: [
+            '<strong>Turn on 2-Step Verification</strong>, then add a passkey or save backup codes somewhere an adult can find them.',
+            '<strong>Never give out a password or code.</strong> No friend, trade or “free Robux” page needs it.',
+            '<strong>Be wary of links.</strong> Roblox’s <a href="https://about.roblox.com/community-standards">Community Standards</a> ban misleading links meant to get into other people’s accounts, but a ban does not stop every attempt.',
+            '<strong>Do not buy, sell or borrow accounts.</strong> The same standards prohibit off-platform trading of account access.',
+          ] },
+        ],
+      },
+      {
+        id: 'roblox-fit',
+        heading: 'Is there any reasonable use for temp mail here?',
+        blocks: [
+          { p: 'Only well away from the player’s account. An adult developer testing the sign-up email of their own companion website can use a disposable inbox with invented details. That is very different from a player’s login.' },
+          { p: 'A spare address is also no way around a suspension. The Community Standards prohibit creating or using an account to avoid action taken against another one, and we will not help with it.' },
+          { p: 'For keeping marketing out of a family mailbox, use a parent-owned alias, or a Gmail <a href="https://support.google.com/mail/answer/22370">plus address</a> with a filter. Both still deliver security messages to an adult.' },
+        ],
+      },
+      {
+        id: 'roblox-move',
+        heading: 'Already used a temporary address? Fix it together',
+        blocks: [
+          { ol: [
+            'Do this now, on a device where the account is still signed in, and do not log out.',
+            'If the temporary inbox is open, press <strong>+ 24 hours</strong> on the inbox further down this page, in case a confirmation goes there.',
+            'Open Settings, then Account Info, and replace the email with a parent’s or another lasting one.',
+            'Open the message Roblox sends to confirm the change, in whichever mailbox receives it.',
+            'Add a passkey, save backup codes and link the parent account.',
+          ] },
+          { p: 'If the inbox has already expired and nobody is signed in, contact Roblox Support from its official site. Gather the username, when the account was made and proof of any purchases. We cannot restore the old address, and recovery is not certain.' },
+        ],
+      },
+      {
+        id: 'roblox-code',
+        heading: 'Roblox email not showing up?',
+        blocks: [
+          { ol: [
+            'Look for a spelling mistake in the address that was typed.',
+            'Check the spam or junk folder of the parent’s mailbox.',
+            'Wait a few minutes and ask for one more message rather than many.',
+            'Type roblox.com yourself instead of following a link someone sent you.',
+            'If it is an InboxForNow address, the sender may not deliver to our domain or the timer may have ended. Use a lasting address, and see the <a href="/guides/email-not-arriving/">checklist for emails that never arrive</a>.',
+          ] },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can my child use temp mail to sign up for Roblox?', a: 'We strongly advise against it. Use an adult’s lasting address for anything tied to safety or recovery, and stay involved when settings ask for an email.' },
+      { q: 'Does Roblox block disposable email addresses?', a: 'We do not know. The pages we reviewed do not say, and we have not tested our domains. A delivered message today also says nothing about recovery next month.' },
+      { q: 'Does a parent need an email address for Roblox parental controls?', a: 'For a linked parent account, yes: the linking instructions are sent by email and an age check follows. Roblox also offers approval on the child’s own device with a parent PIN.' },
+      { q: 'Can I get my Roblox account back if the temporary email expired?', a: 'Possibly, if a device is still signed in or another verification method was saved. Otherwise ask Roblox Support. This inbox cannot be brought back.' },
+      { q: 'What should a child do if someone asks for their email or password?', a: 'Say no, leave the chat and tell a parent or guardian. Roblox’s rules limit sharing personal information, passwords included.' },
+      { q: 'Are passkeys and backup codes a replacement for a real email?', a: 'They are extra ways in, not a replacement. Keep the email current as well, so that two methods are available if recovery asks for them.' },
+    ],
+    sources: [
+      { title: 'Roblox: parental controls', url: 'https://about.roblox.com/parental-controls', fact: 'Email-based parent linking, age verification, parent PIN, spending and screen limits.' },
+      { title: 'Roblox: safety', url: 'https://about.roblox.com/safety', fact: 'Kids and Select account age bands and parent management.' },
+      { title: 'Roblox Community Standards', url: 'https://about.roblox.com/community-standards', fact: 'Personal information, phishing, account trading and enforcement avoidance.' },
+      { title: 'Roblox security team: recovery changes for 2SV accounts (February 2026)', url: 'https://devforum.roblox.com/t/upcoming-changes-to-account-recovery-for-users-with-2sv/4326491', fact: 'Two methods for recovery; phone from age 13; passkeys and backup codes for all ages.' },
+      { title: 'Gmail Help: use Gmail aliases', url: 'https://support.google.com/mail/answer/22370', fact: 'Tagged addresses arrive in the main inbox.' },
+    ],
+    unverified: [
+      'Whether Roblox accepts or blocks disposable email domains, including ours',
+      'Roblox’s current steps for adding or changing an email, and its Terms of Use',
+      'How Roblox Support handles an account whose email is lost',
     ],
   },
 ];

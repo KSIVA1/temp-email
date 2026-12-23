@@ -25,6 +25,7 @@ export const editorialDates: Record<string, string> = {
   '/use-case/slack/': '2026-12-23',
   '/use-case/telegram/': '2026-12-23',
   '/use-case/epic-games/': '2026-12-23',
+  '/use-case/roblox/': '2026-12-23',
   '/privacy/': '2026-10-11',
   '/terms/': '2026-10-09',
   '/guides/': '2026-12-22',
