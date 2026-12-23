@@ -15,9 +15,11 @@ export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] }
 export type GuideFaq = { q: string; a: string };
 export type GuideSource = { title: string; url: string; fact: string };
 export type UseCaseGuide = {
-  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook' | 'twitch' | 'roblox' | 'epic-games' | 'telegram' | 'slack';
+  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord' | 'facebook' | 'paypal' | 'twitch' | 'roblox' | 'epic-games' | 'telegram' | 'slack';
   /** Overrides the default "Temporary Email for X" document title. */
   title?: string;
+  /** Overrides the default social-image description. */
+  imageAlt?: string;
   heading: string;
   description: string;
   reviewed: string;
@@ -2259,6 +2261,128 @@ export const guides: UseCaseGuide[] = [
       'Whether Twitch accepts or blocks disposable email domains, including ours',
       'Whether support can restore an account whose only email is lost',
       'How often a particular device will be asked to verify again',
+    ],
+  },
+  {
+    slug: 'paypal',
+    title: 'Temp Mail for PayPal: Why Not, and Sandbox Testing',
+    heading: 'Temp mail for PayPal: never on a real account',
+    imageAlt: 'Why PayPal needs a lasting email, with sandbox testing notes — InboxForNow',
+    description:
+      'Do not use temp mail for a real PayPal account. See what PayPal emails you, what an expired inbox costs and why sandbox mail never reaches it.',
+    reviewed: '2026-12-23',
+    intro:
+      'Do not use a temporary email address for a real PayPal account. It holds money and is tied to your identity, PayPal sends a notice of each transaction to your primary address, and its user agreement makes you responsible for keeping that address current. Developers testing payments should use PayPal’s sandbox, where PayPal’s own test emails never leave PayPal.',
+    sections: [
+      {
+        id: 'paypal-uses',
+        heading: 'What rides on your PayPal email address',
+        blocks: [
+          { p: 'These points come from the <a href="https://www.paypal.com/us/legalhub/paypal/useragreement-full">PayPal User Agreement</a> for US accounts:' },
+          { ul: [
+            '<strong>Transaction notices:</strong> PayPal emails your primary address about each transaction and asks you to check that each one was authorised.',
+            '<strong>Your duty to keep it current:</strong> the email address and other contact details in your profile must stay up to date.',
+            '<strong>Truthful details:</strong> giving false or misleading information about your identity or account is a restricted activity, which can lead to limits or closure.',
+            '<strong>Age:</strong> an individual opening a US account must be at least 18, or the age of majority in their state.',
+          ] },
+          { p: 'The agreement we read does not use the words disposable or temporary about email addresses. Our reading is that an address which stops existing within a day cannot satisfy a duty to keep it current.' },
+        ],
+      },
+      {
+        id: 'paypal-expiry',
+        heading: 'What an expired inbox can cost you',
+        blocks: [
+          { p: 'InboxForNow is built to forget. Addresses begin with 10 minutes on them; you may stretch that while the inbox is live, but never past 24 hours from that moment. Once the time runs out, mail is refused and a purge every 5 minutes removes what was stored. On a payment account the consequences are financial:' },
+          { ul: [
+            '<strong>A payment you did not make goes unseen.</strong> The notice that should have warned you bounces.',
+            '<strong>Reporting windows keep running.</strong> The agreement says that if you do not report an unauthorised transfer within 60 days of the statement, you may not get back money lost after that, where earlier notice could have stopped it.',
+            '<strong>Email-based checks fail.</strong> Any code or confirmation sent to the old address is unreadable, including one needed to change the address.',
+            '<strong>Money sent to you by email</strong> may be addressed to an inbox you cannot open.',
+          ] },
+        ],
+      },
+      {
+        id: 'paypal-fit',
+        heading: 'Is a temporary address ever reasonable here?',
+        blocks: [
+          { p: 'For the PayPal account itself, no. That covers personal accounts, business accounts and a “quick one-off checkout” that still creates a profile. It also covers the developer account you sign in with: PayPal emails a verification to it, and its guide suggests an account you are willing to share with your team.' },
+          { p: 'The agreement also prohibits opening additional accounts with information that is not your own, and getting around a limitation or suspension. A spare address is not a fix for a restricted account, and we will not help treat it as one.' },
+          { p: 'The one fair use is downstream of PayPal: receiving email that your own shop or app sends while you test it.' },
+        ],
+      },
+      {
+        id: 'paypal-sandbox',
+        heading: 'Testing payments: use the PayPal sandbox',
+        blocks: [
+          { p: 'The <a href="https://developer.paypal.com/sandbox-testing/overview">sandbox</a> is a test copy of PayPal where no real money moves. PayPal’s developer pages describe how its accounts and mail work:' },
+          { ul: [
+            '<strong>Ready-made buyers and sellers:</strong> the dashboard creates <a href="https://developer.paypal.com/sandbox-testing/accounts">sandbox accounts with generated addresses</a>, such as sb-something@personal.example.com. No inbox of yours is needed.',
+            '<strong>Own details if you like:</strong> when creating an account you can set the email address, password, balance and cards yourself.',
+            '<strong>Mail stays inside:</strong> sandbox email notifications are <a href="https://developer.paypal.com/sandbox-testing/calls">never sent outside the sandbox</a>. Read them on the account’s Notifications page or by signing in at sandbox.paypal.com.',
+          ] },
+          { p: 'So a temporary inbox will not catch a PayPal sandbox receipt. Waiting for one there is a common wrong turn when debugging.' },
+        ],
+      },
+      {
+        id: 'paypal-yourmail',
+        heading: 'Checking the email your own checkout sends',
+        blocks: [
+          { p: 'Your order confirmation is a different message: your code sends it, not PayPal. The sandbox’s generated addresses sit on example.com, which cannot receive real mail, so redirect the recipient in your test environment.' },
+          { ol: [
+            'Create a fresh inbox below and add time if the run will be long.',
+            'In staging only, set that address as the order contact, or as the email on a sandbox buyer you create for this run.',
+            'Complete a sandbox payment with invented names and items.',
+            'Open the message your app sent. Check the amount, currency, order number and links.',
+            'Burn the inbox afterwards, and never copy live customer data into it.',
+          ] },
+          { p: 'The <a href="/guides/testing-signup-emails/">email testing checklist</a> has more cases, and our <a href="/use-case/stripe/">Stripe notes</a> cover the equivalent on that platform.' },
+        ],
+      },
+      {
+        id: 'paypal-move',
+        heading: 'A temporary address is already on your account',
+        blocks: [
+          { ol: [
+            'If the inbox is still open, extend it at once so that confirmations can be read.',
+            'Sign in by typing paypal.com yourself and add a lasting address in your account profile.',
+            'Complete the confirmation PayPal asks for and make the lasting address primary.',
+            'Review recent activity and linked bank accounts and cards.',
+          ] },
+          { p: 'If the inbox has expired and you cannot sign in or confirm a change, contact PayPal customer service; we cannot reopen an address. If you think your login details were stolen, the agreement gives (888) 221-1161 for US accounts.' },
+        ],
+      },
+      {
+        id: 'paypal-code',
+        heading: 'PayPal email missing?',
+        blocks: [
+          { ol: [
+            'Ask which environment you are in. Sandbox mail is on the Notifications page, not in any mailbox.',
+            'For a live account, confirm which address is primary; notices go there, not to the others.',
+            'Search spam and filtered folders.',
+            'Sign in directly and check account activity instead of trusting a forwarded or unexpected message.',
+            'If you are waiting on InboxForNow for your own app’s mail, check your sending logs and the timer, then work through <a href="/guides/email-not-arriving/">missing email troubleshooting</a>.',
+          ] },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I use temp mail for PayPal?', a: 'You should not. A real account needs an address you can read for as long as it exists, because transaction notices and account checks go there. Money is at stake if they are missed.' },
+      { q: 'Does PayPal block disposable email addresses?', a: 'We have not tested it and found no statement in the sources used here. Whether a signup form takes an address matters much less than whether you will still be able to read it.' },
+      { q: 'Do PayPal sandbox emails arrive in a temporary inbox?', a: 'No. PayPal says sandbox email notifications are never sent outside the sandbox. They appear on the Notifications page of the sandbox account concerned.' },
+      { q: 'Which email should a developer account use?', a: 'A lasting one that the team can maintain. It receives a verification message and controls your sandbox accounts and app credentials, so an expiring address is a poor owner.' },
+      { q: 'Can I use temp mail to pay once without tying up my real email?', a: 'Not for an account you open. If the goal is less clutter, use an alias or a plus address that stays active, so receipts and dispute messages still reach you.' },
+      { q: 'What if someone sent money to my temporary address?', a: 'Ask the sender to check their own activity and cancel the payment if PayPal still allows it, then resend to your lasting address. Do not expect the old inbox to return.' },
+    ],
+    sources: [
+      { title: 'PayPal User Agreement (United States)', url: 'https://www.paypal.com/us/legalhub/paypal/useragreement-full', fact: 'Age, current contact details, notices to the primary address, restricted activities and reporting time limits.' },
+      { title: 'PayPal Developer: sandbox testing guide', url: 'https://developer.paypal.com/sandbox-testing/overview', fact: 'What the sandbox is; developer account verification and team sharing.' },
+      { title: 'PayPal Developer: sandbox accounts', url: 'https://developer.paypal.com/sandbox-testing/accounts', fact: 'Generated or custom test account addresses.' },
+      { title: 'PayPal Developer: make test requests', url: 'https://developer.paypal.com/sandbox-testing/calls', fact: 'Sandbox notifications are not sent outside the sandbox.' },
+    ],
+    unverified: [
+      'Whether PayPal accepts or blocks disposable email domains, including ours',
+      'The current on-screen steps for changing a primary email (PayPal’s help pages were not reviewed)',
+      'Outcome of any recovery or dispute after an address is lost',
     ],
   },
 ];

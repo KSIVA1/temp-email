@@ -266,8 +266,7 @@ export const platforms: Platform[] = [
     "relatedSlugs": [
       "venmo",
       "stripe",
-      "amazon",
-      "paypal"
+      "amazon"
     ]
   },
   {

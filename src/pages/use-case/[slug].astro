@@ -55,7 +55,7 @@ const description = guide
   : `Considering temporary email for ${platform.name}? Read the account recovery risks and email limitations before using a free disposable inbox from InboxForNow.`;
 
 const pageUrl = `https://inboxfornow.com/use-case/${platform.slug}/`;
-const imageAlt = platform.slug === 'github'
+const imageAlt = guide?.imageAlt ?? (platform.slug === 'github'
   ? 'Temporary email guidance and commit email privacy for GitHub — InboxForNow'
   : platform.slug === 'discord'
   ? 'Discord email verification and temporary inbox limits — InboxForNow'
@@ -69,7 +69,7 @@ const imageAlt = platform.slug === 'github'
   ? 'Spotify login and temporary inbox recovery limits — InboxForNow'
   : platform.slug === 'steam'
   ? 'Steam Guard email and temporary inbox limits — InboxForNow'
-  : `Disposable email inbox for ${platform.name} verification codes — InboxForNow`;
+  : `Disposable email inbox for ${platform.name} verification codes — InboxForNow`);
 
 // JSON-LD for the WebPage itself
 const webPageJsonLd = {
