@@ -1,5 +1,6 @@
 // Long-form guidance for the Instagram, TikTok, YouTube, Venmo, Reddit, Spotify, Amazon, X (Twitter), Steam, Netflix,
-// ChatGPT, Notion, Discord and Facebook use-case pages.
+// ChatGPT, Notion, Discord, Facebook, Slack, Telegram, Epic Games, Roblox, Twitch, PayPal,
+// Stripe, Claude and Gemini use-case pages.
 //
 // Rules for editing this file:
 // - A platform behaviour (email required, phone alternative, code sent, change-email rules,
@@ -1714,6 +1715,7 @@ export const guides: UseCaseGuide[] = [
             '<strong>Plus addressing:</strong> Gmail lets you add a tag such as yourname+slack@gmail.com and <a href="https://support.google.com/mail/answer/22370">filter what arrives</a>.',
             '<strong>A second mailbox or forwarding alias:</strong> useful for hobby communities, as long as you keep it switched on for as long as you want the membership.',
           ] },
+          { p: 'Weighing the same question for a hobby server? See what an address controls on <a href="/use-case/discord/">Discord</a>.' },
         ],
       },
       {
@@ -1844,6 +1846,7 @@ export const guides: UseCaseGuide[] = [
             '<strong>A passkey:</strong> Telegram says you can set one up on a signed-in device and log in without an SMS code.',
             '<strong>A password manager:</strong> storing the Two-Step Verification password means you rarely need the recovery message at all.',
           ] },
+          { p: 'Running groups on more than one chat app? Our <a href="/use-case/discord/">Discord email guide</a> covers the other common one.' },
         ],
       },
       {
@@ -1971,6 +1974,7 @@ export const guides: UseCaseGuide[] = [
             '<strong>A forwarding alias</strong> that you control and do not intend to switch off.',
           ] },
           { p: 'Then harden the account itself. The US cybersecurity agency CISA advises a <a href="https://www.cisa.gov/audiences/individuals-and-families/use-strong-passwords">unique password of at least 16 characters</a> for every account, ideally kept in a password manager, and <a href="https://www.cisa.gov/audiences/individuals-and-families/mfa">multifactor authentication</a> wherever it is offered. Protect the mailbox the same way, since whoever opens it can usually reset the rest.' },
+          { p: 'Playing across stores? We cover <a href="/use-case/steam/">Steam account email</a> and <a href="/use-case/roblox/">Roblox accounts for children</a> separately.' },
         ],
       },
       {
@@ -2087,6 +2091,7 @@ export const guides: UseCaseGuide[] = [
           { p: 'Only well away from the player’s account. An adult developer testing the sign-up email of their own companion website can use a disposable inbox with invented details. That is very different from a player’s login.' },
           { p: 'A spare address is also no way around a suspension. The Community Standards prohibit creating or using an account to avoid action taken against another one, and we will not help with it.' },
           { p: 'For keeping marketing out of a family mailbox, use a parent-owned alias, or a Gmail <a href="https://support.google.com/mail/answer/22370">plus address</a> with a filter. Both still deliver security messages to an adult.' },
+          { p: 'If your household also has a PC game library, our <a href="/use-case/epic-games/">Epic Games notes</a> explain what rests on that login.' },
         ],
       },
       {
@@ -2208,6 +2213,7 @@ export const guides: UseCaseGuide[] = [
             '<strong>A plus address or alias:</strong> Gmail delivers <a href="https://support.google.com/mail/answer/22370">yourname+twitch@gmail.com</a> to your normal inbox, where a filter can tidy it.',
             '<strong>A streaming mailbox:</strong> creators often keep channel business apart from personal mail. Make it a lasting one with its own strong password and two-step sign-in.',
           ] },
+          { p: 'Streamers who also run a community server can check how <a href="/use-case/discord/">Discord relies on email</a>.' },
         ],
       },
       {
