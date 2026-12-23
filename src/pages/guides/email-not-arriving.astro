@@ -1,8 +1,22 @@
 ---
 import GuideLayout from '~/layouts/GuideLayout.astro';
-const sections = [{id:'quick-check',title:'Start here'},{id:'symptoms',title:'Match the symptom'},{id:'causes',title:'Why inboxes stay empty'},{id:'wait',title:'How long to wait'},{id:'sender',title:'Check your sender'},{id:'limits',title:'Understand the limits'},{id:'next',title:'Choose the next step'}];
+const sections = [{id:'answer',title:'Short answer'},{id:'quick-check',title:'Start here'},{id:'symptoms',title:'Match the symptom'},{id:'causes',title:'Why inboxes stay empty'},{id:'wait',title:'How long to wait'},{id:'sender',title:'Check your sender'},{id:'limits',title:'Understand the limits'},{id:'faq',title:'Common questions'},{id:'next',title:'Choose the next step'}];
+const faqs = [
+  { q: 'Why is my temporary email not receiving emails?', a: 'The usual causes are a sender that refuses disposable domains, an inbox that has expired, a copied address that does not match the one you entered, a delayed message, or a code sent by SMS or to another address. Check the address and timer first, then read what the sending site says.' },
+  { q: 'How long does a verification email take to arrive?', a: 'There is no fixed time. Many arrive quickly, but a sender can queue a message or retry it later. If nothing appears after a few minutes, check the sender’s screen, extend the inbox and resend once.' },
+  { q: 'Can an expired temporary inbox still receive the email?', a: 'Not on InboxForNow. Mail addressed to an expired inbox is rejected, stored messages are deleted by scheduled cleanup, and the inbox cannot be restored. Open a new inbox and request the message again with the new address.' },
+  { q: 'Will a new temporary address fix it?', a: 'It helps if you mistyped the address or the old inbox expired. It usually does not help if the sender refuses the domain, because a new address here can use the same domain.' },
+  { q: 'Does requesting the code again make it arrive faster?', a: 'No. A resend starts another message and does not speed up the first. Some senders cancel the older code or limit how often you can ask, so resend once and use the newest message.' },
+  { q: 'Why does a website say it sent the email when the inbox is empty?', a: '“Sent” normally means the website handed the message to its own mail system. It can still be delayed, suppressed, bounced or addressed to a different recipient. Only a message that shows in your inbox has arrived.' },
+  { q: 'Can I make a website accept my temporary email?', a: 'No. If a site rejects disposable addresses, that is its rule, and we do not help get around it. Use a permanent address or a lasting alias that the site accepts.' },
+  { q: 'Do attachments and images arrive in a temporary inbox?', a: 'Not on InboxForNow. It removes attachments, images, scripts, styles and forms from received mail, so a message can look incomplete even though it was delivered.' },
+];
 ---
-<GuideLayout title="Temporary Email Not Receiving Emails? Fixes · InboxForNow" heading="Verification email not arriving? Start here." description="Troubleshoot missing email in an InboxForNow temporary inbox: check the address, timer, connection, sender delivery status, and domain restrictions." sections={sections}>
+<GuideLayout title="Temporary Email Not Receiving Emails? Fixes · InboxForNow" heading="Verification email not arriving? Start here." description="Temporary email not receiving emails? Check the copied address, the inbox timer and whether the sender blocks disposable domains. Fixes in order." sections={sections} faqs={faqs}>
+  <section id="answer">
+    <h2>Why your temporary email is not receiving emails</h2>
+    <p>In most cases one of three things happened: <strong>the sender refuses disposable domains</strong>, <strong>the inbox expired</strong> before the message got there, or <strong>the address you entered differs</strong> from the one you are watching. Copy the live address again, make sure the timer is still running, and read what the sending site says. If the address and timer are right and one resend brings nothing, use a lasting address for that site.</p>
+  </section>
   <section id="quick-check">
     <h2>Four checks before you request another code</h2>
     <ol>
@@ -29,11 +43,11 @@ const sections = [{id:'quick-check',title:'Start here'},{id:'symptoms',title:'Ma
   </section>
   <section id="causes">
     <h2>Why a temporary inbox stays empty</h2>
-    <p>When nothing arrives, the cause is usually on the sending side, before the message ever reaches a receiving server. These are the patterns worth ruling out, in order of how often they explain an empty inbox:</p>
+    <p>When nothing arrives, the cause is usually on the sending side, before the message ever reaches a receiving server. These are the patterns worth ruling out:</p>
     <ol>
       <li><strong>The sender blocks disposable domains.</strong> Many signup forms check the address against public blocklists such as the <a href="https://github.com/disposable-email-domains/disposable-email-domains">disposable-email-domains list</a>. Some reject the address on the form; others accept it silently and never send. A silent drop looks exactly like a slow inbox, so if a sender shows “sent” but no message arrives after a few minutes, treat the domain as unsupported for that service.</li>
       <li><strong>The address changed between copy and paste.</strong> An autofill suggestion, a trailing space, or an address from an earlier tab sends mail to a different recipient. Paste the address into the form again from the live inbox.</li>
-      <li><strong>The sender queued the message and has not delivered it yet.</strong> Transactional email services send most messages within seconds, but a busy queue, a rate limit on resends, or a retry after a temporary failure can delay delivery.</li>
+      <li><strong>The sender queued the message and has not delivered it yet.</strong> Many messages go out within seconds, but a busy queue, a rate limit on resends, or a retry after a temporary failure can delay delivery.</li>
       <li><strong>The inbox expired before delivery.</strong> Mail addressed to an expired inbox is not stored for later. Extend the timer before you request the message if the sender is known to be slow.</li>
       <li><strong>The code went to another channel.</strong> Some services send the code by SMS or app notification, or only email it to an address already on file. Read the confirmation screen for where the code was sent.</li>
     </ol>
@@ -41,7 +55,7 @@ const sections = [{id:'quick-check',title:'Start here'},{id:'symptoms',title:'Ma
 
   <section id="wait">
     <h2>How long to wait before trying again</h2>
-    <p>Most verification emails arrive within a minute. If nothing appears after two or three minutes, check the sender’s screen for errors before resending; each resend can invalidate the previous code.</p>
+    <p>Verification emails often arrive within a minute. If nothing appears after two or three minutes, check the sender’s screen for errors before resending; each resend can invalidate the previous code.</p>
     <p>Longer delays usually mean the sender received a temporary failure and scheduled a retry. The SMTP standard, <a href="https://www.rfc-editor.org/rfc/rfc5321#section-4.5.4.1">RFC 5321</a>, recommends waiting at least 30 minutes between retries and keeping a message queued for several days. A retried message can therefore arrive long after a 10-minute inbox has expired. If a sender is slow, extend the inbox while it is still active rather than opening a new one, because a new address will not receive mail sent to the old one.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Time since request</th><th scope="col">What to do</th></tr></thead>
@@ -73,9 +87,13 @@ const sections = [{id:'quick-check',title:'Start here'},{id:'symptoms',title:'Ma
     <p>For accounts with purchases, subscriptions, workspaces, or future recovery needs, use a permanent address or lasting alias. See <a href="/use-case/">platform-specific restrictions</a> before relying on temporary email.</p>
     <p>For Discord, use the <a href="/use-case/discord/#discord-email">Discord verification steps</a> to distinguish a missing email from phone or server requirements. GitHub excludes disposable-address verification; the <a href="/use-case/github/#github-account">GitHub email guide</a> explains lasting account email and the separate noreply option for commit privacy.</p>
   </section>
+  <section id="faq">
+    <h2>Common questions</h2>
+    {faqs.map((f) => <Fragment><h3>{f.q}</h3><p>{f.a}</p></Fragment>)}
+  </section>
   <section id="next">
     <h2>Choose the next step</h2>
     <p>If your current inbox is active and the sender permits it, correct the recipient and follow the sender’s resend instructions. If it has expired, <a href="/">open a fresh temporary inbox</a> and start the permitted flow again. If the platform rejects the domain, switch to its supported email method.</p>
-    <p>This guide was checked against the InboxForNow receiving and expiry implementation and its automated tests on October 11, 2026, and expanded with sender-side causes and retry timing on December 12, 2026. It is not a successful compatibility test with any third-party platform or a guarantee about that sender’s delivery.</p>
+    <p>This guide was checked against the InboxForNow receiving and expiry implementation and its automated tests on October 11, 2026, and expanded with sender-side causes and retry timing on December 12, 2026 and with common questions on December 22, 2026. It is not a successful compatibility test with any third-party platform or a guarantee about that sender’s delivery.</p>
   </section>
 </GuideLayout>
