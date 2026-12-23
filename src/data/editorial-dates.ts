@@ -23,6 +23,6 @@ export const editorialDates: Record<string, string> = {
   '/guides/': '2026-12-22',
   '/guides/edu-temp-mail/': '2026-12-22',
   '/guides/email-not-arriving/': '2026-12-12',
-  '/guides/testing-signup-emails/': '2026-12-22',
+  '/guides/testing-signup-emails/': '2026-12-23',
   '/about/': '2026-10-11',
 };

@@ -1,11 +1,18 @@
 ---
 import GuideLayout from '~/layouts/GuideLayout.astro';
 import { emailQaCases } from '~/data/email-qa';
-const sections = [{id:'setup',title:'Set up one test'},{id:'alias',title:'Disposable or alias?'},{id:'delivery',title:'Get the message accepted'},{id:'fixture',title:'Use a simple fixture'},{id:'downloads',title:'Download tested examples'},{id:'links',title:'Verification-link flows'},{id:'journey',title:'Test the account journey'},{id:'checklist',title:'Run the checklist'},{id:'rendering',title:'Test HTML rendering'},{id:'attachments',title:'Test attachments'},{id:'record',title:'Record the result'}];
+const sections = [{id:'setup',title:'Set up one test'},{id:'alias',title:'Disposable or alias?'},{id:'delivery',title:'Get the message accepted'},{id:'fixture',title:'Use a simple fixture'},{id:'downloads',title:'Download tested examples'},{id:'links',title:'Verification-link flows'},{id:'journey',title:'Test the account journey'},{id:'checklist',title:'Run the checklist'},{id:'rendering',title:'Test HTML rendering'},{id:'attachments',title:'Test attachments'},{id:'faq',title:'Common questions'},{id:'record',title:'Record the result'}];
+const faqs = [
+  { q: 'Can I use temp mail to test signup emails?', a: 'Yes, for a manual check of an application you control: copy a live address, sign up a synthetic user and confirm the code or link arrives. It does not replace provider delivery logs, a local mail catcher or testing in real email clients.' },
+  { q: 'What if my signup form rejects a disposable email address?', a: 'That is correct behavior if your application blocks disposable domains. Test the rule on purpose: confirm the form shows a clear error and no account or email is created. To test the rest of the flow, use an alias of a mailbox you control, or an exception that exists only in staging.' },
+  { q: 'Can automated tests read this inbox?', a: 'InboxForNow does not publish a public API for test automation. For repeatable automated runs, point your application at a local mail catcher and keep the disposable inbox for manual end-to-end checks.' },
+  { q: 'Why did the test email never reach the temporary inbox?', a: 'Check your sending provider log first. Mail that fails both SPF and DKIM, fails the sender domain DMARC policy, is larger than 25 MiB, or is addressed to an inbox that was never created or has expired is rejected.' },
+  { q: 'Can a temp mail inbox show attachments?', a: 'This one cannot. InboxForNow drops attachments, so verify files in a mail catcher or a real mailbox.' },
+];
 const reproduction = 'npm ci --prefix workers/inboxfornow-api\nnpm run test:mail-fixtures';
 const fixture = '<p>Verification code: 418229</p>\n<p><a href="https://example.com/verify?token=TEST_ONLY">Verify your test account</a></p>';
 ---
-<GuideLayout title="Testing Signup Emails with a Temporary Inbox · InboxForNow" heading="Test signup emails with a temporary inbox" description="Manually test your own signup emails: disposable inbox or real-address alias, verification links, HTML rendering, attachments, resends and expiry." sections={sections}>
+<GuideLayout title="Testing Signup Emails with a Temporary Inbox · InboxForNow" heading="Test signup emails with a temporary inbox" description="Manually test your own signup emails: disposable inbox or real-address alias, verification links, HTML rendering, attachments, resends and expiry." sections={sections} faqs={faqs}>
   <section id="setup">
     <h2>Set up a small, repeatable test</h2>
     <p>A disposable inbox is useful for a manual smoke test of an application you control. Each new address separates a test from your personal inbox. It is not a replacement for an email provider’s delivery logs, a staging mail catcher, or testing across real email clients.</p>
@@ -140,11 +147,15 @@ const fixture = '<p>Verification code: 418229</p>\n<p><a href="https://example.c
       <li>The email body says what is attached and offers a signed-in download route if the file is important.</li>
     </ul>
   </section>
+  <section id="faq">
+    <h2>Temp mail testing: common questions</h2>
+    {faqs.map((f) => <Fragment><h3>{f.q}</h3><p>{f.a}</p></Fragment>)}
+  </section>
   <section id="record">
     <h2>Keep a small test record</h2>
     <p>Record the application version, environment, recipient, subject, request time, provider event, inbox arrival observation, and pass/fail result. Save only synthetic test evidence before expiry, then delete the test inbox when finished. Do not use a temporary inbox as a log archive.</p>
     <p>If a message does not arrive, use the <a href="/guides/email-not-arriving/">delivery troubleshooting guide</a> to separate address rejection, sender queues, expired sessions, and browser retrieval errors.</p>
-    <p>The service behavior in this guide was reviewed against the receiving code and automated tests on October 11, 2026; the downloadable examples were added and tested on October 13. Those tests cover mailbox lifetime, sanitization, code extraction, link rewriting, and cleanup in a controlled test environment. They do not establish real-world delivery latency, inbox placement, or third-party signup compatibility. The alias, delivery, link, rendering and attachment sections were added on December 22, 2026 from the receiving code and the pages linked in them.</p>
+    <p>The service behavior in this guide was reviewed against the receiving code and automated tests on October 11, 2026; the downloadable examples were added and tested on October 13. Those tests cover mailbox lifetime, sanitization, code extraction, link rewriting, and cleanup in a controlled test environment. They do not establish real-world delivery latency, inbox placement, or third-party signup compatibility. The alias, delivery, link, rendering and attachment sections were added on December 22, 2026 from the receiving code and the pages linked in them. The common questions were added on December 23, 2026.</p>
   </section>
 </GuideLayout>
 <style>
