@@ -10,7 +10,6 @@ import UseCaseHero from '~/components/UseCaseHero.astro';
 import UseCaseHowItWorks from '~/components/UseCaseHowItWorks.astro';
 import DiscordVerificationGuide from '~/components/DiscordVerificationGuide.astro';
 import GitHubEmailGuide from '~/components/GitHubEmailGuide.astro';
-import ChatGPTEmailGuide from '~/components/ChatGPTEmailGuide.astro';
 import VenmoEmailGuide from '~/components/VenmoEmailGuide.astro';
 import SteamEmailGuide from '~/components/SteamEmailGuide.astro';
 import SpotifyEmailGuide from '~/components/SpotifyEmailGuide.astro';
@@ -40,7 +39,7 @@ const PortfolioPromotion = guideOnly ? (await import('~/components/PortfolioProm
 const guide = guideMap[platform.slug];
 // Venmo, Reddit and Twitter guides add depth; Reddit and Twitter keep the generic how-it-works and FAQ blocks, Venmo has its own guide.
 const replacesGeneric = !!guide && !['venmo', 'reddit', 'twitter'].includes(platform.slug);
-const title = `Temporary Email for ${platform.name} — Limits & Guidance`;
+const title = guide?.title ?? `Temporary Email for ${platform.name} — Limits & Guidance`;
 const description = guide
   ? guide.description
   : platform.slug === 'amazon'
@@ -49,8 +48,6 @@ const description = guide
   ? 'Read Notion login, verified-email and lost-access guidance, including password-dependent recovery limits when a temporary inbox expires.'
   : platform.slug === 'github'
   ? 'GitHub does not verify disposable email. Learn how to verify a lasting account address, use GitHub noreply for commit privacy, and check your Git email settings.'
-  : platform.slug === 'chatgpt'
-  ? 'Read ChatGPT email-verification and account-access guidance: identify your sign-in method, troubleshoot codes, and understand email-change requirements.'
   : platform.slug === 'venmo'
   ? 'Use lasting email for Venmo. Understand verification links, SMS prompts, registered-address errors and what an expired temporary inbox cannot recover.'
   : platform.slug === 'spotify'
@@ -126,10 +123,6 @@ const sub = 'Use this receive-only inbox for permitted one-time messages. Platfo
         <nav class="guide-jumps" aria-label="GitHub guide sections"><span>Choose your task</span><a href="#github-account">Verify account email</a><a href="#github-change-email">Change account email</a><a href="#github-privacy">Protect commit email</a><a href="#github-check">Check a commit</a><a href="#github-blocked-push">Fix a blocked push</a><a href="#github-blocklists">Disposable domain lists</a><a href="#github-faq">Questions</a></nav>
         <GitHubEmailGuide />
       </>}
-      {platform.slug === 'chatgpt' && <>
-        <nav class="guide-jumps" aria-label="ChatGPT guide sections"><span>Choose your next step</span><a href="#chatgpt-login">Check sign-in method</a><a href="#chatgpt-code">Troubleshoot a code</a><a href="#chatgpt-change">Change account email</a></nav>
-        <ChatGPTEmailGuide />
-      </>}
 
       {guide && <PlatformUseGuide guide={guide} />}
       {platform.slug === 'venmo' && <VenmoEmailGuide />}
@@ -147,8 +140,8 @@ const sub = 'Use this receive-only inbox for permitted one-time messages. Platfo
         </div>
       </section>}
 
-      {platform.slug === 'discord' ? <DiscordVerificationGuide /> : !replacesGeneric && !['github', 'chatgpt', 'venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(platform.slug) && <UseCaseHowItWorks platform={platform} />}
-      {!replacesGeneric && !['github', 'chatgpt', 'venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(platform.slug) && <UseCaseFAQs platform={platform} />}
+      {platform.slug === 'discord' ? <DiscordVerificationGuide /> : !replacesGeneric && !['github', 'venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(platform.slug) && <UseCaseHowItWorks platform={platform} />}
+      {!replacesGeneric && !['github', 'venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(platform.slug) && <UseCaseFAQs platform={platform} />}
       <UseCaseRelated platform={platform} />
       {PortfolioPromotion && <PortfolioPromotion category="usecase-guide" />}
 

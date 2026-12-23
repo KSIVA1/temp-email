@@ -1,4 +1,5 @@
-// Long-form guidance for the Instagram, TikTok, YouTube, Venmo, Reddit, Spotify, Amazon, X (Twitter), Steam and Netflix use-case pages.
+// Long-form guidance for the Instagram, TikTok, YouTube, Venmo, Reddit, Spotify, Amazon, X (Twitter), Steam, Netflix
+// and ChatGPT use-case pages.
 //
 // Rules for editing this file:
 // - A platform behaviour (email required, phone alternative, code sent, change-email rules,
@@ -14,7 +15,9 @@ export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] }
 export type GuideFaq = { q: string; a: string };
 export type GuideSource = { title: string; url: string; fact: string };
 export type UseCaseGuide = {
-  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix';
+  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt';
+  /** Overrides the default "Temporary Email for X" document title. */
+  title?: string;
   heading: string;
   description: string;
   reviewed: string;
@@ -1002,6 +1005,160 @@ export const guides: UseCaseGuide[] = [
       'Whether Netflix accepts plus addresses or any particular alias service',
       'What identity check Netflix asks for before an email change',
       'How menus and recovery options differ by country, device and billing partner',
+    ],
+  },
+  {
+    slug: 'chatgpt',
+    title: 'Temp Email for ChatGPT: What Breaks When It Expires',
+    heading: 'Temp email for ChatGPT: check whether you need one at all',
+    description:
+      'Temp email for ChatGPT? You may not need an account yet. See what OpenAI emails you, what an expired inbox breaks and how to keep your access.',
+    reviewed: '2026-12-22',
+    intro:
+      'If you only want to try ChatGPT, you may not need an email address: OpenAI says it can be used without an account in supported countries. For an account you plan to keep, use an address you own. OpenAI sends verification links, login codes and password resets there, and its help pages say you cannot change the address yourself once you lose that inbox. An InboxForNow inbox starts at 10 minutes, and we have not tested whether ChatGPT delivers to our domains.',
+    sections: [
+      {
+        id: 'chatgpt-without',
+        heading: 'Try ChatGPT without an account first',
+        blocks: [
+          { p: 'OpenAI’s <a href="https://help.openai.com/en/articles/9125172-the-chatgpt-home-page">home page help</a> says you can open chatgpt.com and type a prompt before creating an account. It also sets limits on that route:' },
+          { ul: [
+            'It works in supported countries. Access can vary by location or network, so you may still be asked to sign up before sending a message.',
+            'You get one conversation at a time. Starting a new chat means losing access to the current one.',
+            'Chats are not saved to an account. They stay available only for the current session in the same browser.',
+            'Saved history, chat sharing, custom instructions and data export need an account.',
+          ] },
+          { p: 'On training, the same page says to turn off <strong>Improve the model for everyone</strong> under Data controls if you want to opt out, and that the setting is saved in your browser. It also advises against sharing sensitive information. A temporary email address would not change either point.' },
+        ],
+      },
+      {
+        id: 'chatgpt-uses',
+        heading: 'What OpenAI uses your email address for',
+        blocks: [
+          { p: 'The address is needed well after signup. OpenAI’s help pages describe these messages and checks:' },
+          { ul: [
+            '<strong>Verifying a new signup:</strong> OpenAI <a href="https://help.openai.com/en/articles/8505609-ive-received-a-verification-email-i-didnt-request">requires new users to verify their email</a>, using a <strong>Verify email address</strong> link in the message.',
+            '<strong>Login checks:</strong> on a new device, from an unusual location or before a sensitive change, you may get a <a href="https://help.openai.com/en/articles/9889414-why-am-i-being-asked-to-verify-my-login">six-digit one-time password</a> by email, or an approval prompt in a signed-in mobile app.',
+            '<strong>Password resets:</strong> <a href="https://help.openai.com/en/articles/4936828-resetting-or-changing-your-chatgpt-password">Forgot password</a> sends instructions by email when your login is an email address.',
+            '<strong>Your own data:</strong> a <a href="https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data">data export</a> is announced by email or SMS when it is ready.',
+            '<strong>Account actions:</strong> appeal links for <a href="https://help.openai.com/en/articles/10562188">warnings, suspensions and closures</a> arrive in the notification email.',
+          ] },
+        ],
+      },
+      {
+        id: 'chatgpt-expiry',
+        heading: 'What breaks when a temporary inbox expires',
+        blocks: [
+          { p: 'Our limits are specific. A new inbox lasts 10 minutes. You can extend it while it is live, to no more than 24 hours remaining, and it is tied to the browser tab that created it. After the timer ends, incoming mail is rejected and a job that runs every 5 minutes deletes the inbox and its messages. OpenAI’s account rules run longer than that:' },
+          { ul: [
+            '<strong>Login and reset mail has nowhere to go.</strong> OpenAI’s <a href="https://help.openai.com/en/articles/7426629-why-cant-i-log-in-to-chatgpt">login guide</a> says that if you no longer have the inbox, “self-serve troubleshooting won’t help”, and that SMS is not an alternative for email-based login or verification.',
+            '<strong>The address is stuck.</strong> The <a href="https://help.openai.com/en/articles/4936827-changing-your-openai-account-email-address">email change page</a> requires access to the current inbox and says OpenAI Support cannot make an exception.',
+            '<strong>Exports can outlast the inbox.</strong> OpenAI allows up to 7 days for an export to arrive, which is 168 hours, and the link then lasts 24 hours. One 24-hour extension covers at most one seventh of the wait.',
+            '<strong>Cancelling gets harder.</strong> A plan bought on the web can be <a href="https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription">cancelled through Support</a> without the inbox, but you must give the account email plus two billing details. App Store and Google Play plans are cancelled in the store.',
+          ] },
+        ],
+      },
+      {
+        id: 'chatgpt-fit',
+        heading: 'When a temporary address is reasonable, and when it is not',
+        blocks: [
+          { ul: [
+            '<strong>Reasonable:</strong> testing the signup or notification emails of an app you are building, or receiving a single message where no account, payment or recovery depends on the address.',
+            '<strong>Not reasonable:</strong> a ChatGPT account with history you want, a paid plan, an API Platform login, or anything holding work, study or personal material.',
+            '<strong>Not a way around limits:</strong> OpenAI’s <a href="https://openai.com/policies/terms-of-use/">Terms of Use</a> forbid getting around rate limits, restrictions or protective measures. We do not help with that, or with returning after a suspension.',
+          ] },
+          { p: 'Those terms, in the US version we read, also require you to be at least 13 (or the minimum age in your country), to have a parent’s or guardian’s permission if under 18, to give accurate and complete registration information and not to share your login. They do not mention temporary email by name, and we make no claim about how OpenAI treats it.' },
+        ],
+      },
+      {
+        id: 'chatgpt-alternatives',
+        heading: 'Better options than a temporary inbox',
+        blocks: [
+          { ul: [
+            '<strong>Your own address.</strong> For personal use, OpenAI <a href="https://help.openai.com/en/articles/9125172-the-chatgpt-home-page">recommends an email address you personally own and control</a>. A work address belongs to your employer, and you lose the account’s data if you lose that mailbox.',
+            '<strong>A plus address or alias.</strong> Gmail documents <a href="https://support.google.com/mail/answer/22370">adding a word after your username</a>, such as yourname+chatgpt@gmail.com, which lands in your normal inbox. OpenAI’s <a href="https://help.openai.com/en/articles/9019931-creating-a-new-chatgpt-account-after-deletion">account page</a> itself mentions aliases where your provider supports them.',
+            '<strong>Apple’s Hide My Email.</strong> Your account then uses a private relay address that forwards to you. Sign in with the same Apple account each time.',
+            '<strong>Phone-only signup.</strong> OpenAI offers it to <a href="https://help.openai.com/en/articles/10388702-phone-only-signups">eligible new users</a>, depending on country or region. Paid plans still require a verified email, and a phone-only password reset needs a device you have used before.',
+          ] },
+          { p: 'If you want a second account for a separate part of your life, such as work and personal, OpenAI documents <a href="https://help.openai.com/en/articles/20001068-using-multiple-chatgpt-accounts-on-web-and-mobile">switching between accounts</a>. Each needs access you can keep.' },
+        ],
+      },
+      {
+        id: 'chatgpt-change',
+        heading: 'Already used a temporary address? Move it while the inbox is open',
+        blocks: [
+          { p: 'Timing matters. OpenAI asks you to wait <a href="https://help.openai.com/en/articles/4936827-changing-your-openai-account-email-address">at least 24 hours after creating the account</a> before changing its email yourself, and our timer never shows more than 24 hours. Suppose you press <strong>+ 24 hours</strong> at 09:00 on Monday and create the account at 09:05. The inbox closes at 09:00 on Tuesday, five minutes before the change is allowed. With only the starting 10 minutes, it closes almost a full day too early.' },
+          { ol: [
+            'Keep the original tab open. Press <strong>+ 24 hours</strong> again some hours after the account was created. Pressing it at 21:00 on Monday, in the example above, keeps the inbox until 21:00 on Tuesday.',
+            'After the 24-hour wait, sign in to ChatGPT on the web. The iOS and Android apps cannot change the email.',
+            'Open <strong>Settings → Account → Email</strong>. If you see <strong>Add a password first</strong>, add one; accounts created with Google, Microsoft or Apple need this.',
+            'Enter a lasting address that is not already on another OpenAI account, then select <strong>Send verification email</strong>. Read any sign-in check sent to the temporary inbox.',
+            'Enter the code sent to the new address. You will be signed out everywhere, so sign back in with the new address to confirm it works.',
+          ] },
+          { p: 'This route is closed to Business, Enterprise and Edu workspace members and SSO accounts, who need their administrator. You can change the address up to 2 times in any 24 hours and 20 times in total, and the old address stays reserved for your account.' },
+          { p: 'If the inbox has already expired, a new one here is a different address and cannot recover the old mail. OpenAI says you can create a separate account, but chat history and workspaces will not transfer. If you are still signed in somewhere, copy anything you cannot lose before signing out.' },
+        ],
+      },
+      {
+        id: 'chatgpt-login',
+        heading: 'Sign-in errors: match the method before the inbox',
+        blocks: [
+          { p: 'A new email address cannot fix a mismatched sign-in method. OpenAI’s <a href="https://help.openai.com/en/articles/7426629-why-cant-i-log-in-to-chatgpt">login guide</a> suggests these checks:' },
+          { ul: [
+            '<strong>“Wrong authentication method” or “already a user with email”:</strong> use the method you signed up with: password, Google, Microsoft or Apple.',
+            '<strong>“This user already exists” at signup:</strong> you probably started earlier. Log in instead of registering again.',
+            '<strong>Not sure which address you used:</strong> search your mailboxes for the original OpenAI welcome or verification email, or check <strong>Settings → Account</strong> while still signed in.',
+            '<strong>Account deleted or deactivated:</strong> read the email notice. A temporary inbox or new signup does not reopen it.',
+          ] },
+        ],
+      },
+      {
+        id: 'chatgpt-code',
+        heading: 'ChatGPT code or verification email not arriving?',
+        blocks: [
+          { ol: [
+            'Compare the address on the OpenAI screen with the one you copied.',
+            'In a regular mailbox, look in spam, junk and quarantine. OpenAI’s pages name more than one sender: noreply@openai.com, noreply@tm.openai.com and otp@tm1.openai.com. Check your blocked list for them.',
+            'Request a new code once and use only the newest. After several wrong entries, wait for the lock to expire before trying again.',
+            'Got a welcome email but no verification email? OpenAI says to visit chatgpt.com/auth/login and log in with your signup method.',
+            'If push approval fails and <strong>Try with email</strong> appears, choose it. You still need the account inbox.',
+            'On InboxForNow, confirm the timer is running and the page is connected. There is no spam folder or allowlist here, so if nothing arrives, stop retrying and use a lasting address. See the <a href="/guides/email-not-arriving/">missing-email checklist</a>.',
+          ] },
+          { p: 'Treat every code as a password: never send one to someone who asks for it, and do not use a shared screen to read it.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I use a temporary email for ChatGPT?', a: 'You can type one into a form, but we do not recommend it for an account you want to keep. Login codes and password resets go to that address, and OpenAI says it cannot change the email for you if you lose the inbox. We have not tested our domains with ChatGPT.' },
+      { q: 'Can I use ChatGPT without an email address?', a: 'In supported countries you can chat without any account, one conversation at a time and without saved history. OpenAI also offers phone-only signup to some new users, depending on country or region.' },
+      { q: 'Does ChatGPT block disposable email addresses?', a: 'We do not know. The OpenAI help pages and US terms we read do not state a rule about disposable domains, and we have not run a signup with ours. Acceptance at signup would not keep an expired inbox receiving.' },
+      { q: 'Does ChatGPT require a phone number?', a: 'OpenAI says phone verification is not generally required to create an account or use ChatGPT. It is required to create a first API key, and it may be requested for some Codex sign-ins. InboxForNow cannot receive text messages.' },
+      { q: 'What happens to my ChatGPT account if the temporary email expires?', a: 'The account does not disappear with the inbox, but every email route to it stops: login codes, password resets and self-service address changes. A browser that is still signed in does not restore the inbox.' },
+      { q: 'How do I change the email on my ChatGPT account?', a: 'On the web, open Settings, Account, then Email. You need access to the current and new inboxes and an account at least 24 hours old, and social-login accounts must add a password first. Managed and SSO accounts have to ask their administrator.' },
+      { q: 'Can I reuse an email address after deleting a ChatGPT account?', a: 'OpenAI says an address can be used again 30 days after a self-requested deletion. Deleted accounts and their chats cannot be restored, and a deactivated account follows a different recovery process.' },
+    ],
+    sources: [
+      { title: 'The ChatGPT home page', url: 'https://help.openai.com/en/articles/9125172-the-chatgpt-home-page', fact: 'Use without an account in supported countries; one conversation; not saved; personal email recommended; training opt-out.' },
+      { title: 'Verification email you did not request', url: 'https://help.openai.com/en/articles/8505609-ive-received-a-verification-email-i-didnt-request', fact: 'New signups verify their email through a link.' },
+      { title: 'Why am I being asked to verify my login?', url: 'https://help.openai.com/en/articles/9889414-why-am-i-being-asked-to-verify-my-login', fact: 'Six-digit codes by email, app approval, “Try with email”, sender addresses.' },
+      { title: 'Why can’t I log in to ChatGPT?', url: 'https://help.openai.com/en/articles/7426629-why-cant-i-log-in-to-chatgpt', fact: 'Sign-in method errors, missing codes, lost inbox access.' },
+      { title: 'Resetting or changing your ChatGPT password', url: 'https://help.openai.com/en/articles/4936828-resetting-or-changing-your-chatgpt-password', fact: 'Password reset by email.' },
+      { title: 'Changing your OpenAI account email address', url: 'https://help.openai.com/en/articles/4936827-changing-your-openai-account-email-address', fact: 'Both inboxes needed, 24-hour wait, web only, managed accounts excluded, 2 per day and 20 in total.' },
+      { title: 'Exporting your ChatGPT history and data', url: 'https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data', fact: 'Notice by email or SMS; up to 7 days; not available logged out.' },
+      { title: 'Warnings, safety suspensions and closures', url: 'https://help.openai.com/en/articles/10562188', fact: 'Appeal links arrive by email.' },
+      { title: 'Canceling your ChatGPT subscription', url: 'https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription', fact: 'Cancellation without the inbox needs billing details; store plans are cancelled in the store.' },
+      { title: 'Phone-only signups', url: 'https://help.openai.com/en/articles/10388702-phone-only-signups', fact: 'Eligibility by country; email needed for paid plans; reset needs a used device.' },
+      { title: 'Using multiple ChatGPT accounts', url: 'https://help.openai.com/en/articles/20001068-using-multiple-chatgpt-accounts-on-web-and-mobile', fact: 'Account switching keeps accounts separate.' },
+      { title: 'Creating a new account after deletion', url: 'https://help.openai.com/en/articles/9019931-creating-a-new-chatgpt-account-after-deletion', fact: '30-day wait to reuse an address; aliases; deactivation differs.' },
+      { title: 'What does phone verification look like?', url: 'https://help.openai.com/en/articles/8983040-what-does-phone-verification-look-like', fact: 'Not generally required for ChatGPT; required for a first API key.' },
+      { title: 'OpenAI Terms of Use (US)', url: 'https://openai.com/policies/terms-of-use/', fact: 'Minimum age, accurate registration, no credential sharing, no circumventing limits.' },
+      { title: 'Gmail Help: use Gmail aliases', url: 'https://support.google.com/mail/answer/22370', fact: 'Words added after the username with a plus sign arrive in the same inbox.' },
+    ],
+    unverified: [
+      'Whether ChatGPT accepts or blocks disposable email domains, including ours',
+      'Whether any particular plus address or alias service is accepted at signup',
+      'Which verification methods and signup options your account or country will show',
+      'Terms outside the US version, including those for the EEA, Switzerland and the UK',
     ],
   },
 ];

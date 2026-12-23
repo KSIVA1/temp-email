@@ -4,7 +4,10 @@ import { readFile } from 'node:fs/promises';
 import { guides } from '../src/data/usecase-guides.ts';
 import { eduGuide } from '../src/data/edu-guide.ts';
 
-const EXTRA_OFFICIAL = { netflix: /^https:\/\/(help\.netflix\.com\/en\/|support\.google\.com\/mail\/)/ };
+const EXTRA_OFFICIAL = {
+  netflix: /^https:\/\/(help\.netflix\.com\/en\/|support\.google\.com\/mail\/)/,
+  chatgpt: /^https:\/\/(help\.openai\.com\/en\/articles\/|openai\.com\/policies\/|support\.google\.com\/mail\/)/,
+};
 const strip = (s) => s.replace(/<[^>]+>/g, '');
 const texts = (g) => [g.intro, ...g.sections.flatMap((s) => s.blocks.flatMap((b) => b.p ? [b.p] : b.ul ?? b.ol)), ...g.faqs.map((f) => f.a)];
 // These guides add depth to pages that keep other content, so they need fewer FAQs and words.
@@ -13,8 +16,8 @@ const ADDON = new Set(['venmo', 'reddit', 'spotify', 'amazon', 'twitter', 'steam
 const UNSOURCED = new Set(['reddit', 'twitter']);
 const OFFICIAL = /^https:\/\/(help\.instagram\.com|support\.tiktok\.com|www\.tiktok\.com\/support|help\.venmo\.com|support\.google\.com\/(youtube|accounts)|support\.spotify\.com|help\.steampowered\.com|digprjsurvey\.amazon\.com\/csad\/help)\//;
 
-test('covers instagram, tiktok, youtube, venmo, reddit, spotify, amazon, twitter, steam and netflix', () => {
-  assert.deepEqual(guides.map((g) => g.slug).sort(), ['amazon', 'instagram', 'netflix', 'reddit', 'spotify', 'steam', 'tiktok', 'twitter', 'venmo', 'youtube']);
+test('covers instagram, tiktok, youtube, venmo, reddit, spotify, amazon, twitter, steam, netflix and chatgpt', () => {
+  assert.deepEqual(guides.map((g) => g.slug).sort(), ['amazon', 'chatgpt', 'instagram', 'netflix', 'reddit', 'spotify', 'steam', 'tiktok', 'twitter', 'venmo', 'youtube']);
 });
 
 test('each guide has depth, unique ids and a real FAQ', () => {
@@ -138,6 +141,22 @@ test('netflix guide is safety-first, sourced and refuses trial or sharing abuse'
   assert.doesNotMatch(all, /bypass|evade|unlimited (free )?trials/i);
   assert.ok(g.unverified.some((u) => /plus addresses/i.test(u)));
   inventedInbox(all, 'netflix');
+});
+
+test('chatgpt guide leads with the no-account option, keeps the move window right and refuses evasion', () => {
+  const g = guides.find((x) => x.slug === 'chatgpt');
+  const all = texts(g).map(strip).join(' ');
+  assert.match(g.intro, /without an account/);
+  assert.ok(g.title.length <= 60, g.title);
+  assert.ok(g.description.length >= 120 && g.description.length <= 155, `chatgpt: description ${g.description.length}`);
+  assert.match(all, /“self-serve troubleshooting won’t help”/);
+  assert.match(all, /at least 24 hours after creating the account/);
+  assert.match(all, /five minutes before the change is allowed/);
+  assert.match(all, /We do not help with that/);
+  assert.doesNotMatch(all, /bypass|evade|unlimited (free )?(trials|accounts)/i);
+  inventedInbox(all, 'chatgpt');
+  const words = all.split(/\s+/).length;
+  assert.ok(words >= 1300 && words <= 2000, `chatgpt: ${words} words`);
 });
 
 test('steam guide quotes its three sources, flags the 30-minute vs 10-minute mismatch and refuses ban evasion', () => {
