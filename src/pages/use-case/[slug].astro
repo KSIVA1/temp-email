@@ -8,7 +8,6 @@ import EmailReader from '~/components/EmailReader.astro';
 import OnboardingTour from '~/components/OnboardingTour.astro';
 import UseCaseHero from '~/components/UseCaseHero.astro';
 import UseCaseHowItWorks from '~/components/UseCaseHowItWorks.astro';
-import DiscordVerificationGuide from '~/components/DiscordVerificationGuide.astro';
 import GitHubEmailGuide from '~/components/GitHubEmailGuide.astro';
 import VenmoEmailGuide from '~/components/VenmoEmailGuide.astro';
 import SteamEmailGuide from '~/components/SteamEmailGuide.astro';
@@ -36,6 +35,8 @@ const guideOnly = ['venmo', 'steam', 'spotify', 'notion', 'amazon'].includes(pla
 const PortfolioPromotion = guideOnly ? (await import('~/components/PortfolioPromotion.astro')).default : null;
 
 const guide = guideMap[platform.slug];
+// Where people arrive to use the inbox, it stays above the long guide.
+const inboxFirst = ['discord'].includes(platform.slug);
 // Venmo, Reddit and Twitter guides add depth; Reddit and Twitter keep the generic how-it-works and FAQ blocks, Venmo has its own guide.
 const replacesGeneric = !!guide && !['venmo', 'reddit', 'twitter'].includes(platform.slug);
 const title = guide?.title ?? `Temporary Email for ${platform.name} — Limits & Guidance`;
@@ -56,6 +57,8 @@ const description = guide
 const pageUrl = `https://inboxfornow.com/use-case/${platform.slug}/`;
 const imageAlt = platform.slug === 'github'
   ? 'Temporary email guidance and commit email privacy for GitHub — InboxForNow'
+  : platform.slug === 'discord'
+  ? 'Discord email verification and temporary inbox limits — InboxForNow'
   : platform.slug === 'chatgpt'
   ? 'Temporary email limits and account access guidance for ChatGPT — InboxForNow'
   : platform.slug === 'venmo'
@@ -121,7 +124,7 @@ const sub = 'Use this receive-only inbox for permitted one-time messages. Platfo
         <GitHubEmailGuide />
       </>}
 
-      {guide && <PlatformUseGuide guide={guide} />}
+      {guide && !inboxFirst && <PlatformUseGuide guide={guide} />}
       {platform.slug === 'venmo' && <VenmoEmailGuide />}
       {platform.slug === 'steam' && <SteamEmailGuide />}
       {platform.slug === 'spotify' && <SpotifyEmailGuide />}
@@ -136,7 +139,9 @@ const sub = 'Use this receive-only inbox for permitted one-time messages. Platfo
         </div>
       </section>}
 
-      {platform.slug === 'discord' ? <DiscordVerificationGuide /> : !replacesGeneric && !['github', 'venmo', 'steam', 'spotify', 'amazon'].includes(platform.slug) && <UseCaseHowItWorks platform={platform} />}
+      {guide && inboxFirst && <div class="after-inbox"><PlatformUseGuide guide={guide} /></div>}
+
+      {!replacesGeneric && !['github', 'venmo', 'steam', 'spotify', 'amazon'].includes(platform.slug) && <UseCaseHowItWorks platform={platform} />}
       {!replacesGeneric && !['github', 'venmo', 'steam', 'spotify', 'amazon'].includes(platform.slug) && <UseCaseFAQs platform={platform} />}
       <UseCaseRelated platform={platform} />
       {PortfolioPromotion && <PortfolioPromotion category="usecase-guide" />}
@@ -172,6 +177,7 @@ const sub = 'Use this receive-only inbox for permitted one-time messages. Platfo
   <style>
     .guide-jumps { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin: calc(-1 * var(--sp-5)) 0 var(--sp-7); font-size: var(--fs-small); line-height: 1.6; }
     .guide-jumps span { color: var(--text-2); }
+    .after-inbox { padding-top: var(--sp-7); }
     .breadcrumb { margin-bottom: var(--sp-5); color: var(--text-2); font-size: var(--fs-small); }
     .page { padding: clamp(2rem, 1.2rem + 3vw, 4rem) clamp(1rem, 0.5rem + 2vw, 2.2rem) clamp(2rem, 3vw, 4rem); }
     .page__inner { max-width: 1320px; margin: 0 auto; }

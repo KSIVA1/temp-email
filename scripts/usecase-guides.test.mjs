@@ -5,6 +5,7 @@ import { guides } from '../src/data/usecase-guides.ts';
 import { eduGuide } from '../src/data/edu-guide.ts';
 
 const EXTRA_OFFICIAL = {
+  discord: /^https:\/\/(support\.discord\.com\/hc\/en-us\/articles\/|discord\.com\/(terms|guidelines)$|support\.google\.com\/a\/users\/answer\/)/,
   netflix: /^https:\/\/(help\.netflix\.com\/en\/|support\.google\.com\/mail\/)/,
   chatgpt: /^https:\/\/(help\.openai\.com\/en\/articles\/|openai\.com\/policies\/|support\.google\.com\/mail\/)/,
   notion: /^https:\/\/(www\.notion\.com\/help\/|notion\.notion\.site\/Personal-Use-Terms-of-Service-|support\.google\.com\/mail\/)/,
@@ -17,8 +18,8 @@ const ADDON = new Set(['venmo', 'reddit', 'spotify', 'amazon', 'twitter', 'steam
 const UNSOURCED = new Set(['reddit', 'twitter']);
 const OFFICIAL = /^https:\/\/(help\.instagram\.com|support\.tiktok\.com|www\.tiktok\.com\/support|help\.venmo\.com|support\.google\.com\/(youtube|accounts)|support\.spotify\.com|help\.steampowered\.com|digprjsurvey\.amazon\.com\/csad\/help)\//;
 
-test('covers instagram, tiktok, youtube, venmo, reddit, spotify, amazon, twitter, steam, netflix, chatgpt and notion', () => {
-  assert.deepEqual(guides.map((g) => g.slug).sort(), ['amazon', 'chatgpt', 'instagram', 'netflix', 'notion', 'reddit', 'spotify', 'steam', 'tiktok', 'twitter', 'venmo', 'youtube']);
+test('covers instagram, tiktok, youtube, venmo, reddit, spotify, amazon, twitter, steam, netflix, chatgpt, notion and discord', () => {
+  assert.deepEqual(guides.map((g) => g.slug).sort(), ['amazon', 'chatgpt', 'discord', 'instagram', 'netflix', 'notion', 'reddit', 'spotify', 'steam', 'tiktok', 'twitter', 'venmo', 'youtube']);
 });
 
 test('each guide has depth, unique ids and a real FAQ', () => {
@@ -175,6 +176,26 @@ test('notion guide is safety-first, offers the no-signup route and refuses limit
   inventedInbox(all, 'notion');
   const words = all.split(/\s+/).length;
   assert.ok(words >= 1300 && words <= 2000, `notion: ${words} words`);
+});
+
+test('discord guide keeps the old anchors, states the recovery limits and refuses ban evasion', () => {
+  const g = guides.find((x) => x.slug === 'discord');
+  const all = texts(g).map(strip).join(' ');
+  assert.ok(g.title.length <= 60, g.title);
+  assert.ok(g.description.length >= 120 && g.description.length <= 155, `discord: description ${g.description.length}`);
+  // Other pages and the on-page jump links point at these ids.
+  for (const id of ['discord-verification', 'discord-email', 'discord-phone', 'discord-server', 'discord-errors']) {
+    assert.ok(g.sections.some((s) => s.id === id), `discord: missing #${id}`);
+  }
+  assert.match(all, /for 48 hours/);
+  assert.match(all, /waiting 24 hours/);
+  assert.match(all, /VoIP, burner and landline numbers cannot be used/);
+  assert.match(all, /We do not help with either/);
+  assert.match(all, /Our reading is/);
+  assert.doesNotMatch(all, /bypass|evade|unlimited (free )?(trials|accounts)/i);
+  inventedInbox(all, 'discord');
+  const words = all.split(/\s+/).length;
+  assert.ok(words >= 1400 && words <= 2000, `discord: ${words} words`);
 });
 
 test('steam guide quotes its three sources, flags the 30-minute vs 10-minute mismatch and refuses ban evasion', () => {

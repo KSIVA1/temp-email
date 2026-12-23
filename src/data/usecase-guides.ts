@@ -1,5 +1,5 @@
 // Long-form guidance for the Instagram, TikTok, YouTube, Venmo, Reddit, Spotify, Amazon, X (Twitter), Steam, Netflix,
-// ChatGPT and Notion use-case pages.
+// ChatGPT, Notion and Discord use-case pages.
 //
 // Rules for editing this file:
 // - A platform behaviour (email required, phone alternative, code sent, change-email rules,
@@ -15,7 +15,7 @@ export type GuideSection = { id: string; heading: string; blocks: GuideBlock[] }
 export type GuideFaq = { q: string; a: string };
 export type GuideSource = { title: string; url: string; fact: string };
 export type UseCaseGuide = {
-  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion';
+  slug: 'instagram' | 'tiktok' | 'youtube' | 'venmo' | 'reddit' | 'spotify' | 'amazon' | 'twitter' | 'steam' | 'netflix' | 'chatgpt' | 'notion' | 'discord';
   /** Overrides the default "Temporary Email for X" document title. */
   title?: string;
   heading: string;
@@ -1311,6 +1311,182 @@ export const guides: UseCaseGuide[] = [
       'Whether Notion accepts plus addresses or particular alias services',
       'How long a Notion login code stays valid, which the login pages we read do not state',
       'Which login and recovery options your workspace, region or plan will show',
+    ],
+  },
+  {
+    slug: 'discord',
+    title: 'Temp Mail for Discord: Verification and Account Risks',
+    heading: 'Temp mail for Discord: the verification link is only the start',
+    description:
+      'Temp mail for Discord can receive a verification link, but resets and change notices go there too. See what breaks on expiry and how to move.',
+    reviewed: '2026-12-22',
+    intro:
+      'A temporary address is a poor base for a Discord account you want to keep. Discord sends password resets and email-change notices to the address on the account, and its help pages say support cannot change that address for you. An InboxForNow inbox starts at 10 minutes and never runs more than 24 hours ahead. You can use it to receive a message, but we have not tested whether Discord delivers to our domain, and it cannot receive the text message used for phone verification.',
+    sections: [
+      {
+        id: 'discord-verification',
+        heading: 'Which verification step is stopping you?',
+        blocks: [
+          { p: 'Email verification, phone verification and a server’s entry rules are three different things. Match what is on your screen before asking Discord for another email:' },
+          { ul: [
+            '<strong>A “Resend Verification Email” or “Verify” banner:</strong> follow <a href="#discord-email">the email steps</a>.',
+            '<strong>A request for a phone number:</strong> email cannot answer it. See <a href="#discord-phone">phone verification</a>.',
+            '<strong>Verified, but unable to talk in one server:</strong> check <a href="#discord-server">the server’s verification level</a>.',
+            '<strong>“Invalid email” or “Email is already registered”:</strong> read <a href="#discord-errors">what each error means</a>.',
+          ] },
+        ],
+      },
+      {
+        id: 'discord-uses',
+        heading: 'What Discord uses your email address for',
+        blocks: [
+          { p: 'Discord’s <a href="https://support.discord.com/hc/en-us/articles/31676852332439-Discord-Sign-Up-and-Registration-Guide">sign-up guide</a> says registration on desktop asks for an email, username, password and date of birth, while the mobile app takes a phone number or an email. It tells you to check the spelling, because otherwise you will not be able to change the address after registration. After that, the address keeps mattering:' },
+          { ul: [
+            '<strong>Verification:</strong> Discord <a href="https://support.discord.com/hc/en-us/articles/6181726888215-How-to-Verify-Your-Discord-Account">may require a verified email or phone number</a>. Its <a href="https://support.discord.com/hc/en-us/articles/360057027354-How-to-Log-In-to-your-Discord-Account">login guide</a> warns that leaving an account unverified risks losing access to it.',
+            '<strong>Password resets:</strong> <a href="https://support.discord.com/hc/en-us/articles/218410947-How-to-Reset-or-Change-Your-Forgotten-Password-on-Discord">Forgot your password</a> emails the instructions, and support cannot reset the password for you.',
+            '<strong>Changing the address:</strong> you <a href="https://support.discord.com/hc/en-us/articles/4423385681175-How-to-Change-your-Discord-Account-s-Email">need the current inbox</a> to move to another one.',
+            '<strong>Change notices:</strong> once a new address is confirmed, the old one gets <a href="https://support.discord.com/hc/en-us/articles/27299669812375-My-Discord-Email-was-Changed-and-I-Want-to-Undo-It">an email with a button that reverses the change</a> for 48 hours.',
+            '<strong>Inactivity warnings:</strong> accounts <a href="https://support.discord.com/hc/en-us/articles/5106714856215-Inactive-Account-Deletion">unused for 2 years or more may be scheduled for deletion</a>, and the warning can come by email or text.',
+          ] },
+        ],
+      },
+      {
+        id: 'discord-expiry',
+        heading: 'What breaks when a temporary inbox expires',
+        blocks: [
+          { p: 'A new inbox here runs for 10 minutes. While it is live, the tab holding it can add time, up to 24 hours ahead. When time runs out, incoming mail is refused and a sweep that runs every 5 minutes deletes what is left. Your Discord account does not vanish with it, but several ways of protecting it do:' },
+          { ul: [
+            '<strong>Forgotten password.</strong> The instructions go to a mailbox nobody can open. Discord’s <a href="https://discord.com/terms">Terms of Service</a> say that without the account’s email or phone, it may not be able to restore your access or the servers you created.',
+            '<strong>Moving to a better address.</strong> Discord’s <a href="https://support.discord.com/hc/en-us/articles/32557375603479-Discord-Login-Email-Troubleshooting-Guide">troubleshooting guide</a> says support cannot change the email and suggests asking your email provider for temporary access. We cannot reopen an expired inbox.',
+            '<strong>Undoing a takeover.</strong> Register on Monday at 09:00, press <strong>+ 24 hours</strong> once and walk away: the inbox closes on Tuesday at 09:00. If someone changes the account email on Wednesday, the reversal notice goes to a closed address and its 48 hours run out unread.',
+          ] },
+          { p: 'Keeping the inbox alive would mean returning to the same tab at least once a day for as long as you keep the account. One missed day ends it.' },
+        ],
+      },
+      {
+        id: 'discord-fit',
+        heading: 'When a temporary address is reasonable, and when it is not',
+        blocks: [
+          { ul: [
+            '<strong>Reasonable:</strong> one message that no Discord account depends on, such as a download or newsletter form a community points you to, or checking the mail your own bot dashboard sends.',
+            '<strong>Only if losing everything is fine:</strong> a short trial account with no purchases, no server of your own and nobody you need to reach again.',
+            '<strong>Not reasonable:</strong> your main account, a server you own or moderate, anything with Nitro or other purchases, or an account used for school, work or a community you care about.',
+            '<strong>Not allowed:</strong> Discord’s <a href="https://discord.com/guidelines">Community Guidelines</a> forbid making new accounts to get around a permanent removal, and forbid spam and helping it with account-creation tools. We do not help with either.',
+          ] },
+          { p: 'The Terms of Service, effective December 15, 2026, require you to be at least 13 (or older where your country says so) and to give accurate information and keep it accurate. Our reading is that an address which stops working within a day is hard to square with that. The terms do not mention temporary email by name.' },
+        ],
+      },
+      {
+        id: 'discord-alternatives',
+        heading: 'Better options than a temporary inbox',
+        blocks: [
+          { ul: [
+            '<strong>A mailbox you keep.</strong> Your everyday address, or a free one used only for chat and games, keeps the clutter apart and still receives resets.',
+            '<strong>A plus address.</strong> Google’s Workspace help describes <a href="https://support.google.com/a/users/answer/9282734">adding a plus sign and a word before the @</a>, so mail to yourname+discord lands in your own inbox where a filter can sort it. The Discord pages we read do not say whether such addresses work at signup.',
+            '<strong>A verified phone number.</strong> Once it is on the account, Discord lets you log in with it, which gives you a second route in.',
+            '<strong>Multi-factor authentication.</strong> Discord supports <a href="https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication">passkeys, security keys, authenticator apps and SMS</a>, with single-use backup codes. Save those codes, since support cannot remove MFA. It guards the account but does not replace a working email.',
+          ] },
+          { p: 'Setting up a game library too? <a href="/use-case/steam/">Steam Guard’s email rules</a> raise the same question in a different way.' },
+        ],
+      },
+      {
+        id: 'discord-move',
+        heading: 'Already used a temporary address? Move while it is open',
+        blocks: [
+          { ol: [
+            'In the tab holding the inbox, press <strong>+ 24 hours</strong> and leave that tab open.',
+            'On desktop or browser, open <strong>User Settings</strong> with the cog, stay on <strong>My Account</strong> and press <strong>Edit</strong> beside your email. On mobile, open <strong>Account</strong> and tap the current address.',
+            'Follow the pop-up, reading anything Discord sends to the temporary inbox as you go.',
+            'Open the lasting mailbox and complete the verification message sent there.',
+            'Expect a notice in the temporary inbox with a <strong>Start Account Recovery</strong> button. If you made the change, do not press it. Its genuine links begin with <code>https://discord.com/wasntme/</code>, and anyone holding the link could reverse your move, so never share it. Delete the temporary inbox when you are done.',
+            'Log in once with the new address, then turn on multi-factor authentication and store the backup codes.',
+          ] },
+          { p: 'If the inbox has already expired, look for a device that is still signed in and try a verified phone number at the login page. A new address from us is a different mailbox and receives none of the old mail.' },
+        ],
+      },
+      {
+        id: 'discord-email',
+        heading: 'Discord verification email not arriving? Resend it',
+        blocks: [
+          { ol: [
+            'Compare the address on your Discord account with the one you copied, domain included. Creating a new inbox here does not change anything at Discord.',
+            'On desktop or browser, open <strong>User Settings</strong> with the cog beside your username and press <strong>Resend Verification Email</strong> under My Account.',
+            'On mobile, tap your avatar, open <strong>Account</strong> and tap the <strong>Verify</strong> banner.',
+            'Open the message and follow its steps while the inbox still has time left.',
+          ] },
+          { p: 'Discord’s <a href="https://support.discord.com/hc/en-us/articles/213219267-Resending-Verification-Email">resend instructions</a> suggest allowing notifications@discord.com, support@discord.com and noreply@discord.com, then requesting again from a different device. Discord says its support team cannot send verification emails by hand.' },
+          { p: 'This inbox has no spam folder or allowlist to adjust. Resend once, then work through the <a href="/guides/email-not-arriving/">missing-email checklist</a>. If nothing appears, the message may never reach our domain, so use a lasting mailbox.' },
+        ],
+      },
+      {
+        id: 'discord-phone',
+        heading: 'When Discord asks for a phone number',
+        blocks: [
+          { p: 'Discord’s <a href="https://support.discord.com/hc/en-us/articles/6181726888215-How-to-Verify-Your-Discord-Account">account verification page</a> says you may be asked for a valid mobile number, for example after joining several servers quickly, messaging many people who are not friends, posting faster than a person could or using third-party clients. The number cannot already belong to another account, and VoIP, burner and landline numbers cannot be used.' },
+          { p: 'The code arrives as a text message. No email inbox, temporary or permanent, can receive it.' },
+        ],
+      },
+      {
+        id: 'discord-server',
+        heading: 'Email verified, but still unable to send messages?',
+        blocks: [
+          { p: 'Server owners choose a <a href="https://support.discord.com/hc/en-us/articles/216679607-Verification-Levels">verification level</a> that members must meet:' },
+          { ul: [
+            '<strong>Low:</strong> a verified email.',
+            '<strong>Medium:</strong> an email that has been verified for longer than five minutes.',
+            '<strong>High:</strong> a verified email, more than five minutes on Discord and more than 10 minutes in that server.',
+            '<strong>Highest:</strong> everything in High plus a verified phone number.',
+          ] },
+          { p: 'Discord says a verified phone number supersedes the other requirements. If you meet the level and still cannot post, ask the server’s admins, because another email will not change their settings.' },
+        ],
+      },
+      {
+        id: 'discord-errors',
+        heading: 'Sign-up and email errors, and what they mean',
+        blocks: [
+          { ul: [
+            '<strong>Invalid email:</strong> Discord suggests waiting 24 hours before using the same address again, then contacting support. A temporary inbox needs time added partway through that wait, or it is gone before you can retry.',
+            '<strong>Email is already registered:</strong> an address can be tied to <a href="https://support.discord.com/hc/en-us/articles/360043677651--Email-is-Already-Registered-Errors">only one account</a>. Log in to that account instead.',
+            '<strong>Email does not exist:</strong> no account uses what you typed. Check the spelling, or log in with your phone number.',
+            '<strong>Changing your email too fast:</strong> wait 24 hours before trying again.',
+            '<strong>A refusal with no clear reason:</strong> the Discord pages we read publish no list of blocked domains, so we cannot tell you why. Use a mailbox the form takes instead of cycling through new addresses.',
+          ] },
+          { p: 'Unsure which address your account uses? Discord suggests checking a signed-in device, trying <strong>Forgot your Password</strong> with likely addresses and searching your mailboxes for its messages. Support will not tell you.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I use temp mail for Discord?', a: 'You can type an InboxForNow address into the form, but we advise against it for any account you want to keep. Password resets and change notices go to that address, and the inbox closes when its timer ends. Delivery from Discord is untested.' },
+      { q: 'Does Discord block temporary email addresses?', a: 'We do not know. The Discord help pages, terms and guidelines we read give no rule about disposable domains, and we have not run a test signup with ours. A form taking the address would not keep the inbox alive.' },
+      { q: 'What happens to my Discord account if the temp email expires?', a: 'The account stays, but email password resets, email changes and change-reversal notices stop reaching you. Discord says it may be unable to restore access for someone without the account’s email or phone.' },
+      { q: 'Can Discord support change my email if the inbox is gone?', a: 'No. Discord states that its support team cannot change the email on an account, and you need the current inbox to change it yourself. A signed-in device does not reopen an expired mailbox.' },
+      { q: 'Can InboxForNow verify a Discord phone number?', a: 'No. Our inbox is for email and has no number that could take a text. Discord also says VoIP, burner and landline numbers cannot be used for its phone check.' },
+      { q: 'Can I delete a Discord account that uses an expired email?', a: 'If you can still sign in, Discord’s steps delete it from User Settings with your password, plus your MFA code if enabled. You must first hand over or delete servers you own, and deletion takes 15 days to process.' },
+    ],
+    sources: [
+      { title: 'Discord sign-up and registration guide', url: 'https://support.discord.com/hc/en-us/articles/31676852332439-Discord-Sign-Up-and-Registration-Guide', fact: 'Desktop signup fields; phone or email on mobile; check the email spelling; one account per address.' },
+      { title: 'How to verify your Discord account', url: 'https://support.discord.com/hc/en-us/articles/6181726888215-How-to-Verify-Your-Discord-Account', fact: 'Email or phone verification, what can trigger it, numbers that cannot be used.' },
+      { title: 'How to log in to your Discord account', url: 'https://support.discord.com/hc/en-us/articles/360057027354-How-to-Log-In-to-your-Discord-Account', fact: 'Unverified accounts risk losing access; login by email or verified phone.' },
+      { title: 'Resending verification email', url: 'https://support.discord.com/hc/en-us/articles/213219267-Resending-Verification-Email', fact: 'Resend controls, sender addresses to allow, no manual sending by support.' },
+      { title: 'Reset or change a forgotten password', url: 'https://support.discord.com/hc/en-us/articles/218410947-How-to-Reset-or-Change-Your-Forgotten-Password-on-Discord', fact: 'Reset instructions go to the account email; support cannot reset it.' },
+      { title: 'How to change your account’s email', url: 'https://support.discord.com/hc/en-us/articles/4423385681175-How-to-Change-your-Discord-Account-s-Email', fact: 'Current inbox needed; support cannot change the address; desktop and mobile steps.' },
+      { title: 'Undo an email change', url: 'https://support.discord.com/hc/en-us/articles/27299669812375-My-Discord-Email-was-Changed-and-I-Want-to-Undo-It', fact: 'Notice to the original address; recovery link valid for 48 hours and not reissued.' },
+      { title: 'Login and email troubleshooting', url: 'https://support.discord.com/hc/en-us/articles/32557375603479-Discord-Login-Email-Troubleshooting-Guide', fact: 'Meaning of email errors, 24-hour waits, forgotten or lost email.' },
+      { title: '“Email is Already Registered” errors', url: 'https://support.discord.com/hc/en-us/articles/360043677651--Email-is-Already-Registered-Errors', fact: 'One email address per account.' },
+      { title: 'Verification levels', url: 'https://support.discord.com/hc/en-us/articles/216679607-Verification-Levels', fact: 'Requirements for each server level; phone verification supersedes them.' },
+      { title: 'Setting up multi-factor authentication', url: 'https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication', fact: 'Passkeys, authenticator apps, SMS and backup codes; support cannot remove MFA.' },
+      { title: 'Inactive account deletion', url: 'https://support.discord.com/hc/en-us/articles/5106714856215-Inactive-Account-Deletion', fact: 'Accounts unused for 2 years or more may be deleted; warning by email or text.' },
+      { title: 'How to delete your Discord account', url: 'https://support.discord.com/hc/en-us/articles/212500837-How-to-Delete-your-Discord-Account', fact: 'Password and MFA needed; server ownership first; 15 days to process.' },
+      { title: 'Discord Terms of Service', url: 'https://discord.com/terms', fact: 'Minimum age 13; accurate information; recovery may fail without the email or phone.' },
+      { title: 'Discord Community Guidelines', url: 'https://discord.com/guidelines', fact: 'No evading permanent enforcement; no spam or account-creation tools for it.' },
+      { title: 'Google Workspace: plus-sign addresses', url: 'https://support.google.com/a/users/answer/9282734', fact: 'A word after a plus sign still delivers to your inbox and can be filtered.' },
+    ],
+    unverified: [
+      'Whether Discord accepts or blocks disposable email domains, including ours',
+      'Whether Discord accepts plus addresses or particular alias services',
+      'How long a Discord verification or password-reset link stays valid',
+      'Whether and when Discord asks you to confirm a new login by email',
+      'Which signup and verification prompts your account, device or region will show',
     ],
   },
 ];
