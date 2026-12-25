@@ -98,6 +98,18 @@ const faqJsonLd = faqs && {
   mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 
+// The inbox itself is on this page, so describe it with the same app entity as the homepage.
+const webAppJsonLd = platform.slug === 'twitter' && {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  '@id': 'https://inboxfornow.com/#app',
+  name: 'InboxForNow',
+  url: 'https://inboxfornow.com/',
+  applicationCategory: 'CommunicationApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -112,7 +124,7 @@ const kicker  = 'Free disposable inbox';
 const heading = 'Your temporary inbox';
 const sub = 'Use this receive-only inbox for permitted one-time messages. Platform acceptance and delivery are not guaranteed.';
 ---
-<Layout title={title} description={description} imageAlt={imageAlt} additionalJsonLd={[webPageJsonLd, breadcrumbJsonLd, ...(faqJsonLd ? [faqJsonLd] : [])]}>
+<Layout title={title} description={description} imageAlt={imageAlt} additionalJsonLd={[webPageJsonLd, breadcrumbJsonLd, ...(webAppJsonLd ? [webAppJsonLd] : []), ...(faqJsonLd ? [faqJsonLd] : [])]}>
   <Header inboxControls={!guideOnly} />
 
   <main class="page" id="top">
