@@ -99,7 +99,7 @@ const faqJsonLd = faqs && {
 };
 
 // The inbox itself is on this page, so describe it with the same app entity as the homepage.
-const webAppJsonLd = platform.slug === 'twitter' && {
+const webAppJsonLd = !guideOnly && {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   '@id': 'https://inboxfornow.com/#app',
