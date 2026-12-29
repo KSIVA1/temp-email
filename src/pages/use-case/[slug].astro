@@ -131,6 +131,21 @@ const sub = 'Use this receive-only inbox for permitted one-time messages. Platfo
     <div class="page__inner">
       <nav aria-label="Breadcrumb" class="breadcrumb"><a href="/">Home</a> / <a href="/use-case/">Platform guides</a> / <span aria-current="page">{platform.name}</span></nav>
       <UseCaseHero platform={platform} />
+      {platform.slug === 'twitter' && <nav class="guide-jumps" aria-label="X email decisions"><span>Temporary email for X</span><a href="#twitter-fit">Is one message enough?</a><a href="#twitter-lifetime">Check the inbox lifetime</a><a href="#twitter-move">Keep access to your handle</a></nav>}
+      {['twitter','discord','github'].includes(platform.slug) && (
+        <details class="mail-choice">
+          <summary>{platform.slug === 'github' ? 'Trying to keep your email out of a public commit?' : platform.slug === 'discord' ? 'Already signed in with an expiring inbox?' : 'What should I do before my X inbox expires?'}</summary>
+          {platform.slug === 'github' ? <p>Keep a lasting address for account recovery. To protect your commit identity, check the author email in your last local commit with <code>git log -1 --format=%ae</code>. If it shows a personal address, <a href="#github-privacy">configure GitHub’s noreply address</a> and check again before pushing. Changing your settings alone does not change an existing commit.</p>
+          : platform.slug === 'discord' ? <p>Keep the current session open. Check which email appears in account settings, then <a href="#discord-move">move to a mailbox you control</a> while you still have access to the old one. If the prompt asks for a phone number, another email will not satisfy it. For a problem in only one server, <a href="#discord-server">check the server requirements</a>.</p>
+          : <p>If you want to keep the handle, <a href="#twitter-move">switch to a lasting address</a> while signed in. Check that the new mailbox receives the confirmation and that settings show the new address before closing the old inbox. A saved handle alone cannot receive a future reset message.</p>}
+        </details>
+      )}
+      <style>
+        .mail-choice { margin: 1rem 0; padding: 1rem; border: 1px solid currentColor; border-radius: .6rem; overflow-wrap:anywhere }
+        .mail-choice summary { cursor:pointer; font-weight:600 }
+        .mail-choice p { margin:.75rem 0 0; line-height:1.6 }
+        .mail-choice a { text-decoration:underline }
+      </style>
 
       {platform.slug === 'discord' && <nav class="guide-jumps" aria-label="Discord guide sections"><span>Need help with Discord?</span><a href="#discord-verification">Choose your verification step</a><a href="#discord-email">Resend an email</a><a href="#discord-server">Server requirements</a></nav>}
       {platform.slug === 'facebook' && <nav class="guide-jumps" aria-label="Facebook guide sections"><span>Before you sign up</span><a href="#facebook-fit">Is temp mail a good idea?</a><a href="#facebook-move">Move to a lasting email</a><a href="#facebook-code">Email or code not arriving</a></nav>}
