@@ -116,6 +116,28 @@ const fixture = '<p>Verification code: 418229</p>\n<p><a href="https://example.c
       <li><label><input type="checkbox" /><span><strong>Expiry:</strong> an expired verification token receives a clear message and a path to request another one.</span></label></li>
       <li><label><input type="checkbox" /><span><strong>Failure:</strong> a rejected or suppressed recipient produces an actionable result in your app and an identifiable provider event.</span></label></li>
     </ul>
+    <details id="qa-record">
+      <summary>Build a test handoff from the checklist</summary>
+      <p>Use a synthetic signup on staging. Request a resend, then check both messages against your token policy. Leave a box empty for anything you still need to investigate. Record failures separately without copying addresses, codes or links.</p>
+      <label>Run summary
+        <textarea readonly rows="10" style="display:block;width:100%;font:inherit"></textarea>
+      </label>
+      <button type="button">Select summary for copying</button>
+    </details>
+    <script>
+      const record = document.querySelector<HTMLTextAreaElement>('#qa-record textarea');
+      const checks = Array.from(document.querySelectorAll<HTMLInputElement>('#checklist input[type=checkbox]'));
+      if (record) {
+        const update = () => {
+          record.value = ['Signup QA • ' + checks.filter(c => c.checked).length + ' of ' + checks.length + ' checked',
+            ...checks.map(c => (c.checked ? '[Checked] ' : '[Review] ') + c.closest('label')?.querySelector('strong')?.textContent?.replace(/:$/, ''))
+          ].join('\n');
+        };
+        checks.forEach(c => c.addEventListener('change', update));
+        document.querySelector('#qa-record button')?.addEventListener('click', () => record.select());
+        update();
+      }
+    </script>
     <p>Token expiry and inbox expiry are different. Your application controls its verification token; InboxForNow controls access to the temporary mailbox. Use a fresh inbox for each independent run.</p>
   </section>
   <section id="rendering">
