@@ -6,7 +6,8 @@ const GLOBAL = '*';
 const GLOBAL_DAILY_INBOXES = 20_000;
 const LIVE_INBOXES = 20;
 
-// Naming senders shows the key is for testing an app, so it earns more room.
+// Naming senders shows the key is for testing an app, so it earns more room. The
+// From header can be forged, so a match is a usage limit, not proof of who sent it.
 export function limitsFor(senders: string[]) {
   return senders.length > 0
     ? { inboxesPerDay: 200, messagesPerDay: 1000, liveInboxes: LIVE_INBOXES }

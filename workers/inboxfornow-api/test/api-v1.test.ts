@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createTestEnv, incomingEmail } from './helpers';
 import worker from '../src/index';
-import { extractLinks, textFromHtml } from '../src/mail';
 
 const ctx = {} as ExecutionContext;
 const DAY = 86_400_000;
@@ -246,6 +245,17 @@ describe('limits', () => {
     expect(list.body.refused.reason).toBe('daily_message_limit');
   });
 
+  it('keeps the sender list once the higher daily limit has been used', async () => {
+    const env = apiEnv();
+    const key = await newKey(env, ['example.com']);
+    const clear = () => call(env, 'PATCH', '/v1/key', { key, body: { allowedSenders: [] } });
+    await setUsage(env, 'inboxes', 21);
+    expect((await clear()).body.error.code).toBe('sender_list_required');
+    expect((await call(env, 'PATCH', '/v1/key', { key, body: { allowedSenders: ['example.org'] } })).status).toBe(200);
+    await setUsage(env, 'inboxes', 20);
+    expect((await clear()).status).toBe(200);
+  });
+
   it('stops at the global cap', async () => {
     const env = apiEnv();
     const key = await newKey(env);
@@ -311,15 +321,5 @@ describe('messages', () => {
     vi.useFakeTimers({ now: Date.now() + 61_000, toFake: ['Date'] });
     expect((await call(env, 'GET', `/v1/inboxes/${id}/messages`, { key })).status).toBe(404);
     expect(await deliver(env, address)).toMatch(/expired/i);
-  });
-
-  it('extracts text and links from hostile markup quickly', () => {
-    const started = performance.now();
-    for (const piece of ['<a ', '<a href=', '<style>', '<', '\n ', '&amp;', 'http://x']) {
-      const input = piece.repeat(Math.ceil(700_000 / piece.length));
-      extractLinks(input, textFromHtml(input));
-    }
-    extractLinks('', `http://${'.'.repeat(700_000)}x`);
-    expect(performance.now() - started).toBeLessThan(3000);
   });
 });

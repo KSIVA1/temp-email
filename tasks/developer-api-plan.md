@@ -20,7 +20,7 @@ test('signup sends a working code', async ({ page, inbox }) => {
 
 ## Decisions
 1. **Receiving domain: Siva to choose.** One separate `.com` for the API only, short and neutral, not resembling another brand, without temp/trash/disposable/fake or "inboxfornow". Rejected: `veqla.com` (API abuse could get the consumer domain blocked) and a subdomain of `inboxfornow.com` (puts the brand domain on blocklists).
-2. **Sender list: optional (decided 2026-12-31).** A key may name up to 5 sender domains; subdomains match and other mail is refused. Naming them raises the daily limits. It is not proof of ownership, so the quotas still matter.
+2. **Sender list: optional (decided 2026-12-31).** A key may name up to 5 sender domains; subdomains match and other mail is refused. Naming them raises the daily limits. It is not proof of ownership, so the quotas still matter. A list cannot be cleared on a day when the key has used more inboxes than an unlisted key may.
 
 ## Prerequisite
 Turnstile must be live. It is the only thing stopping scripted key creation, so the API issues no keys while the Turnstile secret is missing.

@@ -89,7 +89,14 @@ async function updateKey(request: Request, key: ApiKeyRow, env: Env, cors: Heade
   const body = await readJson(request);
   if (body.allowedSenders === undefined) throw new ApiProblem(400, 'invalid_request', 'Send allowedSenders as a list of domains.');
   const senders = requireSenders(body.allowedSenders);
-  await env.DB.prepare('UPDATE api_keys SET allowed_senders = ? WHERE id = ?').bind(JSON.stringify(senders), key.id).run();
+  // Otherwise a key could create inboxes at the higher limit, then open them to any sender.
+  const updated = await env.DB.prepare(
+    `UPDATE api_keys SET allowed_senders = ? WHERE id = ? AND (? > 0 OR NOT EXISTS (
+       SELECT 1 FROM api_usage WHERE key_id = ? AND day = ? AND inboxes > ?)) RETURNING id`,
+  ).bind(JSON.stringify(senders), key.id, senders.length, key.id, utcDay(Date.now()), limitsFor([]).inboxesPerDay).first();
+  if (!updated) {
+    throw new ApiProblem(409, 'sender_list_required', 'This key has used more inboxes today than a key without a sender list may. Clear the list tomorrow.', secondsToMidnight());
+  }
   return reply({ allowedSenders: senders, limits: limitsFor(senders) }, 200, cors);
 }
 

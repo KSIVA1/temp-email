@@ -6,18 +6,43 @@ const ALLOWED_TAGS = [
   'span', 'div', 'h1', 'h2', 'h3', 'h4', 'table', 'tr', 'td',
 ];
 
+// Senders control this input, so every pattern below must run in linear time.
+// "<[^>]*>" does not: with no ">" left, each "<" scans to the end and fails. These
+// helpers search only the part where a match is certain, which gives the same result.
+function replaceTags(html: string, replacement: string): string {
+  const end = html.lastIndexOf('>') + 1;
+  return html.slice(0, end).replace(/<[^>]+>/g, replacement) + html.slice(end);
+}
+
+function removeBetween(html: string, open: string, close: string): string {
+  let end = 0;
+  for (const match of html.matchAll(new RegExp(close, 'gi'))) end = match.index + match[0].length;
+  return html.slice(0, end).replace(new RegExp(`${open}[\\s\\S]*?${close}`, 'gi'), '') + html.slice(end);
+}
+
+function removeBlocks(html: string, tags: string[]): string {
+  return tags.reduce((rest, tag) => removeBetween(rest, `<${tag}\\b`, `</${tag}>`), html);
+}
+
+function markedCode(html: string): string | null {
+  const head = html.slice(0, html.lastIndexOf('>') + 1);
+  for (const tag of head.matchAll(/<[^>]+>/g)) {
+    const isMarked = Array.from(tag[0].matchAll(/class\s*=\s*["']([^"']*)["']/gi)).some(([, names]) => /\botp\b/i.test(names));
+    if (!isMarked) continue;
+    const start = tag.index + tag[0].length;
+    return head.slice(start, start + 2000).match(/^([\s\S]*?)<\/[^>]+>/)?.[1] ?? null;
+  }
+  return null;
+}
+
 export function detectOTP(html: string): string | null {
-  const explicit = html.match(/<[^>]+class\s*=\s*["'][^"']*\botp\b[^"']*["'][^>]*>([\s\S]*?)<\/[^>]+>/i);
-  if (explicit) {
-    const code = explicit[1].replace(/&nbsp;/g, ' ').replace(/<[^>]+>/g, '').replace(/[\s-]/g, '').trim();
+  const marked = markedCode(html);
+  if (marked) {
+    const code = replaceTags(marked.replace(/&nbsp;/g, ' '), '').replace(/[\s-]/g, '').trim();
     if (/^[A-Z0-9]{4,10}$/i.test(code)) return code.toUpperCase();
   }
 
-  const text = html
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/<style[\s\S]*?<\/style>/gi, '')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/<[^>]+>/g, ' ')
+  const text = replaceTags(removeBlocks(html, ['script', 'style']).replace(/&nbsp;/g, ' '), ' ')
     // Link tokens and request IDs are not user-entered verification codes.
     .replace(/\bhttps?:\/\/[^\s<]+/gi, ' ')
     .replace(/\b[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\b/gi, ' ')
@@ -45,11 +70,14 @@ export function detectOTP(html: string): string | null {
 
 export function sanitizeMessageHtml(input: string): { html: string; stripCount: number } {
   const beforeBlocked = countBlocked(input);
-  const html = input
-    .replace(/<script\b[\s\S]*?<\/script>/gi, '')
-    .replace(/<style\b[\s\S]*?<\/style>/gi, '')
-    .replace(/<(iframe|object|embed|form|img)\b[^>]*>(?:[\s\S]*?<\/\1>)?/gi, '')
-    .replace(/<\/?([a-z0-9-]+)([^>]*)>/gi, (raw, tagName: string, attrs: string) => {
+  const source = removeBlocks(removeBetween(input, '<!--', '-->'), ['script', 'style', 'iframe', 'object', 'embed', 'form', 'img']);
+  const end = source.lastIndexOf('>') + 1;
+  // Every "<" that does not start a complete tag is escaped. Left as it is, it could
+  // join the text after a removed tag to make a new one: "<<x>img onerror=...>".
+  const html = source.slice(0, end)
+    .replace(/<(?:[!?][^>]*>|\/?([a-z0-9-]+)([^>]*)>)?/gi, (raw, tagName: string | undefined, attrs: string) => {
+      // Doctypes and leftover Outlook conditions are markup; a lone "<" is text.
+      if (!tagName) return raw === '<' ? '&lt;' : '';
       const tag = tagName.toLowerCase();
       const closing = raw.startsWith('</');
       if (!ALLOWED_TAGS.includes(tag)) return '';
@@ -62,7 +90,7 @@ export function sanitizeMessageHtml(input: string): { html: string; stripCount: 
       const url = decodeAmpersands(href?.[1] || href?.[2] || href?.[3] || '');
       if (!/^https?:\/\//i.test(url)) return '<a>';
       return `<a href="/r?u=${encodeURIComponent(url)}" rel="noopener noreferrer nofollow">`;
-    });
+    }) + source.slice(end).replace(/</g, '&lt;');
 
   const afterBlocked = countBlocked(html);
   return {
@@ -84,7 +112,6 @@ export function extractLinks(html: string, text: string): string[] {
   return [...links].slice(0, 100);
 }
 
-// Every pattern here must stay linear, because senders control the input.
 export function textFromHtml(html: string): string {
   return html
     .replace(/<(script|style)\b[\s\S]*?(?:<\/\1>|$)/gi, '')
@@ -101,8 +128,7 @@ function decodeAmpersands(value: string): string {
 }
 
 export function previewFromHtml(html: string): string {
-  return html
-    .replace(/<[^>]+>/g, ' ')
+  return replaceTags(html, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 180);
