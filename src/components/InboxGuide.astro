@@ -1,14 +1,14 @@
 ---
 const faqs = [
   { q: 'What is temporary email?', a: 'Temporary email, also called temp mail or disposable email, is a short-lived address for receiving messages without giving out your everyday email. InboxForNow creates a receive-only inbox in your browser without an account.' },
-  { q: 'How long does this temporary inbox last?', a: 'A new inbox starts with 10 minutes. Use the extension buttons before it expires; the maximum remaining timer is 24 hours. When the timer ends, access stops. Scheduled cleanup removes expired inboxes and messages every 5 minutes.' },
+  { q: 'How long does this temporary inbox last?', a: 'The address lasts 7 days in the browser that created it, and you can renew it before it expires. Each email is deleted 24 hours after it arrives. You can also choose a 10-minute address, which only the current tab can open and which extends to at most 24 hours. When the timer ends, access stops. Scheduled cleanup removes expired inboxes and messages every 5 minutes.' },
   { q: 'Can I send or reply to emails?', a: 'No. InboxForNow only receives email. It does not provide sending, replies, forwarding to your main inbox, or SMS verification. Attachments are dropped.' },
   { q: 'Will every website accept this address?', a: 'No. Websites may reject disposable email domains, require a phone number, or use a different login method. A new address may use the same domain. Check the platform guides for known restrictions and use a supported permanent address when required.' },
   { q: 'Why has my verification email not arrived?', a: 'Check that you copied the live address correctly, the inbox is still active, and the page has a connection. Sender delays, domain restrictions, or mail delivery failures can prevent a message from arriving. Delivery has no fixed time guarantee.' },
   { q: 'Is temporary email the same as an email alias?', a: 'An expiring inbox receives messages only while it is active. A forwarding alias normally routes mail to a lasting inbox and can remain available for later messages. Use a permanent address or lasting alias for accounts that need recovery.' },
   { q: 'Is this a fake email address?', a: 'No. People often search for a fake email, but an invented address cannot receive anything. This is a real, working inbox that receives messages until its timer ends. It will not show up in, or link to, your permanent email account.' },
   { q: 'Can I recover an expired inbox?', a: 'No. Expired inboxes are not an archive. Save any information you need before expiry, and do not attach an important account to an address that will stop receiving its recovery emails.' },
-  { q: 'Will reloading change my temporary email address?', a: 'This tab reconnects to the same active inbox after a reload when browser session storage is available. It checks the server’s original expiry time; reloading does not extend the timer. New address selects a different inbox. If storage is blocked or the inbox has expired or been deleted, the same session cannot be restored.' },
+  { q: 'Will reloading change my temporary email address?', a: 'No. This browser reopens the same address for 7 days, even in a new tab or after a restart. Reloading does not extend the timer. New address selects a different inbox, and earlier ones stay under Recently used until they expire. If you clear or block site storage, use private browsing, or switch browsers, the address cannot be reopened.' },
 ];
 ---
 <section class="guide" aria-labelledby="guide-heading">
@@ -22,8 +22,8 @@ const faqs = [
       <h3 id="how-heading">How to use your disposable inbox</h3>
       <ol>
         <li><strong>Copy the live address.</strong> Wait for the inbox to connect, then use the Copy button above. No account or personal email is required.</li>
-        <li><strong>Request your message.</strong> Paste the address into a form that permits temporary email, or send a test message from your own application. Keep this tab open.</li>
-        <li><strong>Read it before expiry.</strong> Messages appear after delivery. Copy a code or open an expected link, then delete the inbox when finished. Extend the timer first if you need more time.</li>
+        <li><strong>Request your message.</strong> Paste the address into a form that permits temporary email, or send a test message from your own application. Come back in the same browser.</li>
+        <li><strong>Read it before expiry.</strong> Messages appear after delivery. Each email is deleted 24 hours after it arrives. Copy a code or open an expected link, then delete the inbox when finished.</li>
       </ol>
     </section>
     <section aria-labelledby="choose-heading">

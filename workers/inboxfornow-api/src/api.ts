@@ -1,26 +1,9 @@
-import type { DomainRow, Env, InboxRow, MessageRow } from './types';
+import { generateLocal } from './address';
+import { DAY_MS, LIFETIME_SECONDS, MESSAGE_TTL_MS, WEEK_SECONDS } from './lifetime';
+import { hourlyWindowStart, rateLimitKey } from './rate-limit';
+import type { DomainRow, Env, InboxRow, MailDailyRow, MessageRow } from './types';
 
-const DEFAULT_TTL_SECONDS = 600;
-const MAX_TTL_MS = 86_400_000;
-const ALLOWED_EXTENSIONS = new Set([600, 3600, 86400]);
-const ANIMALS = [
-  'fox', 'heron', 'otter', 'wren', 'pine', 'crane', 'badger', 'lynx',
-  'sparrow', 'marten', 'rook', 'vole', 'dove', 'wolf', 'bear', 'eagle',
-  'hawk', 'finch', 'robin', 'swift', 'falcon', 'osprey', 'raven', 'jay',
-  'owl', 'hare', 'mole', 'shrew', 'stoat', 'ferret', 'bison', 'moose',
-  'elk', 'deer', 'stag', 'ram', 'goat', 'lamb', 'puma', 'tiger',
-  'lion', 'panther', 'jaguar', 'cobra', 'viper', 'gecko', 'newt', 'toad',
-  'frog', 'salmon', 'trout', 'bass', 'pike', 'perch', 'carp', 'cod',
-  'tuna', 'seal', 'whale', 'walrus', 'panda', 'koala', 'sloth', 'lemur',
-  'chimp', 'gibbon', 'tapir', 'camel', 'llama', 'alpaca', 'zebra', 'rhino',
-  'hippo', 'gator', 'iguana', 'parrot', 'macaw', 'toucan', 'stork', 'ibis',
-  'egret', 'pelican', 'puffin', 'tern', 'gull', 'lark', 'pipit', 'dingo',
-  'jackal', 'hyena', 'mink', 'orca', 'ray', 'squid', 'clam', 'snail',
-  'crab', 'moth', 'beetle', 'ant', 'wasp', 'cricket', 'mantis', 'cicada',
-  'coral', 'starling', 'magpie', 'thrush', 'oriole', 'bunting', 'plover',
-  'curlew', 'avocet', 'gannet', 'grouse', 'quail', 'pheasant', 'condor',
-  'kite', 'ermine', 'bobcat', 'coyote', 'emu', 'kiwi', 'skunk',
-];
+const ALLOWED_EXTENSIONS = new Set([600, 3600, 86400, WEEK_SECONDS]);
 
 export async function handleHttp(request: Request, env: Env): Promise<Response> {
   const cors = corsHeaders(request, env);
@@ -66,7 +49,8 @@ async function adminDomains(request: Request, env: Env): Promise<Response> {
     ).bind(since, domain.name).first<{ count: number }>();
     rows.push({ ...domain, inbound24h: count?.count ?? 0 });
   }
-  const body = `<!doctype html><html><head><title>InboxForNow domain health</title></head><body><h1>Domain health</h1><table><thead><tr><th>Domain</th><th>Status</th><th>Last inbound</th><th>24h inbound</th></tr></thead><tbody>${rows.map((row) => `<tr><td>${escapeHtml(row.name)}</td><td>${escapeHtml(row.status)}</td><td>${row.last_inbound_at ? new Date(row.last_inbound_at).toISOString() : 'never'}</td><td>${row.inbound24h}</td></tr>`).join('')}</tbody></table></body></html>`;
+  const daily = await env.DB.prepare('SELECT day, outcome, count FROM mail_daily ORDER BY day DESC, outcome LIMIT 42').all<MailDailyRow>();
+  const body = `<!doctype html><html><head><title>InboxForNow domain health</title></head><body><h1>Domain health</h1><table><thead><tr><th>Domain</th><th>Status</th><th>Last inbound</th><th>24h inbound</th></tr></thead><tbody>${rows.map((row) => `<tr><td>${escapeHtml(row.name)}</td><td>${escapeHtml(row.status)}</td><td>${row.last_inbound_at ? new Date(row.last_inbound_at).toISOString() : 'never'}</td><td>${row.inbound24h}</td></tr>`).join('')}</tbody></table><h1>Inbound mail by day</h1><table><thead><tr><th>Day (UTC)</th><th>Outcome</th><th>Count</th></tr></thead><tbody>${daily.results.map((row) => `<tr><td>${escapeHtml(row.day)}</td><td>${escapeHtml(row.outcome)}</td><td>${row.count}</td></tr>`).join('')}</tbody></table></body></html>`;
   return new Response(body, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
@@ -74,14 +58,21 @@ async function createInbox(request: Request, env: Env, cors: HeadersInit): Promi
   const rateLimited = await applyRateLimit(request, env);
   if (rateLimited) return json({ error: 'Rate limited' }, 429, cors);
 
-  const turnstileOk = await verifyTurnstile(request, env);
+  const body = await request.json().catch(() => null) as { turnstileToken?: string; ttlSeconds?: number } | null;
+  const turnstileOk = await verifyTurnstile(request, body?.turnstileToken, env);
   if (!turnstileOk) return json({ error: 'Turnstile verification failed' }, 403, cors);
+
+  // Clients that predate the seven-day address send no lifetime and keep ten minutes.
+  const ttlSeconds = body?.ttlSeconds ?? LIFETIME_SECONDS.short;
+  if (ttlSeconds !== LIFETIME_SECONDS.short && ttlSeconds !== LIFETIME_SECONDS.week) {
+    return json({ error: 'Invalid lifetime' }, 400, cors);
+  }
 
   const domain = await pickActiveDomain(env);
   if (!domain) return json({ error: 'No active receiving domains' }, 503, cors);
 
   const now = Date.now();
-  const expiresAt = now + DEFAULT_TTL_SECONDS * 1000;
+  const expiresAt = now + ttlSeconds * 1000;
   const MAX_RETRIES = 5;
 
   for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
@@ -124,7 +115,7 @@ async function listMessages(inboxId: string, url: URL, env: Env, cors: HeadersIn
 
   const since = Number(url.searchParams.get('since') || 0);
   const rows = await env.DB.prepare(
-    'SELECT id, from_name, from_email, subject, body_html, preview, otp, received_at FROM messages WHERE inbox_id = ? AND received_at > ? AND expires_at > ? ORDER BY received_at DESC',
+    'SELECT id, from_name, from_email, subject, body_html, preview, otp, received_at, expires_at FROM messages WHERE inbox_id = ? AND received_at > ? AND expires_at > ? ORDER BY received_at DESC',
   ).bind(inboxId, since, now).all<MessageRow>();
   return json({
     messages: rows.results.map((row) => ({
@@ -136,6 +127,7 @@ async function listMessages(inboxId: string, url: URL, env: Env, cors: HeadersIn
       preview: row.preview,
       otp: row.otp ?? undefined,
       receivedAt: row.received_at,
+      expiresAt: row.expires_at,
     })),
   }, 200, cors);
 }
@@ -145,10 +137,13 @@ async function extendInbox(id: string, request: Request, env: Env, cors: Headers
   if (!ALLOWED_EXTENSIONS.has(Number(body.seconds))) return json({ error: 'Invalid extension' }, 400, cors);
   const inbox = await getLiveInbox(id, env);
   if (!inbox) return json({ error: 'Inbox not found' }, 404, cors);
-  const base = Math.max(Date.now(), inbox.expires_at);
-  const expiresAt = Math.min(base + Number(body.seconds) * 1000, Date.now() + MAX_TTL_MS);
+  const now = Date.now();
+  const seconds = Number(body.seconds);
+  const ceiling = now + (seconds === WEEK_SECONDS ? WEEK_SECONDS * 1000 : DAY_MS);
+  // A short extension must never shorten an address that already has longer left.
+  const expiresAt = Math.max(inbox.expires_at, Math.min(inbox.expires_at + seconds * 1000, ceiling));
   await env.DB.prepare('UPDATE inboxes SET expires_at = ? WHERE id = ?').bind(expiresAt, id).run();
-  await env.DB.prepare('UPDATE messages SET expires_at = ? WHERE inbox_id = ?').bind(expiresAt, id).run();
+  await env.DB.prepare('UPDATE messages SET expires_at = MIN(?, received_at + ?) WHERE inbox_id = ?').bind(expiresAt, MESSAGE_TTL_MS, id).run();
   return json({ expiresAt }, 200, cors);
 }
 
@@ -179,8 +174,7 @@ async function health(env: Env): Promise<boolean> {
 }
 
 async function applyRateLimit(request: Request, env: Env): Promise<boolean> {
-  const ip = request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || 'unknown';
-  const key = `inbox:${ip}`;
+  const key = await rateLimitKey(request, env);
   const hourlyLimited = await applyHourlyD1RateLimit(key, env);
   if (hourlyLimited) return true;
   if (!env.INBOX_GENERATION_RATE_LIMITER) return false;
@@ -189,8 +183,7 @@ async function applyRateLimit(request: Request, env: Env): Promise<boolean> {
 }
 
 async function applyHourlyD1RateLimit(key: string, env: Env): Promise<boolean> {
-  const now = Date.now();
-  const windowStart = Math.floor(now / 3_600_000) * 3_600_000;
+  const windowStart = hourlyWindowStart(Date.now());
   const row = await env.DB.prepare('SELECT key, window_start, count FROM rate_limits WHERE key = ?').bind(key).first<{ key: string; window_start: number; count: number }>();
   if (!row || row.window_start !== windowStart) {
     await env.DB.prepare('INSERT OR REPLACE INTO rate_limits (key, window_start, count) VALUES (?, ?, ?)').bind(key, windowStart, 1).run();
@@ -201,14 +194,13 @@ async function applyHourlyD1RateLimit(key: string, env: Env): Promise<boolean> {
   return false;
 }
 
-async function verifyTurnstile(request: Request, env: Env): Promise<boolean> {
+async function verifyTurnstile(request: Request, token: string | undefined, env: Env): Promise<boolean> {
   if (request.headers.get('X-IFN-Dev-Skip-Turnstile') === '1' && env.DEV_SKIP_TURNSTILE === '1') return true;
   if (!env.TURNSTILE_SECRET_KEY) return true;
-  const body = await request.clone().json().catch(() => ({})) as { turnstileToken?: string };
-  if (!body.turnstileToken) return false;
+  if (!token) return false;
   const form = new FormData();
   form.append('secret', env.TURNSTILE_SECRET_KEY);
-  form.append('response', body.turnstileToken);
+  form.append('response', token);
   const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form });
   const result = await res.json() as { success?: boolean };
   return !!result.success;
@@ -243,12 +235,6 @@ function isAdminAuthorized(request: Request, env: Env): boolean {
 
 function escapeHtml(s: string): string {
   return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-}
-
-function generateLocal(): string {
-  const animal = ANIMALS[Math.floor(Math.random() * ANIMALS.length)];
-  const num = Math.floor(10000 + Math.random() * 90000);
-  return `${animal}${num}`;
 }
 
 function isUniqueViolation(err: unknown): boolean {

@@ -9,9 +9,9 @@ function store(initial) {
   const values = new Map(initial ? [['ifn-active-inbox', initial]] : []);
   return {getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};
 }
-function fixture(storage = store()) {
+function fixture(browserStorage = store(), tabStorage = store()) {
   let reads=0, creates=0;
-  const options = {storage,now:()=>1000,readInbox:async()=>{reads++;return first;},createInbox:async()=>{creates++;return first;}};
+  const options = {browserStorage,tabStorage,now:()=>1000,readInbox:async()=>{reads++;return first;},createInbox:async()=>{creates++;return first;}};
   return {options,counts:()=>({reads,creates})};
 }
 
@@ -32,14 +32,14 @@ test('a definite expired or deleted inbox creates a fresh session', async () => 
   f.options.readInbox = async()=>{throw failure(404);};
   f.options.createInbox = async()=>second;
   assert.deepEqual(await createInboxSession(f.options).connect(),second);
-  assert.equal(f.options.storage.getItem('ifn-active-inbox'),second.id);
+  assert.equal(f.options.browserStorage.getItem('ifn-active-inbox'),second.id);
 });
 for (const status of [undefined,429,500,503]) test(`${status ? 'HTTP '+status : 'Network failure'} retains the inbox for a retry without creating another`,async()=>{
   const f = fixture(store(first.id));
   f.options.readInbox = async()=>{throw failure(status);};
   const session = createInboxSession(f.options);
   await assert.rejects(session.connect());
-  assert.equal(f.options.storage.getItem('ifn-active-inbox'),first.id);
+  assert.equal(f.options.browserStorage.getItem('ifn-active-inbox'),first.id);
   assert.equal(f.counts().creates,0);
   f.options.readInbox = async()=>first;
   assert.deepEqual(await session.connect(),first);
@@ -48,8 +48,8 @@ test('a failed deliberate replacement keeps the previous inbox',async()=>{
   const f = fixture(store(first.id));
   f.options.createInbox=async()=>{throw failure(503);};
   const session=createInboxSession(f.options);
-  await assert.rejects(session.connect(true));
-  assert.equal(f.options.storage.getItem('ifn-active-inbox'),first.id);
+  await assert.rejects(session.connect({create:'week'}));
+  assert.equal(f.options.browserStorage.getItem('ifn-active-inbox'),first.id);
   assert.deepEqual(await session.connect(),first);
 });
 test('concurrent connection attempts create only one inbox',async()=>{
@@ -74,24 +74,71 @@ test('mismatched or expired API responses cannot replace a valid session',async(
   await assert.rejects(session.connect(),/Invalid/);
   f.options.readInbox=async()=>({...first,expiresAt:999});
   await assert.rejects(session.connect(),/expired/);
-  assert.equal(f.options.storage.getItem('ifn-active-inbox'),first.id);
+  assert.equal(f.options.browserStorage.getItem('ifn-active-inbox'),first.id);
   assert.equal(f.counts().creates,0);
 });
 test('explicit deletion forgets the identifier and stale expiry cannot forget a newer one',async()=>{
   const f=fixture(store(first.id));
   f.options.createInbox=async()=>second;
   const session=createInboxSession(f.options);
-  await session.connect(true);
+  await session.connect({create:'week'});
   session.forget(first.id);
-  assert.equal(f.options.storage.getItem('ifn-active-inbox'),second.id);
+  assert.equal(f.options.browserStorage.getItem('ifn-active-inbox'),second.id);
   session.forget(second.id);
-  assert.equal(f.options.storage.getItem('ifn-active-inbox'),null);
+  assert.equal(f.options.browserStorage.getItem('ifn-active-inbox'),null);
 });
 test('blocked browser storage preserves an in-memory inbox',async()=>{
-  const f=fixture({getItem:()=>{throw Error('blocked');},setItem:()=>{throw Error('blocked');},removeItem:()=>{throw Error('blocked');}});
+  const blocked={getItem:()=>{throw Error('blocked');},setItem:()=>{throw Error('blocked');},removeItem:()=>{throw Error('blocked');}};
+  const f=fixture(blocked,blocked);
   const session=createInboxSession(f.options);
   await session.connect();
   await session.connect();
-  assert.equal(session.retainedInTab,false);
+  assert.equal(session.retained,false);
   assert.deepEqual(f.counts(),{creates:1,reads:1});
+});
+
+test('a new tab opens the browser address instead of creating another',async()=>{
+  const f=fixture();
+  await createInboxSession(f.options).connect();
+  assert.deepEqual(await createInboxSession({...f.options,tabStorage:store()}).connect(),first);
+  assert.deepEqual(f.counts(),{reads:1,creates:1});
+});
+test('a short inbox stays in its tab and gives way to the browser address when it ends',async()=>{
+  const f=fixture(store(first.id));
+  f.options.createInbox=async lifetime=>{assert.equal(lifetime,'short');return second;};
+  const session=createInboxSession(f.options);
+  await session.connect({create:'short'});
+  assert.equal(session.scope,'tab');
+  assert.equal(f.options.browserStorage.getItem('ifn-active-inbox'),first.id);
+  assert.equal(f.options.tabStorage.getItem('ifn-active-inbox'),second.id);
+  session.forget(second.id);
+  assert.deepEqual(await session.connect(),first);
+  assert.equal(session.scope,'browser');
+});
+test('a short inbox that expired while away falls back to the browser address on reload',async()=>{
+  const f=fixture(store(first.id),store(second.id));
+  f.options.readInbox=async id=>{if(id===second.id) throw failure(404);return first;};
+  assert.deepEqual(await createInboxSession(f.options).connect(),first);
+  assert.equal(f.options.tabStorage.getItem('ifn-active-inbox'),null);
+  assert.equal(f.counts().creates,0);
+});
+test('one tab ending its inbox does not discard an address another tab saved',async()=>{
+  const f=fixture();
+  const session=createInboxSession(f.options);
+  await session.connect();
+  f.options.browserStorage.setItem('ifn-active-inbox',second.id);
+  session.forget(first.id);
+  assert.equal(f.options.browserStorage.getItem('ifn-active-inbox'),second.id);
+});
+test('an earlier address can be reopened, and a failed reopen keeps the current one',async()=>{
+  const f=fixture(store(second.id));
+  f.options.readInbox=async id=>id===first.id?first:second;
+  const session=createInboxSession(f.options);
+  await session.connect();
+  assert.deepEqual(await session.connect({open:first.id}),first);
+  assert.equal(f.options.browserStorage.getItem('ifn-active-inbox'),first.id);
+  f.options.readInbox=async()=>{throw failure(404);};
+  await assert.rejects(session.connect({open:second.id}));
+  assert.equal(f.options.browserStorage.getItem('ifn-active-inbox'),first.id);
+  await assert.rejects(session.connect({open:'../../x'}),/identifier/);
 });

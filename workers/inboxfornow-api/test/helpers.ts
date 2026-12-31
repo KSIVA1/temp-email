@@ -31,6 +31,8 @@ class FakeD1Database {
     messages: [],
     domains: [],
     rate_limits: [],
+    rate_limit_salts: [],
+    mail_daily: [],
   };
 
   prepare(sql: string) {
@@ -69,8 +71,8 @@ class FakeD1Database {
       this.tables.inboxes.filter((r) => r.id === values[1]).forEach((r) => { r.expires_at = values[0]; });
       return;
     }
-    if (normalized.startsWith('update messages set expires_at')) {
-      this.tables.messages.filter((r) => r.inbox_id === values[1]).forEach((r) => { r.expires_at = values[0]; });
+    if (normalized.startsWith('update messages set expires_at = min(?, received_at + ?)')) {
+      this.tables.messages.filter((r) => r.inbox_id === values[2]).forEach((r) => { r.expires_at = Math.min(Number(values[0]), Number(r.received_at) + Number(values[1])); });
       return;
     }
     if (normalized.startsWith('update domains set last_inbound_at')) {
@@ -104,6 +106,24 @@ class FakeD1Database {
     }
     if (normalized.startsWith('delete from inboxes where expires_at < ?')) {
       this.tables.inboxes = this.tables.inboxes.filter((r) => Number(r.expires_at) >= Number(values[0]));
+      return;
+    }
+    if (normalized.startsWith('delete from rate_limits where window_start < ?')) {
+      this.tables.rate_limits = this.tables.rate_limits.filter((r) => Number(r.window_start) >= Number(values[0]));
+      return;
+    }
+    if (normalized.startsWith('delete from rate_limit_salts where day < ?')) {
+      this.tables.rate_limit_salts = this.tables.rate_limit_salts.filter((r) => r.day >= String(values[0]));
+      return;
+    }
+    if (normalized.startsWith('insert or ignore into rate_limit_salts')) {
+      if (!this.tables.rate_limit_salts.some((r) => r.day === values[0])) this.tables.rate_limit_salts.push(row(['day', 'salt'], values));
+      return;
+    }
+    if (normalized.startsWith('insert into mail_daily')) {
+      const existing = this.tables.mail_daily.find((r) => r.day === values[0] && r.outcome === values[1]);
+      if (existing) existing.count += 1;
+      else this.tables.mail_daily.push({ day: values[0], outcome: values[1], count: 1 });
       return;
     }
     throw new Error(`Unsupported prepared SQL: ${sql}`);
@@ -146,6 +166,10 @@ class FakeD1Database {
         })
         .sort((a, b) => Number(b.received_at) - Number(a.received_at));
     }
+    if (normalized.startsWith('select salt from rate_limit_salts where day = ?')) {
+      return this.tables.rate_limit_salts.filter((r) => r.day === values[0]);
+    }
+    if (normalized.startsWith('select day, outcome, count from mail_daily')) return this.tables.mail_daily;
     throw new Error(`Unsupported query SQL: ${sql}`);
   }
 

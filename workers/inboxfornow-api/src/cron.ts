@@ -1,9 +1,11 @@
+import { purgeRateLimits } from './rate-limit';
 import type { Env } from './types';
 
 export async function handleScheduled(env: Env): Promise<void> {
   const now = Date.now();
   await env.DB.prepare('DELETE FROM messages WHERE expires_at < ?').bind(now).run();
   await env.DB.prepare('DELETE FROM inboxes WHERE expires_at < ?').bind(now).run();
+  await purgeRateLimits(env, now);
 
   const active = await env.DB.prepare("SELECT name, last_inbound_at FROM domains WHERE status = 'active'").all<{ name: string; last_inbound_at: number | null }>();
   if (active.results.length === 1) {

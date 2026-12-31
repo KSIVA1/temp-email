@@ -14,8 +14,9 @@ messages in development are separate from production email delivery.
 - **Receive email:** create an inbox and wait for an expected message. The browser
   polls the API while the inbox is active. Delivery and sender acceptance are not
   guaranteed.
-- **Manage its lifetime:** the initial timer is ten minutes. Extend it before it
-  expires, up to 24 hours remaining, or delete the inbox when finished.
+- **Manage its lifetime:** an address lasts seven days in the browser that created
+  it and can be renewed while live. Each email is deleted 24 hours after it
+  arrives. A ten-minute, tab-only address is available for shared computers.
 - **Read expected content:** received messages are parsed and sanitized before
   display. The tool can identify likely verification codes, but check the message
   itself because automatic detection can select the wrong number.

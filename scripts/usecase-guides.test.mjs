@@ -150,8 +150,8 @@ test('spotify guide quotes its sources, is safety-first and refuses trial abuse'
 
 const inventedInbox = (all, slug) => {
   // Every guide that describes our inbox must use the real product limits from the worker.
-  assert.match(all, /10 minutes/, `${slug}: 10-minute start`);
-  assert.match(all, /24 hours/, `${slug}: 24-hour ceiling`);
+  assert.match(all, /7 days/, `${slug}: address lifetime`);
+  assert.match(all, /24 hours after it arrives/, `${slug}: message lifetime`);
   assert.match(all, /every 5 minutes/, `${slug}: cleanup interval`);
 };
 
@@ -196,7 +196,7 @@ test('chatgpt guide leads with the no-account option, keeps the move window righ
   assert.ok(g.description.length >= 120 && g.description.length <= 155, `chatgpt: description ${g.description.length}`);
   assert.match(all, /“self-serve troubleshooting won’t help”/);
   assert.match(all, /at least 24 hours after creating the account/);
-  assert.match(all, /five minutes before the change is allowed/);
+  assert.match(all, /the change is allowed from 09:05 on Tuesday, and the inbox closes the following Monday/);
   assert.match(all, /We do not help with that/);
   assert.doesNotMatch(all, /bypass|evade|unlimited (free )?(trials|accounts)/i);
   inventedInbox(all, 'chatgpt');
@@ -332,8 +332,8 @@ test('signup testing guide covers the QA subtopics, states that attachments are 
     assert.ok(page.includes(`id:'${id}'`) && page.includes(`<section id="${id}">`), `testing guide: ${id}`);
   }
   assert.match(page, /InboxForNow drops attachments\./);
-  assert.match(page, /10 minutes/);
-  assert.match(page, /24 hours/);
+  assert.match(page, /lasts 7 days/);
+  assert.match(page, /24 hours after it arrives/);
   assert.match(page, /“must either pass SPF or be correctly signed with DKIM\. Emails that fail both checks are rejected\.”/);
   const allowed = /^https:\/\/(www\.rfc-editor\.org\/rfc\/|support\.google\.com\/a\/users\/answer\/|developers\.cloudflare\.com\/email-service\/|github\.com\/(axllent\/mailpit|KSIVA1\/temp-email\/))/;
   // Only the markup: the frontmatter holds a sample email whose example.com link is not a citation.
@@ -347,5 +347,21 @@ test('every guide except X and GitHub leads its title with the searched phrase',
     if (g.slug === 'twitter') { assert.equal(g.title, undefined); continue; }
     assert.match(g.title ?? '', /^Temp (Mail|Email) for /, `${g.slug}: title`);
     assert.ok(g.title.length <= 60, `${g.slug}: title ${g.title.length}`);
+  }
+});
+
+test('no page repeats the retired ten-minute, single-tab or unqualified IP-log claims', async () => {
+  const { readdir } = await import('node:fs/promises');
+  const src = new URL('../src/', import.meta.url);
+  const retired = [
+    /(starts? (with|at)|begins? (with|at)|opens with|lasts( only)?) (10|ten) minutes/i,
+    /\+ ?24 hours<\/strong>/i,
+    /keep (this|the|that|the original) tab open/i,
+    /no IP log|not intentionally log/i,
+  ];
+  for (const file of await readdir(src, { recursive: true })) {
+    if (!/\.(astro|ts)$/.test(file)) continue;
+    const text = await readFile(new URL(file, src), 'utf8');
+    for (const claim of retired) assert.doesNotMatch(text, claim, file);
   }
 });

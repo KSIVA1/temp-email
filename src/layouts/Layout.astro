@@ -18,7 +18,7 @@ interface Props {
 
 const {
   title = 'Temporary Email — Free Temp Mail · InboxForNow',
-  description = 'Get a free temporary email address without signing up. Receive emails in your browser, extend the 10-minute timer, or delete your disposable inbox when done.',
+  description = 'Get a free temporary email address without signing up. Receive emails in your browser, keep the address for 7 days, or delete your disposable inbox when done.',
   image = 'https://inboxfornow.com/og.png',
   imageAlt = 'InboxForNow — a free, instant disposable email inbox',
   noindex = false,
@@ -26,7 +26,6 @@ const {
 } = Astro.props;
 
 const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
-const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 
 const orgJsonLd = {
   '@context': 'https://schema.org',
@@ -103,8 +102,6 @@ const websiteJsonLd = {
 
     {/* Local variable fonts: no third-party CSS round trip before text renders. */}
     <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
-
-    {turnstileSiteKey && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 
     <script type="application/ld+json" is:inline set:html={serializeJsonLd(orgJsonLd)} />
     <script type="application/ld+json" is:inline set:html={serializeJsonLd(websiteJsonLd)} />

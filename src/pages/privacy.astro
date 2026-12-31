@@ -2,21 +2,21 @@
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/Header.astro';
 
-const lastUpdated = '2026-10-11';
-const lastUpdatedDisplay = 'October 11, 2026';
+const lastUpdated = '2026-12-31';
+const lastUpdatedDisplay = 'December 31, 2026';
 
 const faqs = [
   {
     q: 'Do you log IP addresses?',
-    a: 'No. InboxForNow does not intentionally log visitor IP addresses. Cloudflare, our edge provider, processes traffic-level events needed to operate the service and absorb abuse, but those records are not joined to your inbox or shared with us as a personal profile.',
+    a: 'We never store your IP address. To limit abuse we store a scrambled code made from it with a random key, for about an hour. The key is replaced and deleted daily, and the code is not linked to your inbox. Before December 31, 2026 this limiter stored the IP address itself, which our earlier policy did not say. Cloudflare, our edge provider, processes IP addresses to deliver traffic and absorb abuse.',
   },
   {
     q: 'How long is email content stored?',
-    a: 'Until the inbox timer expires or you delete the inbox — whichever comes first. A scheduled cleanup runs every 5 minutes and hard-deletes expired inboxes and messages from the database. There is no archive and no soft-delete.',
+    a: 'For 24 hours after it arrives, or until the inbox expires or you delete it, whichever comes first. A scheduled cleanup runs every 5 minutes and deletes expired inboxes and messages from the database. We keep no archive, but Cloudflare keeps a rolling recovery history of the database for up to 30 days.',
   },
   {
     q: 'Do you set tracking cookies or run third-party analytics?',
-    a: 'No tracking cookies. We use Cloudflare Web Analytics, which is cookieless and does not fingerprint visitors. The app uses localStorage for your theme, UI preferences and recent address records. Session storage holds the active inbox identifier for this tab; it is sent to our API to reconnect to your mailbox. Message bodies are not saved in either browser store.',
+    a: 'No tracking cookies. We use Cloudflare Web Analytics, which is cookieless and does not fingerprint visitors. The app uses localStorage for your theme, UI preferences and recent address records. Browser storage also holds your inbox identifiers; the active one is sent to our API to reconnect to your mailbox. Message bodies are not saved in either browser store.',
   },
   {
     q: 'Can the InboxForNow team read mail sent to my temporary inbox?',
@@ -31,7 +31,7 @@ const faqs = [
 ---
 <Layout
   title="Privacy Policy — InboxForNow"
-  description="How InboxForNow handles your data: no IP logging, no tracking cookies, hard-deletion on expiry. Cloudflare is our only sub-processor."
+  description="How InboxForNow handles your data: no stored IP addresses, no tracking cookies, email deleted within 24 hours. Cloudflare is our only sub-processor."
 >
   <Header />
   <main class="legal">
@@ -41,11 +41,14 @@ const faqs = [
       <p class="legal__meta">Last updated <time datetime={lastUpdated}>{lastUpdatedDisplay}</time></p>
       <p>InboxForNow provides temporary, receive-only email inboxes. We do not ask for an account and we do not require your real email address.</p>
       <h2>What we store</h2>
-      <p>We store generated inbox addresses and received email content while an inbox is active. Access ends when the timer expires or you delete the inbox. Expired inboxes and messages are hard-deleted by scheduled cleanup that runs every 5 minutes.</p>
-      <h2>What we do not log</h2>
-      <p>We do not intentionally log visitor IP addresses, sell personal data, or use third-party tracking cookies. The app uses localStorage to remember your theme, lightweight preferences, and recent address records on your device.</p>
-      <h2>Keeping your inbox in this tab</h2>
-      <p>The active inbox identifier is saved in sessionStorage so this tab can reconnect after a reload or a visit to a guide. The identifier is sent to our API to retrieve that mailbox; it is not placed in the page URL. The server rechecks expiry, and browser storage cannot extend the inbox timer. We clear the selected identifier when the app observes expiry or deletion. Browser session restore may retain tab storage. Anyone who controls the tab or its inbox identifier may read the active mailbox.</p>
+      <p>We store generated inbox addresses and received email content while an inbox is active. Each email is deleted 24 hours after it arrives. Access ends when the timer expires or you delete the inbox. Expired inboxes and messages are deleted by scheduled cleanup that runs every 5 minutes. Cloudflare’s database keeps a rolling recovery history for up to 30 days, after which deleted records are gone from there too.</p>
+      <p>We also keep daily totals of messages delivered and refused. They contain no address, sender or content.</p>
+      <h2>IP addresses and tracking</h2>
+      <p>We do not store visitor IP addresses, sell personal data, or use third-party tracking cookies. To limit how many inboxes one visitor can create, we store a code made from the IP address with a random key. The code is removed after about an hour and the key is replaced daily. It is not linked to any inbox.</p>
+      <p>Until December 31, 2026 the limiter stored the IP address and the time it was last used, although this policy said we did not log IP addresses. We have deleted those records.</p>
+      <p> The app uses localStorage to remember your theme, lightweight preferences, and recent address records on your device.</p>
+      <h2>Keeping your inbox in this browser</h2>
+      <p>The identifier of a 7-day inbox is saved in localStorage so any tab in this browser can reopen it. Your recently used list keeps the identifiers of earlier 7-day inboxes until they expire. A 10-minute inbox is saved only in its tab’s sessionStorage. The identifier is sent to our API to retrieve that mailbox; it is not placed in the page URL. The server rechecks expiry, and browser storage cannot extend the inbox timer. We clear the selected identifier when the app observes expiry or deletion. Anyone who uses this browser, or has an inbox identifier, can read that mailbox. On a shared computer, choose a 10-minute address or delete the inbox when you finish.</p>
       <p>Message bodies are held in the page while you use it, not saved in localStorage or sessionStorage. If browser storage is blocked, the tool still works in memory but cannot retain the inbox selection through reloads.</p>
       <h2>Email content</h2>
       <p>Email HTML is sanitized before display. Attachments are dropped. Access ends at the inbox deadline; scheduled cleanup removes expired content.</p>

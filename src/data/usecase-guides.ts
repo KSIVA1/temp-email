@@ -38,10 +38,10 @@ export const guides: UseCaseGuide[] = [
     title: 'Temp Mail for Instagram: Signup Codes and Recovery',
     heading: 'Temporary email for Instagram: Instagram’s own warning about recovery',
     description:
-      'Temp mail for Instagram? Instagram’s help page says to use an email only you can access, because you need it to get back in. See when a 10-minute inbox fits.',
+      'Temp mail for Instagram? Instagram’s help page says to use an email only you can access, because you need it to get back in. See when a 7-day inbox fits.',
     reviewed: '2026-12-13',
     intro:
-      'Instagram’s help page for creating a profile carries a warning that decides this question: if you sign up with email, choose an address that only you can access, because you will need it to get back in after a forgotten password. An inbox that expires after ten minutes cannot do that job, so keep temp mail for a profile you are happy to lose.',
+      'Instagram’s help page for creating a profile carries a warning that decides this question: if you sign up with email, choose an address that only you can access, because you will need it to get back in after a forgotten password. An inbox that expires after seven days cannot do that job, so keep temp mail for a profile you are happy to lose.',
     sections: [
       {
         id: 'instagram-signup',
@@ -78,8 +78,8 @@ export const guides: UseCaseGuide[] = [
         heading: 'Running a throwaway test without losing the message',
         blocks: [
           { ol: [
-            'Open the inbox on this page and copy the address. It starts with ten minutes and can be extended up to 24 hours.',
-            'Keep this tab open while you complete the form in another one. Reloading does not add time.',
+            'Open the inbox on this page and copy the address. This browser keeps it for 7 days, and each email for 24 hours.',
+            'Complete the form in another tab, then come back here. Reopening the page does not add time.',
             'If the confirmation code does not show up within a minute or two, work through the <a href="/guides/email-not-arriving/">missing-email checklist</a> before asking for another.',
             'Remember that remote images are blocked and attachments are not offered, so a styled message may look plainer here than in a normal mailbox.',
             'When you are finished, follow Instagram’s own instructions to remove the test profile instead of leaving it behind with an address that no longer exists.',
@@ -171,10 +171,10 @@ export const guides: UseCaseGuide[] = [
       },
       {
         id: 'tiktok-timer',
-        heading: 'Working with the ten-minute timer',
+        heading: 'Working with the seven-day timer',
         blocks: [
           { ol: [
-            'Start the inbox here, then extend it before you begin if the process will be slow. It can run up to 24 hours.',
+            'Start the inbox here. It runs for 7 days, so a slow process is fine, but each email is deleted 24 hours after it arrives.',
             'Complete the form in a separate tab. Reloading this page does not give more time.',
             'Once the process is complete, assume the address is gone. Do not rely on it for passwords or later notifications.',
           ] },
@@ -185,7 +185,7 @@ export const guides: UseCaseGuide[] = [
         heading: 'Already have a TikTok account? Do not swap in a throwaway',
         blocks: [
           { p: 'People often search for temp mail because a new email address feels like a clean slate. If you already have a profile, moving it to an address that expires is the opposite of that: the next login prompt or security notice would go to a mailbox that no longer exists. Keep the address you have, or move to a lasting one, and leave disposable inboxes for sign-ups you do not care about.' },
-          { p: 'The same logic applies to anything you buy or earn through an account. Receipts, payout notices and disputes can arrive weeks after the sign-up, long after a ten-minute inbox is gone.' },
+          { p: 'The same logic applies to anything you buy or earn through an account. Receipts, payout notices and disputes can arrive weeks after the sign-up, long after a seven-day inbox is gone.' },
         ],
       },
       {
@@ -249,14 +249,14 @@ export const guides: UseCaseGuide[] = [
         heading: 'When the Google code does not arrive',
         blocks: [
           { p: 'Google’s verification page suggests checking spam or bulk folders and adding <code>account-verification-noreply@google.com</code> to your contacts. If you can sign in to the account, you can ask for a fresh verification email. A link that has expired can be replaced the same way, and a mistyped address means starting the sign-up again with the right one.' },
-          { p: 'InboxForNow has no spam folder or contact list, so the useful checks are different: confirm the address was copied exactly, make sure the timer has not run out, and use our <a href="/guides/email-not-arriving/">missing-email checklist</a>. Because the code only matters while the inbox exists, do not close the tab midway.' },
+          { p: 'InboxForNow has no spam folder or contact list, so the useful checks are different: confirm the address was copied exactly, make sure the timer has not run out, and use our <a href="/guides/email-not-arriving/">missing-email checklist</a>. Read the code within a day, because each email is deleted 24 hours after it arrives.' },
         ],
       },
       {
         id: 'youtube-expiry',
         heading: 'What happens after the temporary inbox disappears',
         blocks: [
-          { p: 'Google’s <a href="https://support.google.com/accounts/answer/183723">recovery help</a> explains that a recovery email can help you back in if you forget your password or cannot sign in, and recommends one you use regularly that is not your sign-in address. It also covers a recovery phone for lock-outs. A temporary address meant to last ten minutes is a poor recovery contact.' },
+          { p: 'Google’s <a href="https://support.google.com/accounts/answer/183723">recovery help</a> explains that a recovery email can help you back in if you forget your password or cannot sign in, and recommends one you use regularly that is not your sign-in address. It also covers a recovery phone for lock-outs. A temporary address meant to last seven days is a poor recovery contact.' },
           { p: 'Google’s <a href="https://support.google.com/accounts/answer/7682439">account recovery page</a> says there is no limit on recovery attempts, but you cannot call Google for help signing in, and changes to recovery details can take up to seven days to apply. It lists creating a new Google Account as the fallback when recovery fails. That would be a different account, so we expect any channel on the old one would not come with it. That last point is our reading of Google’s page rather than a quoted statement.' },
         ],
       },
@@ -295,7 +295,7 @@ export const guides: UseCaseGuide[] = [
     title: 'Temp Mail for Venmo: Why You Need an Inbox You Keep',
     heading: 'Temporary email for Venmo: why a payment account needs an inbox you keep',
     description:
-      'Can you use temp mail for Venmo? It verifies your email, phone and identity. See why a 10-minute inbox is a bad fit and how to switch to a lasting address.',
+      'Can you use temp mail for Venmo? It verifies your email, phone and identity. See why a 7-day inbox is a bad fit and how to switch to a lasting address.',
     reviewed: '2026-12-19',
     intro:
       'A temporary inbox is a bad idea for a Venmo account that will ever hold or move money. Venmo asks you to verify an email address, a phone number and later possibly your identity, and the email is how security alerts, receipts and account notices reach you. An inbox that disappears takes that route with it.',
@@ -375,10 +375,10 @@ export const guides: UseCaseGuide[] = [
     title: 'Temp Mail for Reddit: When It Is Fine and When It Is Risky',
     heading: 'Temp mail for Reddit: what an email does for an account you want to keep',
     description:
-      'Temp mail for Reddit: when a 10-minute inbox is fine, when it can cost you the account, and how to move to a lasting email before it expires.',
+      'Temp mail for Reddit: when a 7-day inbox is fine, when it can cost you the account, and how to move to a lasting email before it expires.',
     reviewed: '2026-12-19',
     intro:
-      'On most websites, including social ones like Reddit, the email on an account is what you use to verify it, reset a forgotten password and receive notifications. A temporary inbox that expires after ten minutes can receive the first message, but it cannot do any of the later jobs, so it only suits an account you are happy to lose.',
+      'On most websites, including social ones like Reddit, the email on an account is what you use to verify it, reset a forgotten password and receive notifications. A temporary inbox that expires after seven days can receive the first message, but it cannot do any of the later jobs, so it only suits an account you are happy to lose.',
     sections: [
       {
         id: 'reddit-role',
@@ -418,7 +418,7 @@ export const guides: UseCaseGuide[] = [
         blocks: [
           { ol: [
             'Decide first whether this account matters. If it might, stop here and use a lasting address.',
-            'Open an inbox here and extend the timer before you begin so you are not racing it. It can run up to 24 hours.',
+            'Open an inbox here. The address lasts 7 days, so you are not racing a timer, but read each email within 24 hours.',
             'Complete the signup in another tab, copying the address rather than retyping it.',
             'Finish any verification as soon as the message lands, then save your login details in a password manager.',
             'Treat the address as temporary and move to a lasting one before you invest time in the account.',
@@ -459,7 +459,7 @@ export const guides: UseCaseGuide[] = [
     title: 'Temp Mail for Spotify: Free Tier, Premium and Resets',
     heading: 'Temp mail for Spotify: fine for a free-tier try, wrong for Premium',
     description:
-      'Temp mail for Spotify: is it safe? See what Spotify uses your email for, why a 10-minute inbox is a poor fit for Premium, and how to change the email later.',
+      'Temp mail for Spotify: is it safe? See what Spotify uses your email for, why a 7-day inbox is a poor fit for Premium, and how to change the email later.',
     reviewed: '2026-12-19',
     intro:
       'A temporary inbox can be enough to look around the free tier of Spotify, but it is a bad idea for a paid Premium or family account. Spotify uses your email to sign you in, reset a forgotten password and verify the account, and an expired inbox cannot do any of those jobs later. This guide separates what Spotify says from what we infer.',
@@ -544,7 +544,7 @@ export const guides: UseCaseGuide[] = [
       'Temp mail for Amazon: is it safe? See what a temporary email can and cannot do for orders, two-step verification and account recovery, with a checklist.',
     reviewed: '2026-12-21',
     intro:
-      'A temporary inbox can receive one message from Amazon while you look around, but it is a poor home for an account that places orders. Orders, returns, invoices and account recovery all carry on after a ten-minute inbox is gone, and Amazon’s own recovery steps begin with the phone number or email on the account. This guide separates what Amazon’s help pages say from what we infer.',
+      'A temporary inbox can receive one message from Amazon while you look around, but it is a poor home for an account that places orders. Orders, returns, invoices and account recovery all carry on after a seven-day inbox is gone, and Amazon’s own recovery steps begin with the phone number or email on the account. This guide separates what Amazon’s help pages say from what we infer.',
     sections: [
       {
         id: 'amazon-uses',
@@ -577,8 +577,8 @@ export const guides: UseCaseGuide[] = [
         blocks: [
           { ol: [
             'Ask whether you will order, return or recover anything with this account. If you might, stop here and use an address you keep.',
-            'Open the inbox on our <a href="/">home page</a>. A new inbox lasts 10 minutes, so press <strong>+ 24 hours</strong> before you start. The remaining time can never be set above 24 hours.',
-            'Copy the address with the Copy button and paste it into Amazon’s form. Keep the tab open: it reconnects to the same inbox after a reload, but <strong>New address</strong> replaces it with a different one.',
+            'Open the inbox on our <a href="/">home page</a>. A new address lasts 7 days, and each email is deleted 24 hours after it arrives.',
+            'Copy the address with the Copy button and paste it into Amazon’s form. The same browser reopens this inbox later. <strong>New address</strong> selects a different one.',
             'Wait for the message. Our inbox highlights a code on the message row when it detects one, but read the message itself before you trust the highlight, and delivery has no fixed arrival time.',
             'If nothing comes, run through the <a href="/guides/email-not-arriving/">missing-email checklist</a> before you request another message.',
             'Right away, sign in to Amazon, open <strong>Your Account</strong> and choose <strong>Login &amp; security</strong>, the area Amazon’s help names for editing your email, and put in an address you keep. Amazon decides what verification that needs.',
@@ -590,8 +590,8 @@ export const guides: UseCaseGuide[] = [
         id: 'amazon-lifetime',
         heading: 'How long the inbox lives, and why Amazon outlasts it',
         blocks: [
-          { p: 'A new InboxForNow inbox starts with 10 minutes. While it is live you can add 10 minutes, 1 hour or 24 hours, and the time left never goes above 24 hours. When the timer ends access stops, and a cleanup that runs every 5 minutes hard-deletes the inbox and its messages. There is no archive, and an expired inbox cannot be extended or restored.' },
-          { p: 'Mail sent to an expired address is rejected as “Inbox not found or expired,” so anything Amazon sends later is lost. Compare that with the jobs Amazon’s page puts under Your Orders and Your Returns: tracking, returns, replacements and invoices. We expect those to come up days or weeks after a purchase, which is our inference rather than an Amazon rule, and even our 24-hour ceiling is short next to that.' },
+          { p: 'A new InboxForNow address lasts 7 days. While it is live you can renew it, never to more than 7 days ahead, and each email is deleted 24 hours after it arrives. When the timer ends access stops, and a cleanup that runs every 5 minutes hard-deletes the inbox. There is no archive, and an expired inbox cannot be extended or restored.' },
+          { p: 'Mail sent to an expired address is rejected as “Inbox not found or expired,” so anything Amazon sends later is lost. Compare that with the jobs Amazon’s page puts under Your Orders and Your Returns: tracking, returns, replacements and invoices. We expect those to come up days or weeks after a purchase, which is our inference rather than an Amazon rule, and even a 7-day address is short next to that.' },
         ],
       },
       {
@@ -633,7 +633,7 @@ export const guides: UseCaseGuide[] = [
       { q: 'Is temp mail safe to use for Amazon?', a: 'The inbox itself is not unsafe, but an Amazon account tied to it is at risk. Amazon’s recovery page asks for the phone number or email on the account, and an expired inbox cannot take part in that. Use it only for a one-off look, never for an account that orders. We have not tested our domains with Amazon.' },
       { q: 'Can a temporary email handle Amazon two-step verification?', a: 'No. Our inbox is receive-only and cannot stand in for a registered backup method or a trusted device, which Amazon’s recovery page says to try first. We have not confirmed which two-step methods Amazon offers, so we do not list them here.' },
       { q: 'What happens to my Amazon orders if the inbox expires?', a: 'Amazon’s help places order tracking, returns and invoices under Your Orders in the account, not in the mailbox. You can still sign in with the method you used, but messages sent to the dead address are lost and cannot be recovered by us.' },
-      { q: 'How long will an InboxForNow address keep working for Amazon?', a: 'It starts at 10 minutes. You can extend by 10 minutes, 1 hour or 24 hours while it is live, up to 24 hours remaining, and then it is deleted. That is far shorter than the life of an Amazon account.' },
+      { q: 'How long will an InboxForNow address keep working for Amazon?', a: 'It lasts 7 days, renewable while it is live, and any Amazon email is deleted 24 hours after it arrives. That is far shorter than the life of an Amazon account.' },
       { q: 'How do I change the email on my Amazon account?', a: 'Amazon’s help says Login & security under Your Account is where you edit your email, name, mobile number or password. Do it while you can still read the old inbox, then follow whatever verification Amazon asks for.' },
     ],
     sources: [
@@ -651,7 +651,7 @@ export const guides: UseCaseGuide[] = [
     slug: 'twitter',
     heading: 'Temp mail for X (Twitter): what an email does for an account you want to keep',
     description:
-      'Temp mail for Twitter, now X: what the email on an account does, when a 10-minute inbox is fine, and when it puts your handle at risk.',
+      'Temp mail for Twitter, now X: what the email on an account does, when a 7-day inbox is fine, and when it puts your handle at risk.',
     reviewed: '2026-12-23',
     intro:
       'On a social network such as X, formerly Twitter, the email on an account usually does three jobs: it confirms the address is yours, it is a route back in after a forgotten password, and it carries notices. A temporary inbox can catch the first message, but it cannot do the later jobs once it expires, so it suits only an account you would not miss. Where X’s own Privacy Policy or Terms of Service settle a point, this guide links to them; the rest is general guidance and is marked as such.',
@@ -712,7 +712,7 @@ export const guides: UseCaseGuide[] = [
         id: 'twitter-lifetime',
         heading: 'How long the inbox lives, and why that matters for a social signup',
         blocks: [
-          { p: 'A new InboxForNow inbox lasts 10 minutes. While it is live you can add 10 minutes, 1 hour or 24 hours, and the time left never exceeds 24 hours. When it ends, access stops and the inbox and its messages are hard-deleted by a cleanup that runs every 5 minutes. It cannot be restored.' },
+          { p: 'A new InboxForNow address lasts 7 days, and you can renew it to a full 7 days again while it is live. Your messages go sooner: each email is deleted 24 hours after it arrives. When it ends, access stops and a cleanup that runs every 5 minutes hard-deletes the inbox. It cannot be restored.' },
           { p: 'Verification messages have no fixed arrival time, so a short timer is a real risk during a signup. Extend before you begin, not after the message is late. A signup is also only the start of an account’s life, and an inbox measured in minutes or hours cannot cover the password resets and notices that come later.' },
         ],
       },
@@ -722,7 +722,7 @@ export const guides: UseCaseGuide[] = [
         blocks: [
           { ol: [
             'Decide whether you would miss this account. If so, use a lasting address from the start.',
-            'Press <strong>+ 24 hours</strong> on the inbox further down this page so the timer is not racing the form.',
+            'Use the inbox further down this page. The address lasts 7 days, so the timer is not racing the form.',
             'Copy the address with the Copy button and paste it into the signup, in another tab.',
             'Open the message as soon as it lands, enter the code or follow the link, and save your login in a password manager.',
             'If nothing arrives, use the <a href="/guides/email-not-arriving/">missing-email checklist</a> before asking for another message.',
@@ -757,7 +757,7 @@ export const guides: UseCaseGuide[] = [
       { q: 'Can an email inbox handle two-factor sign-in for X?', a: 'Do not plan on it. X’s Terms of Service tell users to use two-factor authentication through an authenticator app or security key, and an email inbox is neither. Set one of those up on any account you want to keep.' },
       { q: 'Do I need a phone number to create an X account?', a: 'X’s Privacy Policy asks for an email address or a phone number, not both. That describes what you provide to open an account; X may still ask for more later, and we have not tested its signup form.' },
       { q: 'Is it okay to make several X accounts with temp mail?', a: 'Not to spam, run bots, harass people or return after a suspension. Our terms prohibit that kind of misuse, X’s own rules govern what is allowed on its platform, and we do not help with it.' },
-      { q: 'How long does an InboxForNow address last for a social signup?', a: 'It starts at 10 minutes. You can add 10 minutes, 1 hour or 24 hours while it is live, up to 24 hours remaining, and then it is deleted for good. Extend before you begin the signup.' },
+      { q: 'How long does an InboxForNow address last for a social signup?', a: 'It lasts 7 days in the browser that created it, and you can renew it while it is live. A signup email itself is deleted 24 hours after it arrives. Once the address expires it is deleted for good.' },
     ],
     sources: [
       { title: 'X Privacy Policy', url: 'https://x.com/en/privacy', fact: 'Effective January 15, 2026: what an account needs, how long the email is kept, suspended-account identifiers and the 30-day restore window.' },
@@ -778,7 +778,7 @@ export const guides: UseCaseGuide[] = [
       'Temp mail for Steam: is it safe? Steam Guard codes go to your registered email, so an expired inbox can lock you out. See the steps, timing and a checklist.',
     reviewed: '2026-12-21',
     intro:
-      'Steam sends its Steam Guard codes to the email address registered on the account, and Steam’s own help warns that a password “can be reset with access to your email account.” A ten-minute temporary inbox therefore suits almost nothing you would want to keep on Steam, because a game library, purchases and items all outlive the inbox. This guide quotes Steam’s help pages and marks where we are inferring.',
+      'Steam sends its Steam Guard codes to the email address registered on the account, and Steam’s own help warns that a password “can be reset with access to your email account.” A seven-day temporary inbox therefore suits almost nothing you would want to keep on Steam, because a game library, purchases and items all outlive the inbox. This guide quotes Steam’s help pages and marks where we are inferring.',
     sections: [
       {
         id: 'steam-role',
@@ -819,8 +819,8 @@ export const guides: UseCaseGuide[] = [
         blocks: [
           { ol: [
             'Use the same live inbox, on our <a href="/">home page</a>, whose address is registered on the account. A new address here is a different mailbox and receives nothing meant for the old one.',
-            'Check the timer first. Steam’s code help says to “Wait up to 30 minutes for the email to be delivered,” so add <strong>+ 1 hour</strong> or <strong>+ 24 hours</strong> if less than that remains.',
-            'Sign in to Steam and keep this tab open while it asks for the code.',
+            'Check the timer first. Steam’s code help says to “Wait up to 30 minutes for the email to be delivered,” so press <strong>Renew 7 days</strong> if less than an hour remains.',
+            'Sign in to Steam, then return to this browser when it asks for the code.',
             'Open the newest message. Steam says: “Always ensure that you enter the most recent code sent or generated - older codes will not work!”',
             'If nothing arrives, Steam’s help says to exit Steam and log back in, which “will generate a new verification email.” Its code help adds that if you have waited thirty minutes you should attempt to log in again for a new code.',
             'Steam’s FAQ says to contact Steam “if you have not received the verification email after 3 hours.” Our inbox only lasts that long if you extended it, so extend before you wait.',
@@ -833,8 +833,8 @@ export const guides: UseCaseGuide[] = [
         id: 'steam-lifetime',
         heading: 'How long the inbox lives against how long Steam can take',
         blocks: [
-          { p: 'Every InboxForNow inbox begins at 10 minutes. While it is live you can add 10 minutes, 1 hour or 24 hours, though the time left never goes above 24 hours. Once the timer ends, access stops and a cleanup that runs every 5 minutes hard-deletes the inbox and its messages. Nothing is archived, and an expired inbox cannot be extended or recovered.' },
-          { p: 'Set that beside Steam’s own timings. Its code help says a delay of up to 30 minutes is possible, its FAQ puts the point for contacting Steam at 3 hours, and Steam asks for a fresh code whenever it sees an unrecognized device. So a default 10-minute timer can lapse before a delayed code arrives, and an inbox that lasts a day still cannot cover a library you will sign in to for years. That second point is our inference, not a Steam rule.' },
+          { p: 'Every InboxForNow address begins with 7 days. While it is live you can renew it, though never to more than 7 days ahead, and each email is deleted 24 hours after it arrives. Once the timer ends, access stops and a cleanup that runs every 5 minutes hard-deletes the inbox. Nothing is archived, and an expired inbox cannot be extended or recovered.' },
+          { p: 'Set that beside Steam’s own timings. Its code help says a delay of up to 30 minutes is possible, its FAQ puts the point for contacting Steam at 3 hours, and Steam asks for a fresh code whenever it sees an unrecognized device. So a 7-day address covers a delayed code, but it still cannot cover a library you will sign in to for years. Our optional 10-minute address can lapse before that code arrives. That second point is our inference, not a Steam rule.' },
         ],
       },
       {
@@ -870,7 +870,7 @@ export const guides: UseCaseGuide[] = [
       { q: 'Why is my Steam Guard email not arriving at my temp inbox?', a: 'Check that you are watching the inbox whose address is registered on the account, then give it time: Steam’s code help says to wait up to 30 minutes. Log in again for a fresh code if it still has not come, and make sure the inbox timer has not run out.' },
       { q: 'Can I get Steam Mobile Authenticator codes through an email inbox?', a: 'No. Steam’s FAQ describes phone codes as coming from the Steam Mobile app on a device you possess, which a receive-only email inbox cannot provide.' },
       { q: 'What if my Steam email was a temporary inbox that has expired?', a: 'We cannot restore it or its messages. Use Steam’s account-email help, which asks for your account name, previous email address or phone number, and follow Steam’s instructions. A new temporary address does not recover the old mailbox.' },
-      { q: 'How long should I wait for a Steam code before extending my inbox?', a: 'Extend first. Steam’s help gives waits of up to 30 minutes on one page and 3 hours on another, while a new InboxForNow inbox lasts only 10 minutes. Use +1 hour or +24 hours before you request the code.' },
+      { q: 'Will a temporary inbox last long enough for a Steam code?', a: 'Usually. Steam’s help gives waits of up to 30 minutes on one page and 3 hours on another, and a new InboxForNow address lasts 7 days. The optional 10-minute address is too short unless you add time before you request the code.' },
     ],
     sources: [
       { title: 'Steam Guard', url: 'https://help.steampowered.com/en/faqs/view/06B0-26E6-2CF8-254C', fact: 'Codes are needed for unrecognized devices; enabled by default with a verified email; password can be reset with email access; most recent code only; contact Steam after 3 hours.' },
@@ -889,10 +889,10 @@ export const guides: UseCaseGuide[] = [
     title: 'Temp Mail for Netflix: What Breaks When It Expires',
     heading: 'Temp mail for Netflix: what stops working when the inbox expires',
     description:
-      'Temp mail for Netflix: what the email address is used for, what fails when a 10-minute inbox expires, safer alias options and fixes for missing codes.',
+      'Temp mail for Netflix: what the email address is used for, what fails when a 7-day inbox expires, safer alias options and fixes for missing codes.',
     reviewed: '2026-12-22',
     intro:
-      'A temporary address is a poor choice for a Netflix account you pay for. Netflix uses the address on the account for sign-in codes, password reset links and Household verification, while an InboxForNow inbox starts at 10 minutes and is deleted for good once its time runs out. Use a mailbox or alias you will still be able to open months from now.',
+      'A temporary address is a poor choice for a Netflix account you pay for. Netflix uses the address on the account for sign-in codes, password reset links and Household verification, while an InboxForNow inbox lasts 7 days and is deleted for good once its time runs out. Use a mailbox or alias you will still be able to open months from now.',
     sections: [
       {
         id: 'netflix-uses',
@@ -913,7 +913,7 @@ export const guides: UseCaseGuide[] = [
         id: 'netflix-expiry',
         heading: 'What breaks when a temporary inbox expires',
         blocks: [
-          { p: 'An inbox here starts with 10 minutes, and you can extend it while it is live, up to 24 hours remaining. Once time runs out, access ends, mail to the address is rejected, and a cleanup that runs every 5 minutes deletes the inbox and its messages. A Netflix subscription, by contrast, <a href="https://help.netflix.com/en/legal/termsofuse">renews automatically until it is cancelled</a>. These are the problems that gap creates:' },
+          { p: 'An address here lasts 7 days, you can renew it while it is live, and each email is deleted 24 hours after it arrives. Once time runs out, access ends, mail to the address is rejected, and a cleanup that runs every 5 minutes deletes the inbox and its messages. A Netflix subscription, by contrast, <a href="https://help.netflix.com/en/legal/termsofuse">renews automatically until it is cancelled</a>. These are the problems that gap creates:' },
           { ul: [
             '<strong>Signing in on a new phone or TV:</strong> an emailed code or link has nowhere to go. A password or a verified phone number may still work, but you can no longer count on the email route.',
             '<strong>A forgotten password:</strong> the reset email goes to the dead address. Netflix also offers card-based recovery in some regions, but its <a href="https://help.netflix.com/en/node/365">password help</a> says that route sends the reset email to the address already connected to the account.',
@@ -974,7 +974,7 @@ export const guides: UseCaseGuide[] = [
         heading: 'Already used a temporary address? Move the account now',
         blocks: [
           { ol: [
-            'If the inbox is still open, extend it before doing anything else. Press <strong>+ 24 hours</strong> on the inbox further down this page.',
+            'If the inbox is still open, renew it before doing anything else. Press <strong>Renew 7 days</strong> on the inbox further down this page.',
             'While signed in to Netflix, go to its <a href="https://help.netflix.com/en/node/134335">Change Email page</a>. Leave any Kids profile first.',
             'Enter a lasting address and complete any identity check Netflix asks for. If that check goes to the temporary inbox, you can still read it while the timer runs.',
             'Look for the confirmation email, then request a password reset to prove the new address works.',
@@ -1039,7 +1039,7 @@ export const guides: UseCaseGuide[] = [
       'Temp email for ChatGPT? You may not need an account yet. See what OpenAI emails you, what an expired inbox breaks and how to keep your access.',
     reviewed: '2026-12-22',
     intro:
-      'If you only want to try ChatGPT, you may not need an email address: OpenAI says it can be used without an account in supported countries. For an account you plan to keep, use an address you own. OpenAI sends verification links, login codes and password resets there, and its help pages say you cannot change the address yourself once you lose that inbox. An InboxForNow inbox starts at 10 minutes, and we have not tested whether ChatGPT delivers to our domains.',
+      'If you only want to try ChatGPT, you may not need an email address: OpenAI says it can be used without an account in supported countries. For an account you plan to keep, use an address you own. OpenAI sends verification links, login codes and password resets there, and its help pages say you cannot change the address yourself once you lose that inbox. An InboxForNow address lasts 7 days, and we have not tested whether ChatGPT delivers to our domains.',
     sections: [
       {
         id: 'chatgpt-without',
@@ -1073,11 +1073,11 @@ export const guides: UseCaseGuide[] = [
         id: 'chatgpt-expiry',
         heading: 'What breaks when a temporary inbox expires',
         blocks: [
-          { p: 'Our limits are specific. A new inbox lasts 10 minutes. You can extend it while it is live, to no more than 24 hours remaining, and it is tied to the browser tab that created it. After the timer ends, incoming mail is rejected and a job that runs every 5 minutes deletes the inbox and its messages. OpenAI’s account rules run longer than that:' },
+          { p: 'Our limits are specific. A new address lasts 7 days. You can renew it while it is live, to no more than 7 days ahead, and it is tied to the browser that created it. A login code or link is deleted 24 hours after it arrives. After the timer ends, incoming mail is rejected and a job that runs every 5 minutes deletes the inbox. OpenAI’s account rules run longer than that:' },
           { ul: [
             '<strong>Login and reset mail has nowhere to go.</strong> OpenAI’s <a href="https://help.openai.com/en/articles/7426629-why-cant-i-log-in-to-chatgpt">login guide</a> says that if you no longer have the inbox, “self-serve troubleshooting won’t help”, and that SMS is not an alternative for email-based login or verification.',
             '<strong>The address is stuck.</strong> The <a href="https://help.openai.com/en/articles/4936827-changing-your-openai-account-email-address">email change page</a> requires access to the current inbox and says OpenAI Support cannot make an exception.',
-            '<strong>Exports can outlast the inbox.</strong> OpenAI allows up to 7 days for an export to arrive, which is 168 hours, and the link then lasts 24 hours. One 24-hour extension covers at most one seventh of the wait.',
+            '<strong>Exports can outlast the inbox.</strong> OpenAI allows up to 7 days for an export to arrive, and the link then lasts 24 hours. An address created on the day you ask can expire just as the export is sent, so renew it partway through.',
             '<strong>Cancelling gets harder.</strong> A plan bought on the web can be <a href="https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription">cancelled through Support</a> without the inbox, but you must give the account email plus two billing details. App Store and Google Play plans are cancelled in the store.',
           ] },
         ],
@@ -1111,9 +1111,9 @@ export const guides: UseCaseGuide[] = [
         id: 'chatgpt-change',
         heading: 'Already used a temporary address? Move it while the inbox is open',
         blocks: [
-          { p: 'Timing matters. OpenAI asks you to wait <a href="https://help.openai.com/en/articles/4936827-changing-your-openai-account-email-address">at least 24 hours after creating the account</a> before changing its email yourself, and our timer never shows more than 24 hours. Suppose you press <strong>+ 24 hours</strong> at 09:00 on Monday and create the account at 09:05. The inbox closes at 09:00 on Tuesday, five minutes before the change is allowed. With only the starting 10 minutes, it closes almost a full day too early.' },
+          { p: 'Timing matters. OpenAI asks you to wait <a href="https://help.openai.com/en/articles/4936827-changing-your-openai-account-email-address">at least 24 hours after creating the account</a> before changing its email yourself, and a new address here lasts 7 days. If you create the account at 09:05 on Monday, the change is allowed from 09:05 on Tuesday, and the inbox closes the following Monday. That leaves about six days to make the switch.' },
           { ol: [
-            'Keep the original tab open. Press <strong>+ 24 hours</strong> again some hours after the account was created. Pressing it at 21:00 on Monday, in the example above, keeps the inbox until 21:00 on Tuesday.',
+            'Use the same browser. If fewer than two days remain on the address, press <strong>Renew 7 days</strong> before you start.',
             'After the 24-hour wait, sign in to ChatGPT on the web. The iOS and Android apps cannot change the email.',
             'Open <strong>Settings → Account → Email</strong>. If you see <strong>Add a password first</strong>, add one; accounts created with Google, Microsoft or Apple need this.',
             'Enter a lasting address that is not already on another OpenAI account, then select <strong>Send verification email</strong>. Read any sign-in check sent to the temporary inbox.',
@@ -1193,7 +1193,7 @@ export const guides: UseCaseGuide[] = [
       'Temp mail for Notion can lock you out: login codes go to that address. See what breaks on expiry, how to move your account and fix missing codes.',
     reviewed: '2026-12-22',
     intro:
-      'Do not put a Notion workspace you care about on a temporary address. Notion can sign you in with a code sent to your email, and if you have no password, changing the address later may require the old inbox. An InboxForNow inbox starts at 10 minutes and cannot be reopened once it expires. We have not tested whether Notion delivers to our domains. If you only need to read a page someone shared publicly, you may not need an account at all.',
+      'Do not put a Notion workspace you care about on a temporary address. Notion can sign you in with a code sent to your email, and if you have no password, changing the address later may require the old inbox. An InboxForNow address lasts 7 days and cannot be reopened once it expires. We have not tested whether Notion delivers to our domains. If you only need to read a page someone shared publicly, you may not need an account at all.',
     sections: [
       {
         id: 'notion-read',
@@ -1220,11 +1220,11 @@ export const guides: UseCaseGuide[] = [
         id: 'notion-expiry',
         heading: 'What breaks when a temporary inbox expires',
         blocks: [
-          { p: 'On our side, the clock starts at 10 minutes. You can push it back while the inbox is live, never beyond 24 hours ahead, and only from the tab holding it. Then delivery is rejected, and a cleanup task running every 5 minutes removes the mailbox and messages. Your Notion pages keep existing, but these routes can stop working:' },
+          { p: 'On our side, the clock starts at 7 days. You can renew it while the inbox is live, never beyond 7 days ahead, and only from the browser holding it. A Notion code or export email is deleted 24 hours after it arrives. Once time is up delivery is rejected, and a cleanup task running every 5 minutes removes the mailbox. Your Notion pages keep existing, but these routes can stop working:' },
           { ul: [
             '<strong>Code sign-in.</strong> A new code has nowhere to land. A password, passkey, Google or Apple method you set up earlier may still work.',
             '<strong>Changing the address.</strong> Notion says you can <a href="https://www.notion.com/help/cant-log-in">update it from settings if a password is set</a>. Without one, you may be asked to verify through the old address, and then you cannot finish the change there.',
-            '<strong>A full export.</strong> Notion allows up to 30 hours to process one, longer than a 24-hour extension. The link lasts 7 days, but it is useless in a mailbox that no longer exists. If email notifications are off, Notion puts the link in your in-app inbox instead.',
+            '<strong>A full export.</strong> Notion allows up to 30 hours to process one. The link lasts 7 days, but we delete the email carrying it 24 hours after it arrives. If email notifications are off, Notion puts the link in your in-app inbox instead.',
             '<strong>Security warnings.</strong> You will not see an alert about a login you did not make.',
           ] },
         ],
@@ -1273,7 +1273,7 @@ export const guides: UseCaseGuide[] = [
         heading: 'Already on a temporary address? Move the account now',
         blocks: [
           { ol: [
-            'If the inbox is still open, extend it first with <strong>+ 24 hours</strong>, and leave that tab open.',
+            'If the inbox is still open, extend it first with <strong>Renew 7 days</strong>, and stay in that browser.',
             'In Notion, open <strong>Settings</strong>, your profile, then <strong>Manage emails</strong>.',
             'Add a lasting address and enter the code Notion sends there. Answer any check sent to the temporary one while you can still read it.',
             'Use the menu beside the new address to select <strong>Make primary</strong>, following the <a href="https://www.notion.com/help/account-settings">account settings steps</a>.',
@@ -1345,7 +1345,7 @@ export const guides: UseCaseGuide[] = [
       'Temp mail for Discord can receive a verification link, but resets and change notices go there too. See what breaks on expiry and how to move.',
     reviewed: '2026-12-22',
     intro:
-      'A temporary address is a poor base for a Discord account you want to keep. Discord sends password resets and email-change notices to the address on the account, and its help pages say support cannot change that address for you. An InboxForNow inbox starts at 10 minutes and never runs more than 24 hours ahead. You can use it to receive a message, but we have not tested whether Discord delivers to our domain, and it cannot receive the text message used for phone verification.',
+      'A temporary address is a poor base for a Discord account you want to keep. Discord sends password resets and email-change notices to the address on the account, and its help pages say support cannot change that address for you. An InboxForNow address lasts 7 days and never runs more than 7 days ahead. You can use it to receive a message, but we have not tested whether Discord delivers to our domain, and it cannot receive the text message used for phone verification.',
     sections: [
       {
         id: 'discord-verification',
@@ -1378,13 +1378,13 @@ export const guides: UseCaseGuide[] = [
         id: 'discord-expiry',
         heading: 'What breaks when a temporary inbox expires',
         blocks: [
-          { p: 'A new inbox here runs for 10 minutes. While it is live, the tab holding it can add time, up to 24 hours ahead. When time runs out, incoming mail is refused and a sweep that runs every 5 minutes deletes what is left. Your Discord account does not vanish with it, but several ways of protecting it do:' },
+          { p: 'A new address here runs for 7 days. While it is live, the browser holding it can renew it, up to 7 days ahead, and each email is deleted 24 hours after it arrives. When time runs out, incoming mail is refused and a sweep that runs every 5 minutes deletes what is left. Your Discord account does not vanish with it, but several ways of protecting it do:' },
           { ul: [
             '<strong>Forgotten password.</strong> The instructions go to a mailbox nobody can open. Discord’s <a href="https://discord.com/terms">Terms of Service</a> say that without the account’s email or phone, it may not be able to restore your access or the servers you created.',
             '<strong>Moving to a better address.</strong> Discord’s <a href="https://support.discord.com/hc/en-us/articles/32557375603479-Discord-Login-Email-Troubleshooting-Guide">troubleshooting guide</a> says support cannot change the email and suggests asking your email provider for temporary access. We cannot reopen an expired inbox.',
-            '<strong>Undoing a takeover.</strong> Register on Monday at 09:00, press <strong>+ 24 hours</strong> once and walk away: the inbox closes on Tuesday at 09:00. If someone changes the account email on Wednesday, the reversal notice goes to a closed address and its 48 hours run out unread.',
+            '<strong>Undoing a takeover.</strong> Register on Monday at 09:00 and walk away: the inbox closes the following Monday at 09:00. If someone changes the account email that Wednesday, the reversal notice goes to a closed address and its 48 hours run out unread.',
           ] },
-          { p: 'Keeping the inbox alive would mean returning to the same tab at least once a day for as long as you keep the account. One missed day ends it.' },
+          { p: 'Keeping the inbox alive would mean returning to the same browser at least once a week for as long as you keep the account. One missed week ends it.' },
         ],
       },
       {
@@ -1418,7 +1418,7 @@ export const guides: UseCaseGuide[] = [
         heading: 'Already used a temporary address? Move while it is open',
         blocks: [
           { ol: [
-            'In the tab holding the inbox, press <strong>+ 24 hours</strong> and leave that tab open.',
+            'In the browser holding the inbox, press <strong>Renew 7 days</strong> and stay in that browser.',
             'On desktop or browser, open <strong>User Settings</strong> with the cog, stay on <strong>My Account</strong> and press <strong>Edit</strong> beside your email. On mobile, open <strong>Account</strong> and tap the current address.',
             'Follow the pop-up, reading anything Discord sends to the temporary inbox as you go.',
             'Open the lasting mailbox and complete the verification message sent there.',
@@ -1469,7 +1469,7 @@ export const guides: UseCaseGuide[] = [
         heading: 'Sign-up and email errors, and what they mean',
         blocks: [
           { ul: [
-            '<strong>Invalid email:</strong> Discord suggests waiting 24 hours before using the same address again, then contacting support. A temporary inbox needs time added partway through that wait, or it is gone before you can retry.',
+            '<strong>Invalid email:</strong> Discord suggests waiting 24 hours before using the same address again, then contacting support. A 7-day address outlasts that wait, but a 10-minute one does not unless you add time.',
             '<strong>Email is already registered:</strong> an address can be tied to <a href="https://support.discord.com/hc/en-us/articles/360043677651--Email-is-Already-Registered-Errors">only one account</a>. Log in to that account instead.',
             '<strong>Email does not exist:</strong> no account uses what you typed. Check the spelling, or log in with your phone number.',
             '<strong>Changing your email too fast:</strong> wait 24 hours before trying again.',
@@ -1521,7 +1521,7 @@ export const guides: UseCaseGuide[] = [
       'Temp mail for Facebook is risky: you get one personal account and resets go to that address. See what expiry breaks and how to move your email.',
     reviewed: '2026-12-22',
     intro:
-      'Do not put your Facebook account on a temporary address. Facebook’s terms tell you to create only one account, and that account leans on its email or phone number for password resets and security alerts. A temporary inbox can receive a confirmation link only while it is open: 10 minutes at first, and never more than 24 hours ahead. We have not tested whether Facebook delivers to our domain. If you already signed up that way, the steps to move are below.',
+      'Do not put your Facebook account on a temporary address. Facebook’s terms tell you to create only one account, and that account leans on its email or phone number for password resets and security alerts. A temporary inbox can receive a confirmation link only while it is open: 7 days at first, and never more than 7 days ahead. We have not tested whether Facebook delivers to our domain. If you already signed up that way, the steps to move are below.',
     sections: [
       {
         id: 'facebook-signup',
@@ -1549,14 +1549,14 @@ export const guides: UseCaseGuide[] = [
         id: 'facebook-expiry',
         heading: 'What happens when the temporary inbox expires',
         blocks: [
-          { p: 'On InboxForNow, the clock starts at 10 minutes. Adding time never leaves more than 24 hours remaining. After it runs out, new mail bounces and a cleanup job that runs every 5 minutes removes the mailbox and its messages. The Facebook account is separate, so here is what is left stranded:' },
+          { p: 'On InboxForNow, the clock starts at 7 days, and renewing never leaves more than 7 days remaining. A Facebook alert is deleted 24 hours after it arrives, even sooner than the address. After the clock runs out, new mail bounces and a cleanup job that runs every 5 minutes removes the mailbox. The Facebook account is separate, so here is what is left stranded:' },
           { ul: [
             '<strong>An unconfirmed signup.</strong> The confirmation link disappears with the inbox, and you would have to put a different contact on the account.',
             '<strong>Password reset links.</strong> They are sent to a mailbox that no longer exists.',
             '<strong>Login alerts.</strong> Someone else signing in would not produce a warning you can read.',
             '<strong>Recovery.</strong> Facebook has a route for people without their email, but it asks you to prove the account is yours and its help page does not promise success.',
           ] },
-          { p: 'Say you sign up at 18:00 on a Friday and press <strong>+ 24 hours</strong> straight away. The inbox closes at 18:00 on Saturday. If you forget your password the following Friday evening, it has been gone for six days. Holding it open for a year would take at least 365 extensions from the same tab, with no day missed.' },
+          { p: 'Say you sign up at 18:00 on a Friday. The inbox closes at 18:00 the next Friday. If you forget your password the Thursday after that, it has been gone for six days. Holding it open for a year would take at least 52 renewals from the same browser, with no week missed.' },
         ],
       },
       {
@@ -1588,7 +1588,7 @@ export const guides: UseCaseGuide[] = [
         id: 'facebook-move',
         heading: 'Signed up with temp mail? Move it while the inbox is open',
         blocks: [
-          { p: 'Press <strong>+ 24 hours</strong> first and keep that tab open. Then pick the route that matches your account.' },
+          { p: 'Press <strong>Renew 7 days</strong> first and stay in that browser. Then pick the route that matches your account.' },
           { p: '<strong>Not confirmed yet:</strong> Facebook documents a fix for a <a href="https://www.facebook.com/help/211541112212070">wrong signup email</a> which, in our reading, suits this case too. Go to <code>facebook.com/confirmemail.php</code>, choose <strong>Update Contact Info</strong>, enter a lasting email or mobile number, click <strong>Add</strong> and confirm it.' },
           { p: '<strong>Already confirmed</strong>, on a computer:' },
           { ol: [
@@ -1693,7 +1693,7 @@ export const guides: UseCaseGuide[] = [
         id: 'slack-expiry',
         heading: 'What an expired inbox costs you in Slack',
         blocks: [
-          { p: 'An inbox here opens with 10 minutes on the clock. While it is live you can add time, never beyond 24 hours from the present. After that it refuses new mail, and a sweep running every 5 minutes erases it. A Slack account normally has to last much longer. The damage depends on your role:' },
+          { p: 'An address here opens with 7 days on the clock. While it is live you can renew it, never beyond 7 days from the present, and each email is deleted 24 hours after it arrives. After that it refuses new mail, and a sweep running every 5 minutes erases it. A Slack account normally has to last much longer. The damage depends on your role:' },
           { ul: [
             '<strong>Invited member:</strong> on a device that is already signed in you may carry on for a while. The next emailed code or password reset has nowhere to land.',
             '<strong>Guest or contractor:</strong> the person who invited you can send a new invitation to a different address, which may mean starting again with a new account.',
@@ -1745,7 +1745,7 @@ export const guides: UseCaseGuide[] = [
         blocks: [
           { p: 'Slack’s <a href="https://slack.com/help/articles/207262907-Change-your-email-address">email change steps</a> ask for your password, so deal with that first.' },
           { ol: [
-            'Add time to the inbox with the <strong>+ 24 hours</strong> button further down this page.',
+            'Add time to the inbox with the <strong>Renew 7 days</strong> button further down this page.',
             'No password yet? Choose the reset option in your Slack account settings while the temporary inbox can still receive the link.',
             'Open my.slack.com/account, expand <strong>Email Address</strong>, enter your password and the new address, then select <strong>Update Email</strong>.',
             'In the new mailbox, open the message titled “Confirm your new email address” and confirm it.',
@@ -1837,7 +1837,7 @@ export const guides: UseCaseGuide[] = [
         id: 'telegram-expiry',
         heading: 'What goes wrong once the temporary address dies',
         blocks: [
-          { p: 'InboxForNow gives a new address 10 minutes. Extensions are possible while it is still running, up to a ceiling of 24 hours ahead, and expired inboxes are purged by a job that runs every 5 minutes. Telegram, on the other hand, deletes an unused account only after <a href="https://telegram.org/faq">18 months offline</a> by default. The mismatch shows up like this:' },
+          { p: 'InboxForNow gives a new address 7 days. Renewal is possible while it is still running, up to a ceiling of 7 days ahead. A recovery email is deleted 24 hours after it arrives, and expired inboxes are purged by a job that runs every 5 minutes. Telegram, on the other hand, deletes an unused account only after <a href="https://telegram.org/faq">18 months offline</a> by default. The mismatch shows up like this:' },
           { ul: [
             '<strong>Expired login email:</strong> the next code is sent to a dead address. The app’s own wording says you can <a href="https://translations.telegram.org/en/android/login/LoginEmailResetMessage">change the login email from another device that is signed in</a>; otherwise you can reset it with an SMS code after a waiting period shown on screen.',
             '<strong>Paid reset in some countries:</strong> Telegram’s app text also says that where SMS is expensive, resetting by SMS can <a href="https://translations.telegram.org/en/ios/login/Login.Email.PremiumRequiredText">require a Telegram Premium account</a>.',
@@ -1950,7 +1950,7 @@ export const guides: UseCaseGuide[] = [
         id: 'epic-expiry',
         heading: 'What an expired inbox takes away',
         blocks: [
-          { p: 'Here is the clock on our side. A new inbox lasts 10 minutes, you can push that out to at most 24 hours from the current time while it is still open, and a cleanup task that runs every 5 minutes removes inboxes whose time is up, messages included. Attachments are dropped on arrival, so this is no place to file a receipt either.' },
+          { p: 'Here is the clock on our side. A new address lasts 7 days, you can renew it to at most 7 days from the current time while it is still open, and each email is deleted 24 hours after it arrives. A cleanup task that runs every 5 minutes removes inboxes whose time is up. Attachments are dropped on arrival, so this is no place to file a receipt either.' },
           { p: 'Picture a normal sequence. You sign up on a Friday evening, read one confirmation and close the tab. Three weeks later you sign in on a friend’s console, or you forget the password after a school break. Most online services answer both moments by writing to the address on file. That address now rejects mail, and nobody, including us, can bring it back.' },
           { ul: [
             '<strong>A code sent by email</strong> has no destination.',
@@ -2004,7 +2004,7 @@ export const guides: UseCaseGuide[] = [
         blocks: [
           { ol: [
             'Stay signed in wherever you are, and open the inbox tab if it still exists.',
-            'Press <strong>+ 24 hours</strong> on the inbox further down this page before touching the account.',
+            'Press <strong>Renew 7 days</strong> on the inbox further down this page before touching the account.',
             'Find the email setting in your Epic account and enter a mailbox you own.',
             'Read any approval message in whichever inbox receives it, old or new.',
             'Sign out and back in, then request one password reset to prove that mail reaches the new address.',
@@ -2071,7 +2071,7 @@ export const guides: UseCaseGuide[] = [
         id: 'roblox-expiry',
         heading: 'What happens when a temporary inbox runs out',
         blocks: [
-          { p: 'On InboxForNow an address lives for 10 minutes unless someone extends it, and no extension reaches more than 24 hours ahead. When the time is up the address stops taking mail, and a clean-up every 5 minutes deletes what was in it. There is no archive and no way for a parent to reopen it later.' },
+          { p: 'On InboxForNow an address lives for 7 days unless someone renews it, and no renewal reaches more than 7 days ahead. A message to a parent is deleted 24 hours after it arrives. When the time is up the address stops taking mail, and a clean-up every 5 minutes deletes what was in it. There is no archive and no way for a parent to reopen it later.' },
           { ul: [
             '<strong>A linking email sent after expiry</strong> never reaches the adult, so the controls are not set up.',
             '<strong>A parent account built on a dead address</strong> loses the updates meant to keep that adult informed.',
@@ -2121,7 +2121,7 @@ export const guides: UseCaseGuide[] = [
         blocks: [
           { ol: [
             'Do this now, on a device where the account is still signed in, and do not log out.',
-            'If the temporary inbox is open, press <strong>+ 24 hours</strong> on the inbox further down this page, in case a confirmation goes there.',
+            'If the temporary inbox is open, press <strong>Renew 7 days</strong> on the inbox further down this page, in case a confirmation goes there.',
             'Open Settings, then Account Info, and replace the email with a parent’s or another lasting one.',
             'Open the message Roblox sends to confirm the change, in whichever mailbox receives it.',
             'Add a passkey, save backup codes and link the parent account.',
@@ -2191,7 +2191,7 @@ export const guides: UseCaseGuide[] = [
         id: 'twitch-expiry',
         heading: 'What an expired inbox breaks, in order',
         blocks: [
-          { p: 'First, the numbers for this inbox: it starts with 10 minutes, can be topped up while live to a maximum of 24 hours ahead, and is wiped by a job that runs every 5 minutes once it lapses. Twitch accounts have no such deadline, so the failures show up later.' },
+          { p: 'First, the numbers for this inbox: it starts with 7 days, can be renewed while live to a maximum of 7 days ahead, and is wiped by a job that runs every 5 minutes once it lapses. Each email goes sooner, 24 hours after it arrives. Twitch accounts have no such deadline, so the failures show up later.' },
           { ul: [
             '<strong>Next week:</strong> you log in on a phone or a new computer and the code goes to an address that no longer exists.',
             '<strong>After clearing cookies:</strong> Twitch says a familiar device can be asked to verify again, so “I never log out” is not protection.',
@@ -2243,7 +2243,7 @@ export const guides: UseCaseGuide[] = [
         blocks: [
           { ol: [
             'Do not sign out, and do not clear cookies.',
-            'Extend the inbox if it is still alive, using <strong>+ 24 hours</strong> on the panel below.',
+            'Extend the inbox if it is still alive, using <strong>Renew 7 days</strong> on the panel below.',
             'Visit twitch.tv/settings/security and change the email to a lasting one.',
             'Verify the new address from its own mailbox.',
             'Add a phone number as a second route back, then consider two-factor authentication and save its backup codes.',
@@ -2319,7 +2319,7 @@ export const guides: UseCaseGuide[] = [
         id: 'paypal-expiry',
         heading: 'What an expired inbox can cost you',
         blocks: [
-          { p: 'InboxForNow is built to forget. Addresses begin with 10 minutes on them; you may stretch that while the inbox is live, but never past 24 hours from that moment. Once the time runs out, mail is refused and a purge every 5 minutes removes what was stored. On a payment account the consequences are financial:' },
+          { p: 'InboxForNow is built to forget. Addresses begin with 7 days on them; you may renew that while the inbox is live, but never past 7 days from that moment, and each email is deleted 24 hours after it arrives. Once the time runs out, mail is refused and a purge every 5 minutes removes what was stored. On a payment account the consequences are financial:' },
           { ul: [
             '<strong>A payment you did not make goes unseen.</strong> The notice that should have warned you bounces.',
             '<strong>Reporting windows keep running.</strong> The agreement says that if you do not report an unauthorised transfer within 60 days of the statement, you may not get back money lost after that, where earlier notice could have stopped it.',
@@ -2440,7 +2440,7 @@ export const guides: UseCaseGuide[] = [
         id: 'stripe-expiry',
         heading: 'What an expired inbox does to a Stripe account',
         blocks: [
-          { p: 'Our inboxes are short-lived by design. Each one opens with 10 minutes, accepts extensions only while alive and only up to 24 hours out, and is cleared by a task that runs every 5 minutes after expiry. Against a business account that means:' },
+          { p: 'Our inboxes are short-lived by design. Each one opens with 7 days, accepts renewals only while alive and only up to 7 days out, and is cleared by a task that runs every 5 minutes after expiry. A Stripe notice is deleted 24 hours after it arrives. Against a business account that means:' },
           { ul: [
             '<strong>Verification links have nowhere to go,</strong> so a routine change of details can stall.',
             '<strong>Bounces can stick.</strong> Stripe says that after a message bounces it <a href="https://support.stripe.com/questions/not-receiving-email-sent-from-stripe">might stop sending to that address</a>.',
@@ -2569,7 +2569,7 @@ export const guides: UseCaseGuide[] = [
         id: 'claude-expiry',
         heading: 'What you lose when the inbox expires',
         blocks: [
-          { p: 'A new inbox on this site counts down from 10 minutes. You can add time while it is open, to no more than 24 hours ahead, and after it lapses a clean-up running every 5 minutes erases it. Now put a Claude account on top of that timer:' },
+          { p: 'A new address on this site counts down from 7 days. You can renew it while it is open, to no more than 7 days ahead, and each email is deleted 24 hours after it arrives. After the address lapses a clean-up running every 5 minutes erases it. Now put a Claude account on top of that timer:' },
           { ul: [
             '<strong>Signed out, new phone or cleared browser:</strong> the login link goes to an address that rejects mail.',
             '<strong>Saved conversations and projects:</strong> they stay in an account you can no longer get into.',
@@ -2699,7 +2699,7 @@ export const guides: UseCaseGuide[] = [
         id: 'gemini-expiry',
         heading: 'What an expired inbox breaks',
         blocks: [
-          { p: 'Here an address begins with 10 minutes. While it is running you can add time, though never more than 24 hours from the current moment, and our scheduled clean-up, which runs every 5 minutes, then deletes expired inboxes and their mail. A Google Account outlives that by years.' },
+          { p: 'Here an address begins with 7 days. While it is running you can renew it, though never more than 7 days from the current moment, and each email is deleted 24 hours after it arrives. Our scheduled clean-up, which runs every 5 minutes, then deletes expired inboxes. A Google Account outlives that by years.' },
           { ul: [
             '<strong>Security alerts arrive nowhere,</strong> so a stranger’s sign-in can pass unnoticed.',
             '<strong>Verification prompts stall</strong> if Google asks you to confirm the address again.',

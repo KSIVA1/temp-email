@@ -14,8 +14,8 @@ const popular = ['discord', 'reddit', 'chatgpt', 'github', 'steam', 'twitter', '
   .map((s) => platformMap[s])
   .filter(Boolean);
 
-const title = 'InboxForNow – Free 10-Minute Temporary Email Inbox';
-const description = 'Copy a temporary address and read incoming email on this page. No signup. Extend the 10-minute inbox if a message is delayed, or delete it when done.';
+const title = 'InboxForNow – Free Temporary Email, 7 Days or 10 Minutes';
+const description = 'Copy a temporary address and read incoming email on this page. No signup. Keep the address for 7 days, choose a 10-minute inbox, or delete it when done.';
 
 const webAppJsonLd = {
   '@context': 'https://schema.org',
@@ -35,7 +35,9 @@ const webAppJsonLd = {
   featureList: [
     'Instant disposable email address on page load',
     'Receive email with automatic inbox polling',
-    '10-minute inbox timer with extensions up to 24 hours remaining',
+    'Address kept for 7 days in your browser and renewable while live',
+    'Optional 10-minute address that only the current tab can open',
+    'Each email deleted 24 hours after it arrives',
     'Access ends at expiry; scheduled cleanup removes expired inboxes every 5 minutes',
     'Sanitized HTML email rendering with external images blocked',
     'Installable as a Progressive Web App',
@@ -134,7 +136,7 @@ const breadcrumbJsonLd = {
           <div class="foot__base">
             <span>© <span id="year">2026</span> InboxForNow</span>
             <span class="foot__sep" aria-hidden="true">·</span>
-            <span>Built on Cloudflare Workers · receive-only · no IP logs</span>
+            <span>Built on Cloudflare Workers · receive-only · IP addresses never stored</span>
             <span class="foot__sep" aria-hidden="true">·</span>
             <span>We use localStorage to remember your theme. We do not set tracking cookies.</span>
           </div>

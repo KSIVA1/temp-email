@@ -14,4 +14,19 @@ describe('Cron Worker', () => {
     expect(env.DB.table('inboxes').map((row) => row.id)).toEqual(['live']);
     expect(env.DB.table('messages')).toHaveLength(0);
   });
+
+  it('purges finished rate-limit windows, raw-IP keys left by older versions, and old salts', async () => {
+    const env = createTestEnv();
+    const window = Math.floor(Date.now() / 3_600_000) * 3_600_000;
+    const today = new Date().toISOString().slice(0, 10);
+    await env.DB.exec(`INSERT INTO rate_limits (key, window_start, count) VALUES ('inbox:203.0.113.10', ${window - 3_600_000}, 1)`);
+    await env.DB.exec(`INSERT INTO rate_limits (key, window_start, count) VALUES ('inbox:current', ${window}, 1)`);
+    await env.DB.exec("INSERT INTO rate_limit_salts (day, salt) VALUES ('2020-01-01', 'old')");
+    await env.DB.exec(`INSERT INTO rate_limit_salts (day, salt) VALUES ('${today}', 'current')`);
+
+    await worker.scheduled({} as ScheduledController, env, {} as ExecutionContext);
+
+    expect(env.DB.table('rate_limits').map((r) => r.key)).toEqual(['inbox:current']);
+    expect(env.DB.table('rate_limit_salts').map((r) => r.salt)).toEqual(['current']);
+  });
 });

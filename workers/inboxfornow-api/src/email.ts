@@ -1,6 +1,9 @@
 import PostalMime from 'postal-mime';
 import { detectOTP, previewFromHtml, sanitizeMessageHtml } from './mail';
-import type { Env, InboxRow } from './types';
+import { looksIssued } from './address';
+import { MESSAGE_TTL_MS } from './lifetime';
+import { utcDay } from './rate-limit';
+import type { Env, InboxRow, MailOutcome } from './types';
 
 type EmailLike = ForwardableEmailMessage & {
   raw?: ReadableStream<Uint8Array> | ArrayBuffer | string;
@@ -19,6 +22,7 @@ export async function handleEmail(message: EmailLike, env: Env): Promise<void> {
   ).bind(localPart, domain, Date.now()).first<InboxRow>();
   if (!inbox) {
     message.setReject('Inbox not found or expired');
+    await countMail(env, looksIssued(localPart) ? 'expired_address' : 'unknown_address');
     return;
   }
 
@@ -43,9 +47,10 @@ export async function handleEmail(message: EmailLike, env: Env): Promise<void> {
     previewFromHtml(sanitized.html),
     otp,
     now,
-    inbox.expires_at,
+    Math.min(inbox.expires_at, now + MESSAGE_TTL_MS),
   ).run();
   await env.DB.prepare('UPDATE domains SET last_inbound_at = ? WHERE name = ?').bind(now, inbox.domain).run();
+  await countMail(env, 'delivered');
 
   console.log(JSON.stringify({
     event: 'message-received',
@@ -58,6 +63,17 @@ export async function handleEmail(message: EmailLike, env: Env): Promise<void> {
     inboxId: inbox.id,
     count: sanitized.stripCount,
   }));
+}
+
+// Counting is best effort: it must never turn a delivered message into a failure.
+async function countMail(env: Env, outcome: MailOutcome): Promise<void> {
+  try {
+    await env.DB.prepare(
+      'INSERT INTO mail_daily (day, outcome, count) VALUES (?, ?, 1) ON CONFLICT (day, outcome) DO UPDATE SET count = count + 1',
+    ).bind(utcDay(Date.now()), outcome).run();
+  } catch (error) {
+    console.log(JSON.stringify({ event: 'mail-count-error', error: error instanceof Error ? error.message : String(error) }));
+  }
 }
 
 async function readRaw(message: EmailLike): Promise<ArrayBuffer | string> {

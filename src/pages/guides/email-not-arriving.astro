@@ -21,8 +21,8 @@ const faqs = [
     <h2>Four checks before you request another code</h2>
     <ol>
       <li><strong>Copy the live address again.</strong> Wait until the inbox has connected and use its Copy button. Compare the full address with the recipient in the signup form. A screenshot, remembered address, or address from a previous session may belong to a different inbox.</li>
-      <li><strong>Check the timer.</strong> New inboxes start with 10 minutes. Extend an active inbox before it expires. After expiry the service stops access, even if cleanup has not run yet. Generating another address does not restore the old inbox.</li>
-      <li><strong>Look for a connection error.</strong> Keep the inbox tab open and connected. The app checks for messages every three seconds while polling is active; that is a check interval, not a delivery promise. A connection error means the browser may be unable to retrieve mail that has already arrived.</li>
+      <li><strong>Check the timer.</strong> A new address lasts 7 days, or 10 minutes if you chose the short one. Renew it before it expires. Each email is deleted 24 hours after it arrives. After expiry the service stops access, even if cleanup has not run yet. Generating another address does not restore the old inbox.</li>
+      <li><strong>Look for a connection error.</strong> Keep the inbox tab open and connected. The app checks for messages every three seconds while you are using the page, and every 30 seconds once it has been idle for ten minutes; that is a check interval, not a delivery promise. A connection error means the browser may be unable to retrieve mail that has already arrived.</li>
       <li><strong>Read the sending site’s response.</strong> “Invalid email” or “disposable address not allowed” is an address-policy problem, not a slow inbox. Use an address supported by that service. New address can generate another mailbox on the same domain.</li>
     </ol>
     <p class="note">Avoid repeatedly requesting codes. A sender may rate-limit resends or invalidate older codes. Follow that service’s instructions and use the newest valid message when it arrives.</p>
@@ -34,7 +34,7 @@ const faqs = [
       <tbody>
         <tr><td>The form rejects the address immediately</td><td>Check for a typo and the site’s email policy. The inbox cannot override a sender’s domain block or phone requirement.</td></tr>
         <tr><td>The site says “sent,” but the inbox is empty</td><td>Confirm the recipient and expiry. “Sent” can mean queued by the application; it does not prove delivery to this inbox.</td></tr>
-        <tr><td>The inbox shows a connection error</td><td>Check your connection and whether a browser extension or network filter blocks the API. Use Retry to reconnect. Reloading this tab also checks the same inbox when session storage is available, without extending its timer. Wait for a working address before requesting a message.</td></tr>
+        <tr><td>The inbox shows a connection error</td><td>Check your connection and whether a browser extension or network filter blocks the API. Use Retry to reconnect. Reloading also checks the same inbox when browser storage is available, without extending its timer. Wait for a working address before requesting a message.</td></tr>
         <tr><td>The message arrived, but images or formatting are missing</td><td>This is a rendering limit. InboxForNow strips images, scripts, styles, forms, and attachments from received mail. Put important instructions and codes in text.</td></tr>
         <tr><td>A code arrived, but the website rejects it</td><td>Check the code’s age, recipient account, and whether a later resend replaced it. The sender controls code validity.</td></tr>
         <tr><td>A verification link opens but cannot sign you in</td><td>Check the sender’s session or same-browser requirements. An inbox is a receiver; it cannot repair an expired or account-specific login link.</td></tr>
@@ -56,13 +56,13 @@ const faqs = [
   <section id="wait">
     <h2>How long to wait before trying again</h2>
     <p>Verification emails often arrive within a minute. If nothing appears after two or three minutes, check the sender’s screen for errors before resending; each resend can invalidate the previous code.</p>
-    <p>Longer delays usually mean the sender received a temporary failure and scheduled a retry. The SMTP standard, <a href="https://www.rfc-editor.org/rfc/rfc5321#section-4.5.4.1">RFC 5321</a>, recommends waiting at least 30 minutes between retries and keeping a message queued for several days. A retried message can therefore arrive long after a 10-minute inbox has expired. If a sender is slow, extend the inbox while it is still active rather than opening a new one, because a new address will not receive mail sent to the old one.</p>
+    <p>Longer delays usually mean the sender received a temporary failure and scheduled a retry. The SMTP standard, <a href="https://www.rfc-editor.org/rfc/rfc5321#section-4.5.4.1">RFC 5321</a>, recommends waiting at least 30 minutes between retries and keeping a message queued for several days. A retried message can therefore arrive long after a 10-minute inbox has expired, which is why our default address lasts 7 days. If a sender is slow, keep the same address rather than opening a new one, because a new address will not receive mail sent to the old one.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Time since request</th><th scope="col">What to do</th></tr></thead>
       <tbody>
         <tr><td>Under 1 minute</td><td>Keep the inbox open and connected. Do not resend yet.</td></tr>
         <tr><td>1 to 3 minutes</td><td>Confirm the recipient on the sender’s screen and look for a rejection message.</td></tr>
-        <tr><td>3 to 10 minutes</td><td>Extend the inbox, then use the sender’s resend option once.</td></tr>
+        <tr><td>3 to 10 minutes</td><td>Check that the timer has time left, then use the sender’s resend option once.</td></tr>
         <tr><td>Over 10 minutes</td><td>Assume the sender blocks or delays the domain. Use an address that service supports.</td></tr>
       </tbody>
     </table></div>
@@ -83,7 +83,7 @@ const faqs = [
   <section id="limits">
     <h2>What a temporary inbox can and cannot fix</h2>
     <p>InboxForNow receives email only. It cannot send a reply, provide a phone number, forward mail to your permanent inbox, or restore expired messages. A sender can delay delivery or reject a disposable domain independently of this site.</p>
-    <p>The remaining timer can be extended up to 24 hours. Access ends at expiry; scheduled cleanup runs every five minutes. Neither the timer nor a successful inbox connection guarantees acceptance by a particular platform.</p>
+    <p>A 7-day address can be renewed while it is live, and a 10-minute one extends to at most 24 hours. Access ends at expiry; scheduled cleanup runs every five minutes. Neither the timer nor a successful inbox connection guarantees acceptance by a particular platform.</p>
     <p>For accounts with purchases, subscriptions, workspaces, or future recovery needs, use a permanent address or lasting alias. See <a href="/use-case/">platform-specific restrictions</a> before relying on temporary email.</p>
     <p>For Discord, use the <a href="/use-case/discord/#discord-email">Discord verification steps</a> to distinguish a missing email from phone or server requirements. For Facebook, the <a href="/use-case/facebook/#facebook-code">confirmation email checks</a> cover the Social tab and wrong-address fix. GitHub excludes disposable-address verification; the <a href="/use-case/github/#github-account">GitHub email guide</a> explains lasting account email and the separate noreply option for commit privacy. For ChatGPT, the <a href="/use-case/chatgpt/#chatgpt-code">login-code checks</a> list the senders OpenAI names. For Notion, work through the <a href="/use-case/notion/#notion-code">login-code checks</a>.</p>
   </section>

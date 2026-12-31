@@ -36,3 +36,11 @@ export type DomainRow = {
   added_at: number;
   last_inbound_at: number | null;
 };
+
+export type MailOutcome = 'delivered' | 'expired_address' | 'unknown_address';
+
+export type MailDailyRow = {
+  day: string;
+  outcome: MailOutcome;
+  count: number;
+};

@@ -20,7 +20,7 @@ const fixture = '<p>Verification code: 418229</p>\n<p><a href="https://example.c
       <li><a href="/">Open InboxForNow</a>, wait for the inbox to connect, and copy the generated address. Do not invent an address on the receiving domain: only created, unexpired inboxes can receive messages.</li>
       <li>Use your application’s staging environment and a synthetic test user. Send from a provider and domain you control. Remove real personal information, production credentials, and payment details from the fixture.</li>
       <li>Give the message a unique subject, for example <code>signup-smoke-01</code>. Record the recipient and send time so you can match the provider event with the inbox message.</li>
-      <li>Keep this tab open. Extend the initial 10-minute timer before expiry if your queue takes longer. Reloading this tab reconnects to the same active inbox when browser session storage is available; it does not reset the timer. New address deliberately selects a different mailbox.</li>
+      <li>Stay in the same browser. The address lasts 7 days, and each email is deleted 24 hours after it arrives. Reloading reconnects to the same active inbox when browser storage is available; it does not reset the timer. New address deliberately selects a different mailbox.</li>
     </ol>
   </section>
   <section id="alias">
@@ -29,7 +29,7 @@ const fixture = '<p>Verification code: 418229</p>\n<p><a href="https://example.c
     <div class="table-wrap"><table><thead><tr><th scope="col">What you need</th><th scope="col">InboxForNow address</th><th scope="col">Alias or plus address</th></tr></thead><tbody>
       <tr><td>Start a test</td><td>Open the page and copy the address; no account.</td><td>Needs a mailbox you control and a provider that supports the alias.</td></tr>
       <tr><td>A recipient your mail system has not seen</td><td>A new random address each time.</td><td>A new detail each time, all on one mailbox and domain.</td></tr>
-      <tr><td>Come back days later</td><td>No. The timer starts at 10 minutes and can reach at most 24 hours ahead.</td><td>Yes, for as long as you keep the mailbox.</td></tr>
+      <tr><td>Come back days later</td><td>Yes, within 7 days in the same browser, but each email is deleted after 24 hours.</td><td>Yes, for as long as you keep the mailbox.</td></tr>
       <tr><td>Attachments and full design</td><td>Attachments dropped, styling and images removed.</td><td>Shown however your mail client shows them.</td></tr>
       <tr><td>Form validation</td><td>Your app may block disposable domains. Test that rule on purpose.</td><td>Your app may reject the plus sign. That is worth testing too.</td></tr>
     </tbody></table></div>
@@ -97,7 +97,7 @@ const fixture = '<p>Verification code: 418229</p>\n<p><a href="https://example.c
     <p>From a checkout of this repository, run the same <code>npm run test:mail-fixtures</code> command above. On October 16, 2026, the three journey cases passed alongside the three MIME fixture cases:</p>
     <div class="table-wrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the test verifies</th></tr></thead><tbody>
       <tr><td>Signup and password reset</td><td>Login fails before verification. The current verification message activates the expected account. A newer reset request invalidates the older token; a consumed token cannot be replayed. The old password fails and the replacement password signs into that same account.</td></tr>
-      <tr><td>Independent token expiry</td><td>The teaching app’s five-minute token expires while the ten-minute test inbox remains readable. A received message is not proof that its action link is still valid.</td></tr>
+      <tr><td>Independent token expiry</td><td>The teaching app’s five-minute token expires while the test inbox remains readable. A received message is not proof that its action link is still valid.</td></tr>
       <tr><td>Concurrent accounts and missing mail</td><td>Two accounts receive and use their own messages. A bounded lookup for an unsent request fails instead of choosing an older message.</td></tr>
     </tbody></table></div>
     <p>Each response gives the test a request identifier; the email subject carries that identifier. Retrieval matches the exact subject in the correct inbox, then checks the processed link’s destination origin and action path before using its token. The final assertion checks account identity, not just a successful message fetch.</p>

@@ -23,7 +23,7 @@ interface Props {
 const {
   kicker  = 'Disposable inbox · live',
   heading = 'Free temporary email,<br/>ready when you are.',
-  sub     = 'Get a disposable email address without signing up. Receive one-time messages or test your own emails, with a 10-minute inbox you can extend.',
+  sub     = 'Get a disposable email address without signing up. Receive one-time messages or test your own emails. This browser keeps your address for 7 days, or pick a 10-minute one.',
   hideHero = false,
   headingLevel = 'h1',
 } = Astro.props;
@@ -71,6 +71,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         New address
       </button>
 
+      <button id="short-btn" class="btn btn--ghost btn--tiny" type="button" title="Only this tab can open it" disabled>
+        10-minute address
+      </button>
+
       <button id="qr-btn" class="btn btn--ghost btn--tiny" type="button" aria-expanded="false" aria-controls="qr-panel" disabled>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <rect x="3" y="3" width="7" height="7" rx="1"/>
@@ -83,7 +87,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 
       <div class="address__spacer"></div>
 
-      <div class="address__timer-inline" aria-live="polite" data-tour="timer">
+      <div id="timer" class="address__timer-inline" aria-live="polite" data-tour="timer">
         <span class="address__timer-label">Expires</span>
         <span class="address__clock" id="timer-clock">
           —
@@ -107,9 +111,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   <div class="address__controls">
     <span class="label address__controls-label">Extend</span>
     <div class="address__extend">
-      <button class="btn btn--tiny btn--ghost" type="button" data-extend="600" disabled>+ 10 min</button>
-      <button class="btn btn--tiny btn--ghost" type="button" data-extend="3600" disabled>+ 1 hour</button>
-      <button class="btn btn--tiny btn--ghost" type="button" data-extend="86400" disabled>+ 24 hours</button>
+      <button class="btn btn--tiny btn--ghost" type="button" data-extend="604800" data-extend-scope="browser" disabled>Renew 7 days</button>
+      <button class="btn btn--tiny btn--ghost" type="button" data-extend="600" data-extend-scope="tab" disabled hidden>+ 10 min</button>
+      <button class="btn btn--tiny btn--ghost" type="button" data-extend="3600" data-extend-scope="tab" disabled hidden>+ 1 hour</button>
+      <button class="btn btn--tiny btn--ghost" type="button" data-extend="86400" data-extend-scope="tab" disabled hidden>+ 24 hours</button>
     </div>
     <button class="btn btn--tiny btn--danger-ghost" type="button" id="burn-btn" aria-label="Destroy this inbox now" disabled>
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -120,7 +125,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   </div>
 
   {turnstileSiteKey && (
-    <div id="turnstile-widget" class="turnstile-hidden" data-sitekey={turnstileSiteKey}></div>
+    <>
+      <div id="turnstile-widget" class="address__check" data-sitekey={turnstileSiteKey}></div>
+      <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+    </>
   )}
 
   <ul class="address__notes" aria-label="Promises">
@@ -140,7 +148,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <span><strong>Access ends</strong> when the timer expires. Expired mail is removed by cleanup every 5 minutes.</span>
+      <span><strong>Mail goes after 24 hours.</strong> The address stays for 7 days unless you delete it. Cleanup runs every 5 minutes.</span>
     </li>
   </ul>
 
@@ -155,14 +163,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     gap: var(--sp-5);
   }
 
-  .turnstile-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
+  .address__check:empty { display: none; }
+  .address__extend .btn[hidden] { display: none; }
 
   .address__h {
     font-size: var(--fs-h1);
@@ -289,6 +291,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   }
   @keyframes blink { 50% { opacity: 0.2; } }
 
+  /* Red means it is about to end. A week-long address is not urgent. */
+  .address__timer-inline.is-calm { background: var(--surface-2); border-color: var(--border); }
+  .is-calm .address__timer-label { color: var(--text-2); }
+  .is-calm .address__clock { color: var(--text); }
+
   /* QR */
   .address__qr[hidden] { display: none !important; }
   .address__qr {
@@ -377,13 +384,13 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   }
   .history[hidden] { display: none; }
 
-  .history__head {
+  .history :global(.history__head) {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: var(--sp-3);
   }
-  .history__clear {
+  .history :global(.history__clear) {
     appearance: none;
     background: transparent;
     border: 0;
@@ -395,12 +402,12 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     border-radius: var(--r-xs);
     transition: color .15s ease, background-color .15s ease;
   }
-  .history__clear:hover {
+  .history :global(.history__clear:hover) {
     color: var(--text);
     background: var(--surface-2);
   }
 
-  .history__list {
+  .history :global(.history__list) {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -408,7 +415,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     flex-direction: column;
     gap: 0.3rem;
   }
-  .history__item {
+  .history :global(.history__item) {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -419,18 +426,18 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     border-radius: var(--r-md);
     transition: border-color .15s ease, background-color .15s ease;
   }
-  .history__item:hover {
+  .history :global(.history__item:hover) {
     border-color: var(--border-strong);
     background: var(--surface-2);
   }
-  .history__main {
+  .history :global(.history__main) {
     display: flex;
     flex-direction: column;
     gap: 0.05rem;
     min-width: 0;
     flex: 1 1 auto;
   }
-  .history__addr {
+  .history :global(.history__addr) {
     font-family: var(--ff-mono);
     font-size: 0.8125rem;
     color: var(--text-2);
@@ -439,16 +446,16 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .history__when {
+  .history :global(.history__when) {
     font-size: 0.7rem;
     color: var(--text-3);
   }
-  .history__actions {
+  .history :global(.history__actions) {
     display: inline-flex;
     gap: 0.25rem;
     flex-shrink: 0;
   }
-  .history__remove {
+  .history :global(.history__remove) {
     appearance: none;
     background: transparent;
     border: 1px solid transparent;
@@ -461,7 +468,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     place-items: center;
     transition: color .15s ease, background-color .15s ease, border-color .15s ease;
   }
-  .history__remove:hover {
+  .history :global(.history__remove:hover) {
     color: var(--danger);
     background: var(--danger-soft);
     border-color: color-mix(in srgb, var(--danger) 30%, transparent);

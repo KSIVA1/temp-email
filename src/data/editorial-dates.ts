@@ -3,7 +3,7 @@ import { platforms } from './platforms';
 // Dates of substantive published content changes, never the time of a rebuild.
 // Update only the affected routes when their visible content changes.
 export const editorialDates: Record<string, string> = {
-  '/': '2026-12-21',
+  '/': '2026-12-31',
   '/use-case/': '2026-12-22',
   // Inbox pages gained manual receiving checks and successful-check feedback.
   ...Object.fromEntries(platforms.map(p => [`/use-case/${p.slug}/`, '2026-10-14'])),
@@ -31,11 +31,11 @@ export const editorialDates: Record<string, string> = {
   '/use-case/stripe/': '2026-12-23',
   '/use-case/claude/': '2026-12-23',
   '/use-case/gemini/': '2026-12-23',
-  '/privacy/': '2026-10-11',
+  '/privacy/': '2026-12-31',
   '/terms/': '2026-10-09',
   '/guides/': '2026-12-22',
   '/guides/edu-temp-mail/': '2026-12-22',
   '/guides/email-not-arriving/': '2026-12-22',
   '/guides/testing-signup-emails/': '2026-12-23',
-  '/about/': '2026-10-11',
+  '/about/': '2026-12-31',
 };

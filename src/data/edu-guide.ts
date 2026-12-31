@@ -141,8 +141,8 @@ export const eduGuide: {
       blocks: [
         { ol: [
           '<a href="/">Open the inbox</a>. An address at <code>veqla.com</code> is created without an account or your name.',
-          'Copy the address into the permitted form and keep the tab open while you wait.',
-          'The timer starts at 10 minutes. You can add 10 minutes, 1 hour or 24 hours while the inbox is active, with at most 24 hours remaining.',
+          'Copy the address into the permitted form, then return to this browser to read the reply.',
+          'The address lasts 7 days and can be renewed while it is active. Each email is deleted 24 hours after it arrives.',
           'Read the message or copy the code. Images, styles, scripts, forms and attachments are removed, and you cannot reply or forward.',
           'Delete the inbox when done. Otherwise access ends at expiry, and a cleanup job that runs every 5 minutes hard-deletes the stored mail.',
         ] },

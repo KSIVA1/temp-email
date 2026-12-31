@@ -2,7 +2,8 @@
 //  InboxForNow — client interactivity
 //  Live inbox connections; demo messages are limited to development builds.
 // ─────────────────────────────────────────────────────────────────────────
-import { createInboxSession } from '~/lib/inbox-session';
+import { createInboxSession, isMissing, type InboxLifetime, type InboxScope } from '~/lib/inbox-session';
+import { TurnstileError, turnstileToken } from '~/lib/turnstile';
 
 type Mail = {
   id: string;
@@ -12,6 +13,7 @@ type Mail = {
   preview: string;
   bodyHtml: string;     // assumed already sanitized server-side
   receivedAt: number;   // epoch ms
+  expiresAt?: number;   // the server deletes it then, often before the address ends
   read: boolean;
   otp?: string;         // extracted code if detected
 };
@@ -24,10 +26,12 @@ type ApiMessage = {
   preview: string;
   bodyHtml: string;
   receivedAt: number;
+  expiresAt?: number;
   otp?: string;
 };
 
 type HistoryEntry = {
+  id?: string;          // present while a seven-day address can be reopened
   address: string;
   createdAt: number;
   expiredAt: number;
@@ -42,6 +46,11 @@ const API_BASE = import.meta.env.PUBLIC_API_BASE || 'https://api.inboxfornow.com
 const IS_DEV = import.meta.env.DEV;
 
 const HISTORY_MAX = 5;
+const LIFETIME_SECONDS: Record<InboxLifetime, number> = { week: 604_800, short: 600 };
+// A seven-day inbox can sit open for days, so slow down once nobody is using it.
+const POLL_MS = 3000;
+const IDLE_POLL_MS = 30_000;
+const IDLE_AFTER_MS = 600_000;
 // Read whatever <title> the page shipped with — so per-page titles
 // (e.g. "Temporary email for Discord — InboxForNow") are preserved when
 // we slap an unread-count prefix on top of them.
@@ -55,6 +64,7 @@ const state = {
   domain: '',
   createdAt: Date.now(),
   expiresAt: 0,
+  scope: 'browser' as InboxScope,
   phase: 'connecting' as 'connecting' | 'ready' | 'unavailable' | 'expired',
   mail: [] as Mail[],
   qrShown: false,
@@ -71,8 +81,11 @@ let consecutiveErrors = 0;
 let connectionBusy = false;
 let pollingInboxId = '';
 let lastSuccessfulCheck = 0;
+let lastActivity = Date.now();
+let lastPoll = 0;
 const inboxSession = createInboxSession({
-  storage: (() => { try { return sessionStorage; } catch { return undefined; } })(),
+  tabStorage: (() => { try { return sessionStorage; } catch { return undefined; } })(),
+  browserStorage: (() => { try { return localStorage; } catch { return undefined; } })(),
   readInbox: async id => (await apiFetch(`/api/inbox/${encodeURIComponent(id)}`)).json(),
   createInbox,
 });
@@ -210,11 +223,13 @@ function renderAddress() {
   $<HTMLSpanElement>('#addr-domain').textContent = state.domain;
   $<HTMLSpanElement>('#addr-at').hidden = !state.localPart;
   $<HTMLParagraphElement>('#address-status').textContent = connectionBusy ? 'Connecting to your inbox…'
-    : live ? (inboxSession.retainedInTab ? 'This tab keeps your inbox through reloads until expiry.' : 'Keep this page open. Your browser cannot retain this inbox through reloads.')
+    : live ? retentionNote()
     : state.phase === 'expired' ? 'This inbox has expired. Generate a new address.'
     : 'Inbox unavailable. Retry to get a working address.';
+  document.querySelectorAll<HTMLButtonElement>('[data-extend-scope]').forEach(button => { button.hidden = button.dataset.extendScope !== inboxSession.scope; });
   for (const button of document.querySelectorAll<HTMLButtonElement>('#copy-btn, #qr-btn, #burn-btn, [data-extend]')) button.disabled = connectionBusy || !live;
   $<HTMLButtonElement>('#refresh-btn').disabled = connectionBusy;
+  $<HTMLButtonElement>('#short-btn').disabled = connectionBusy;
   renderMailCheck();
   document.querySelectorAll<HTMLButtonElement>('[data-api-retry]').forEach(button => { button.disabled = connectionBusy; });
   $<HTMLDivElement>('#reader-to').textContent = fullAddress();
@@ -226,34 +241,39 @@ function renderAddress() {
   } else if (state.qrShown) void renderQr();
 }
 
-function pushCurrentToHistory() {
+function fmtDay(t: number): string {
+  return new Date(t).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+}
+
+function retentionNote(): string {
+  if (!inboxSession.retained) return 'Keep this page open. Your browser cannot retain this inbox through reloads.';
+  if (inboxSession.scope === 'tab') return 'Only this tab can open this inbox. It survives reloads until the timer ends.';
+  return `Kept in this browser until ${fmtDay(state.expiresAt)}. Each email is deleted 24 hours after it arrives. On a shared computer, use a 10-minute address.`;
+}
+
+function pushCurrentToHistory(ended = false) {
   if (!state.localPart) return;
   const entry: HistoryEntry = {
+    // Tab-only inboxes must not leave a way back in browser storage.
+    id: !ended && state.scope === 'browser' ? state.inboxId : undefined,
     address: fullAddress(),
     createdAt: state.createdAt,
-    expiredAt: state.expiresAt,
+    expiredAt: ended ? Math.min(Date.now(), state.expiresAt) : state.expiresAt,
   };
   state.history = [entry, ...state.history.filter((h) => h.address !== entry.address)].slice(0, HISTORY_MAX);
   saveHistory();
   renderHistory();
 }
 
-async function regenerate() {
-  await createFreshInbox();
-}
-
-async function createFreshInbox(showToast = true) {
-  await connectInbox(true, showToast);
-}
-
-async function connectInbox(replace = false, showToast = false) {
+async function connectInbox(request: { create?: InboxLifetime; open?: string } = {}, message = '') {
   if (connectionBusy) return;
   connectionBusy = true;
+  lastActivity = Date.now();
   stopPolling();
   renderAddress();
   setStatus('waiting', 'Connecting');
   try {
-    const inbox = await inboxSession.connect(replace);
+    const inbox = await inboxSession.connect(request);
     const changed = state.inboxId !== inbox.id;
     if (changed && state.inboxId) pushCurrentToHistory();
     const [localPart, domain] = inbox.address.split('@');
@@ -261,7 +281,13 @@ async function connectInbox(replace = false, showToast = false) {
     state.localPart = localPart;
     state.domain = domain;
     state.expiresAt = inbox.expiresAt;
+    state.scope = inboxSession.scope;
     state.phase = 'ready';
+    if (state.history.some((h) => h.address === inbox.address)) {
+      state.history = state.history.filter((h) => h.address !== inbox.address);
+      saveHistory();
+      renderHistory();
+    }
     if (changed) {
       state.createdAt = Date.now();
       state.mail = [];
@@ -274,8 +300,17 @@ async function connectInbox(replace = false, showToast = false) {
     closeExpiredModal();
     clearApiError();
     renderMail();
-    if (showToast) toast({ message: 'Fresh address generated' });
+    if (message) toast({ message });
   } catch (err) {
+    if (request.open && isMissing(err)) {
+      // The current inbox is unaffected; only the earlier address is gone.
+      state.history = state.history.map((h) => h.id === request.open ? { ...h, id: undefined, expiredAt: Date.now() } : h);
+      saveHistory();
+      renderHistory();
+      renderMail();
+      toast({ message: 'That address has expired.' });
+      return;
+    }
     if (!state.inboxId) state.phase = 'unavailable';
     handleApiError(err instanceof Error ? err : undefined);
   } finally {
@@ -318,8 +353,9 @@ function renderTimer() {
 
   const clockEl = $<HTMLSpanElement>('#timer-clock');
 
+  $<HTMLDivElement>('#timer').classList.toggle('is-calm', secsLeft >= 3600);
   if (d >= 1) {
-    clockEl.innerHTML = `<span class="address__clock-n">${d}d</span> <span class="address__clock-n">${pad(h)}</span><span class="address__clock-c">:</span><span class="address__clock-n">${pad(m)}</span><span class="address__clock-c">:</span><span class="address__clock-n">${pad(s)}</span>`;
+    clockEl.textContent = `${d}d ${h}h`;
   } else if (h >= 1) {
     clockEl.innerHTML = `<span class="address__clock-n">${pad(h)}</span><span class="address__clock-c">:</span><span class="address__clock-n">${pad(m)}</span><span class="address__clock-c">:</span><span class="address__clock-n">${pad(s)}</span>`;
   } else {
@@ -328,11 +364,22 @@ function renderTimer() {
 
   if (secsLeft === 0 && state.expiresAt !== 0) {
     expireCurrentInbox();
+  } else {
+    dropExpiredMail();
   }
 }
 
+// Messages end 24 hours after arrival, usually well before a seven-day address.
+function dropExpiredMail() {
+  const live = state.mail.filter((m) => !m.expiresAt || m.expiresAt > Date.now());
+  if (live.length === state.mail.length) return;
+  if (state.activeMailId && !live.some((m) => m.id === state.activeMailId)) closeReader();
+  state.mail = live;
+  renderMail();
+}
+
 function expireCurrentInbox() {
-  if (state.inboxId) pushCurrentToHistory();
+  if (state.inboxId) pushCurrentToHistory(true);
   inboxSession.forget(state.inboxId);
   stopPolling();
   state.inboxId = '';
@@ -360,11 +407,12 @@ async function extend(seconds: number) {
   const body = await res.json() as { expiresAt: number };
   if (inboxId !== state.inboxId) return;
   state.expiresAt = body.expiresAt;
+  renderAddress();
   renderTimer();
   const label = seconds >= 86400 ? '+24 hours'
               : seconds >= 3600  ? '+1 hour'
               : '+10 minutes';
-  toast({ message: `Timer extended · ${label}` });
+  toast({ message: seconds === LIFETIME_SECONDS.week ? `Address kept until ${fmtDay(state.expiresAt)}` : `Timer extended · ${label}` });
 }
 
 async function burnNow() {
@@ -382,12 +430,11 @@ async function burnNow() {
   }
 }
 
-async function createInbox(): Promise<{ id: string; address: string; expiresAt: number }> {
-  const turnstileToken = await getTurnstileToken();
+async function createInbox(lifetime: InboxLifetime): Promise<{ id: string; address: string; expiresAt: number }> {
+  const token = await turnstileToken(document.getElementById('turnstile-widget'));
   const res = await apiFetch('/api/inbox', {
     method: 'POST',
-    body: JSON.stringify({ turnstileToken }),
-    headers: turnstileToken ? { 'Content-Type': 'application/json' } : undefined,
+    body: JSON.stringify({ turnstileToken: token, ttlSeconds: LIFETIME_SECONDS[lifetime] }),
   });
   return res.json();
 }
@@ -411,20 +458,6 @@ async function apiFetch(path: string, init: RequestInit = {}) {
   return res;
 }
 
-async function getTurnstileToken(): Promise<string | undefined> {
-  const widget = document.getElementById('turnstile-widget');
-  const turnstile = (window as any).turnstile;
-  if (!widget || !turnstile) return undefined;
-  if (!widget.dataset.widgetId && widget.dataset.sitekey) {
-    widget.dataset.widgetId = turnstile.render(widget, {
-      sitekey: widget.dataset.sitekey,
-      size: 'invisible',
-    });
-  }
-  if (!widget.dataset.widgetId) return undefined;
-  return turnstile.execute(widget.dataset.widgetId, { async: true });
-}
-
 function handleApiError(err?: Error | string) {
   let message = 'Could not reach the inbox service. Tap to retry.';
   let label = 'Unavailable';
@@ -436,6 +469,10 @@ function handleApiError(err?: Error | string) {
       label = 'Rate limited';
       message = 'Too many requests. Please wait a few minutes and try again.';
     }
+  }
+  if (err instanceof TurnstileError || (err instanceof ApiError && err.status === 403)) {
+    label = 'Not verified';
+    message = 'The bot check did not finish. Allow challenges.cloudflare.com in any blocker, then retry.';
   }
 
   const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
@@ -554,8 +591,10 @@ function startPolling() {
   stopPolling();
   if (!state.inboxId) return;
   pollTimer = window.setInterval(() => {
+    const now = Date.now();
+    if (now - lastActivity > IDLE_AFTER_MS && now - lastPoll < IDLE_POLL_MS) return;
     void pollMessages();
-  }, 3000);
+  }, POLL_MS);
   void pollMessages();
 }
 
@@ -580,6 +619,7 @@ async function pollMessages(manual = false) {
   const inboxId = state.inboxId;
   if (connectionBusy || !inboxId || pollingInboxId === inboxId || state.expiresAt <= Date.now()) return;
   pollingInboxId = inboxId;
+  lastPoll = Date.now();
   renderMailCheck();
   try {
     const res = await apiFetch(`/api/inbox/${inboxId}/messages?since=${lastMessageTs}`);
@@ -637,6 +677,7 @@ function updateTitleBadge() {
 
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) {
+    lastActivity = Date.now();
     state.unread = 0;
     updateTitleBadge();
   }
@@ -939,9 +980,10 @@ function renderHistory() {
     <li class="history__item">
       <div class="history__main">
         <span class="history__addr">${escapeHtml(h.address)}</span>
-        <span class="history__when">${escapeHtml(fmtRelative(h.createdAt))} · ${h.expiredAt <= Date.now() ? 'expired' : 'no longer selected'}</span>
+        <span class="history__when">${h.expiredAt <= Date.now() ? 'Expired' : h.id ? `Kept until ${escapeHtml(fmtDay(h.expiredAt))}` : 'No longer open here'}</span>
       </div>
       <div class="history__actions">
+        ${h.id && h.expiredAt > Date.now() ? `<button class="btn btn--tiny btn--ghost" type="button" data-history-open="${escapeAttr(h.id)}" aria-label="Open ${escapeAttr(h.address)}">Open</button>` : ''}
         <button class="btn btn--tiny btn--ghost" type="button" data-history-copy="${escapeAttr(h.address)}" aria-label="Copy ${escapeAttr(h.address)}">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <rect x="9" y="9" width="11" height="11" rx="2"/>
@@ -1118,8 +1160,8 @@ const TOUR_STEPS: TourStep[] = [
   },
   {
     target: '[data-tour="timer"]',
-    title: 'Ten minutes, then it\'s gone',
-    body: 'The address self-destructs and everything in the inbox is hard-deleted. Extend it with the chips below, or hit New address to start over.',
+    title: 'Kept for seven days',
+    body: 'This browser keeps the address for a week and you can renew it. Each email is deleted 24 hours after it arrives. For a shared computer, pick a 10-minute address instead.',
   },
 ];
 
@@ -1293,7 +1335,8 @@ function bindExpiredModal() {
   });
   document.getElementById('xm-action')?.addEventListener('click', () => {
     closeExpiredModal();
-    void regenerate().catch(() => handleApiError('Could not generate a new address. Tap to retry.'));
+    // Returns to this browser's seven-day address if a short one just ended.
+    void connectInbox();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && document.getElementById('expired-modal')?.getAttribute('aria-hidden') === 'false') {
@@ -1307,7 +1350,9 @@ function bindExpiredModal() {
 function bindEvents() {
   $opt<HTMLButtonElement>('#check-mail-btn')?.addEventListener('click', () => { void pollMessages(true); });
   $<HTMLButtonElement>('#copy-btn').addEventListener('click', copyAddress);
-  $<HTMLButtonElement>('#refresh-btn').addEventListener('click', () => void regenerate().catch(() => handleApiError('Could not generate a new address. Tap to retry.')));
+  $<HTMLButtonElement>('#refresh-btn').addEventListener('click', () => void connectInbox({ create: 'week' }, 'Fresh address generated'));
+  $<HTMLButtonElement>('#short-btn').addEventListener('click', () => void connectInbox({ create: 'short' }, '10-minute address ready'));
+  for (const type of ['pointerdown', 'keydown']) window.addEventListener(type, () => { lastActivity = Date.now(); }, { passive: true });
   $<HTMLButtonElement>('#qr-btn').addEventListener('click', toggleQr);
   $<HTMLButtonElement>('#burn-btn').addEventListener('click', () => void burnNow().catch(() => handleApiError('Could not delete this inbox.')));
 
@@ -1377,9 +1422,11 @@ function bindEvents() {
   if (hist) {
     hist.addEventListener('click', (e) => {
       const t = e.target as HTMLElement;
+      const open   = t.closest<HTMLButtonElement>('[data-history-open]');
       const copy   = t.closest<HTMLButtonElement>('[data-history-copy]');
       const remove = t.closest<HTMLButtonElement>('[data-history-remove]');
       const clear  = t.closest('#history-clear');
+      if (open) void connectInbox({ open: open.dataset.historyOpen }, 'Address reopened');
       if (copy) {
         navigator.clipboard.writeText(copy.dataset.historyCopy!).then(() => {
           toast({ message: `Copied · ${copy.dataset.historyCopy}`, kind: 'success' });
@@ -1460,7 +1507,14 @@ function bindEvents() {
 }
 
 async function bootInbox() {
-  await connectInbox();
+  // The installed app's "New address" shortcut opens /?new=1.
+  const url = new URL(location.href);
+  const wantsNew = url.searchParams.get('new') === '1';
+  if (wantsNew) {
+    url.searchParams.delete('new');
+    history.replaceState(null, '', url);
+  }
+  await connectInbox(wantsNew ? { create: 'week' } : {});
 }
 
 function boot() {

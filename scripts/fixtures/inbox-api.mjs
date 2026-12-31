@@ -25,10 +25,11 @@ createServer(async(req,res)=>{
     if(url.pathname==='/__test/status') return reply(res,200,{controls,counts,inboxes:inboxes.size});
     if(url.pathname==='/api/inbox' && req.method==='POST') {
       counts.creates++;
+      const {ttlSeconds=600}=await body(req);
       const status=controls.createStatus;
       await delay(controls.delayMs);
       if(status!==201) return reply(res,status,{error:'Synthetic creation failure'});
-      const inbox={id:`inb_${randomUUID()}`,address:`fixture${counts.creates}@example.test`,expiresAt:Date.now()+600000,receivedAt:Date.now()};
+      const inbox={id:`inb_${randomUUID()}`,address:`fixture${counts.creates}@example.test`,expiresAt:Date.now()+ttlSeconds*1000,receivedAt:Date.now()};
       inboxes.set(inbox.id,inbox);
       return reply(res,201,inbox);
     }
@@ -44,13 +45,13 @@ createServer(async(req,res)=>{
     if(req.method==='DELETE' && !resource) {inboxes.delete(id);return reply(res,200,{ok:true});}
     if(resource==='extend') {
       const data=await body(req);
-      inbox.expiresAt=Math.min(inbox.expiresAt+data.seconds*1000,Date.now()+86400000);
+      inbox.expiresAt=Math.max(inbox.expiresAt,Math.min(inbox.expiresAt+data.seconds*1000,Date.now()+(data.seconds===604800?604800000:86400000)));
       return reply(res,200,{expiresAt:inbox.expiresAt});
     }
     if(resource==='messages') {
       counts.messages++;
       const sentAt=inbox.receivedAt;
-      const messages=inbox.messageDeleted || Number(url.searchParams.get('since'))>=sentAt?[]:[{id:`msg_${id}`,fromName:'Synthetic QA',fromEmail:'qa@example.test',subject:`Fixture for ${inbox.address}`,preview:'Local browser regression fixture.',bodyHtml:'<p>Verification code: 418229</p><p><a href="https://example.test/verify">Synthetic verification link</a></p>',receivedAt:sentAt,otp:'418229'}];
+      const messages=inbox.messageDeleted || Number(url.searchParams.get('since'))>=sentAt?[]:[{id:`msg_${id}`,fromName:'Synthetic QA',fromEmail:'qa@example.test',subject:`Fixture for ${inbox.address}`,preview:'Local browser regression fixture.',bodyHtml:'<p>Verification code: 418229</p><p><a href="https://example.test/verify">Synthetic verification link</a></p>',receivedAt:sentAt,expiresAt:Math.min(inbox.expiresAt,sentAt+86400000),otp:'418229'}];
       await delay(controls.messageDelayMs);
       return reply(res,200,{messages});
     }

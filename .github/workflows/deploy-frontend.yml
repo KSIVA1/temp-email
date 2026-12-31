@@ -52,6 +52,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
 
       - name: Verify SEO output
         run: npm run check:seo
