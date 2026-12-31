@@ -142,3 +142,7 @@ test('an earlier address can be reopened, and a failed reopen keeps the current 
   assert.equal(f.options.browserStorage.getItem('ifn-active-inbox'),first.id);
   await assert.rejects(session.connect({open:'../../x'}),/identifier/);
 });
+test('the saved identifier is readable before connecting so a link cannot silently replace it',()=>{
+  assert.equal(createInboxSession(fixture(store(first.id)).options).savedId,first.id);
+  assert.equal(createInboxSession(fixture().options).savedId,undefined);
+});

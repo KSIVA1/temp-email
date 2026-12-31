@@ -109,5 +109,6 @@ export function createInboxSession(options: Options) {
     forget,
     get scope(): InboxScope { return current?.scope ?? 'browser'; },
     get retained() { return retained; },
+    get savedId(): string | undefined { return saved()?.id; },
   };
 }

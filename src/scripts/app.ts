@@ -1507,14 +1507,20 @@ function bindEvents() {
 }
 
 async function bootInbox() {
-  // The installed app's "New address" shortcut opens /?new=1.
+  // The installed app's "New address" shortcut opens /?new=1. Any site can link
+  // there too, so it must never replace a saved address without a click.
   const url = new URL(location.href);
   const wantsNew = url.searchParams.get('new') === '1';
   if (wantsNew) {
     url.searchParams.delete('new');
     history.replaceState(null, '', url);
   }
-  await connectInbox(wantsNew ? { create: 'week' } : {});
+  const savedId = inboxSession.savedId;
+  await connectInbox();
+  if (wantsNew && savedId && state.inboxId === savedId) {
+    $<HTMLButtonElement>('#refresh-btn').focus();
+    toast({ message: 'Your saved address is open. Press New address to get another.' });
+  }
 }
 
 function boot() {

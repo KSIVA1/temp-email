@@ -27,4 +27,7 @@
 - D1 Time Travel can restore deleted rows for up to 30 days (7 on the free plan). It cannot be turned off, so the privacy policy says so.
 - Verified against a local Worker, real D1 migrations and the email handler, then in Chrome with the production CSP and Turnstile test keys.
 - Also fixed: the "Recently used" list was never styled (scoped CSS on injected markup).
-- Not deployed. Turnstile stays off until rollout steps 2 and 3.
+- Deployed 2026-12-31 (4debca1). Migration applied; only hashed limiter keys are stored.
+
+## Waiting on Siva
+- [ ] REMINDER: create the Turnstile widget (inboxfornow.com, inboxfornow.pages.dev, Managed). Neither Cloudflare login here has Turnstile edit rights. Until then there is no bot check. Then: set the site key variable, rebuild, confirm tokens, set the Worker secret.
