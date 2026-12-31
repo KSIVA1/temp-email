@@ -1,6 +1,9 @@
 import { generateLocal } from './address';
+import { handleV1 } from './api-v1';
+import { pickActiveDomain } from './domains';
 import { DAY_MS, LIFETIME_SECONDS, MESSAGE_TTL_MS, WEEK_SECONDS } from './lifetime';
 import { hourlyWindowStart, rateLimitKey } from './rate-limit';
+import { verifyTurnstile } from './turnstile';
 import type { DomainRow, Env, InboxRow, MailDailyRow, MessageRow } from './types';
 
 const ALLOWED_EXTENSIONS = new Set([600, 3600, 86400, WEEK_SECONDS]);
@@ -10,6 +13,7 @@ export async function handleHttp(request: Request, env: Env): Promise<Response> 
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
 
   const url = new URL(request.url);
+  if (url.pathname.startsWith('/v1/')) return handleV1(request, env, cors);
   try {
     if (url.pathname === '/api/health' && request.method === 'GET') return json({ ok: await health(env) }, 200, cors);
     if (url.pathname === '/admin/domains' && request.method === 'GET') return adminDomains(request, env);
@@ -68,7 +72,7 @@ async function createInbox(request: Request, env: Env, cors: HeadersInit): Promi
     return json({ error: 'Invalid lifetime' }, 400, cors);
   }
 
-  const domain = await pickActiveDomain(env);
+  const domain = await pickActiveDomain(env, 'consumer');
   if (!domain) return json({ error: 'No active receiving domains' }, 503, cors);
 
   const now = Date.now();
@@ -98,7 +102,7 @@ async function createInbox(request: Request, env: Env, cors: HeadersInit): Promi
 }
 
 async function listActiveDomains(env: Env, cors: HeadersInit): Promise<Response> {
-  const rows = await env.DB.prepare("SELECT name FROM domains WHERE status = 'active' ORDER BY name").all<{ name: string }>();
+  const rows = await env.DB.prepare("SELECT name FROM domains WHERE status = 'active' AND pool = 'consumer' ORDER BY name").all<{ name: string }>();
   return json({ domains: rows.results.map((row) => row.name) }, 200, cors);
 }
 
@@ -148,24 +152,19 @@ async function extendInbox(id: string, request: Request, env: Env, cors: Headers
 }
 
 async function deleteInbox(id: string, env: Env, cors: HeadersInit): Promise<Response> {
-  await env.DB.prepare('DELETE FROM messages WHERE inbox_id = ?').bind(id).run();
-  await env.DB.prepare('DELETE FROM inboxes WHERE id = ?').bind(id).run();
+  await env.DB.prepare('DELETE FROM messages WHERE inbox_id IN (SELECT id FROM inboxes WHERE id = ? AND key_id IS NULL)').bind(id).run();
+  await env.DB.prepare('DELETE FROM inboxes WHERE id = ? AND key_id IS NULL').bind(id).run();
   return new Response(null, { status: 204, headers: cors });
 }
 
 async function deleteMessage(inboxId: string, messageId: string, env: Env, cors: HeadersInit): Promise<Response> {
-  await env.DB.prepare('DELETE FROM messages WHERE inbox_id = ? AND id = ?').bind(inboxId, messageId).run();
+  await env.DB.prepare('DELETE FROM messages WHERE inbox_id = (SELECT id FROM inboxes WHERE id = ? AND key_id IS NULL) AND id = ?').bind(inboxId, messageId).run();
   return new Response(null, { status: 204, headers: cors });
 }
 
+// Inboxes made with an API key are reachable only through /v1 with that key.
 async function getLiveInbox(id: string, env: Env, now = Date.now()): Promise<InboxRow | null> {
-  return env.DB.prepare('SELECT * FROM inboxes WHERE id = ? AND expires_at > ?').bind(id, now).first<InboxRow>();
-}
-
-async function pickActiveDomain(env: Env): Promise<DomainRow | null> {
-  const rows = await env.DB.prepare("SELECT * FROM domains WHERE status = 'active'").all<DomainRow>();
-  if (rows.results.length === 0) return null;
-  return rows.results[Math.floor(Math.random() * rows.results.length)];
+  return env.DB.prepare('SELECT * FROM inboxes WHERE id = ? AND expires_at > ? AND key_id IS NULL').bind(id, now).first<InboxRow>();
 }
 
 async function health(env: Env): Promise<boolean> {
@@ -192,18 +191,6 @@ async function applyHourlyD1RateLimit(key: string, env: Env): Promise<boolean> {
   if (row.count >= 50) return true;
   await env.DB.prepare('UPDATE rate_limits SET count = ? WHERE key = ?').bind(row.count + 1, key).run();
   return false;
-}
-
-async function verifyTurnstile(request: Request, token: string | undefined, env: Env): Promise<boolean> {
-  if (request.headers.get('X-IFN-Dev-Skip-Turnstile') === '1' && env.DEV_SKIP_TURNSTILE === '1') return true;
-  if (!env.TURNSTILE_SECRET_KEY) return true;
-  if (!token) return false;
-  const form = new FormData();
-  form.append('secret', env.TURNSTILE_SECRET_KEY);
-  form.append('response', token);
-  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form });
-  const result = await res.json() as { success?: boolean };
-  return !!result.success;
 }
 
 function corsHeaders(request: Request, env: Env): HeadersInit {

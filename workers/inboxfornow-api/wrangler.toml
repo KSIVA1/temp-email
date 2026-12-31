@@ -11,6 +11,9 @@ custom_domain = true
 
 [vars]
 CORS_ORIGIN = "https://inboxfornow.com,https://inboxfornow.pages.dev,http://localhost:4321"
+# "1" opens the developer API under /v1. Keep it off until Turnstile and the
+# API receiving domain are live; see tasks/developer-api-plan.md.
+API_ENABLED = "0"
 # Set with `wrangler secret put ADMIN_BASIC_AUTH`.
 # Value is base64("username:password") for the /admin/domains route.
 
@@ -26,6 +29,14 @@ namespace_id = "1001"
 
   [ratelimits.simple]
   limit = 50
+  period = 60
+
+[[ratelimits]]
+name = "API_RATE_LIMITER"
+namespace_id = "1002"
+
+  [ratelimits.simple]
+  limit = 300
   period = 60
 
 [triggers]

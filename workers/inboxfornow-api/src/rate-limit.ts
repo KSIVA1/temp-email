@@ -22,9 +22,21 @@ export async function rateLimitKey(request: Request, env: Env, now = Date.now())
   return `inbox:${toHex(new Uint8Array(digest))}`;
 }
 
+// Counts one use of a visitor's daily allowance, in a single statement so that
+// simultaneous requests cannot both take the last one.
+export async function takeDaily(env: Env, visitorKey: string, limit: number, now = Date.now()): Promise<boolean> {
+  const row = await env.DB.prepare(
+    `INSERT INTO rate_limits (key, window_start, count) VALUES (?, ?, 1)
+     ON CONFLICT (key) DO UPDATE SET count = CASE WHEN window_start = excluded.window_start THEN count + 1 ELSE 1 END, window_start = excluded.window_start
+     RETURNING count`,
+  ).bind(`daily:${visitorKey}`, Date.parse(utcDay(now))).first<{ count: number }>();
+  return !!row && row.count <= limit;
+}
+
 // Drops finished windows and previous salts, after which old keys cannot be recomputed.
 export async function purgeRateLimits(env: Env, now = Date.now()): Promise<void> {
-  await env.DB.prepare('DELETE FROM rate_limits WHERE window_start < ?').bind(hourlyWindowStart(now)).run();
+  await env.DB.prepare("DELETE FROM rate_limits WHERE window_start < ? AND key NOT LIKE 'daily:%'").bind(hourlyWindowStart(now)).run();
+  await env.DB.prepare('DELETE FROM rate_limits WHERE window_start < ?').bind(Date.parse(utcDay(now))).run();
   await env.DB.prepare('DELETE FROM rate_limit_salts WHERE day < ?').bind(utcDay(now)).run();
 }
 

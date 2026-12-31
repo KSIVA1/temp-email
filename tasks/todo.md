@@ -1,3 +1,19 @@
+# Developer API, stage 1 (plan: tasks/developer-api-plan.md)
+
+- [x] Migration 0004, domain pools, indexed recipient lookup
+- [x] Keys, quotas, `/v1` routes, optional sender list, off switch
+- [x] Consumer routes cannot reach API inboxes, and the reverse
+- [x] Tests run the real migrations on SQLite instead of a hand-written fake
+- [x] End-to-end and load check on a local Worker with D1
+- [ ] Commit, push and deploy (needs Siva's go-ahead; ships switched off)
+- [ ] Siva chooses the API domain, then stage 2
+
+## Review
+- Worker tests 57/57, mail fixtures 6/6, typecheck clean.
+- Local D1: migration 0004 applied over existing data; an older inbox still opened.
+- 171 concurrent waits on 57 inboxes all received their message: median 0.2 s, slowest 1.1 s after sending. Local only; not a measure of production D1.
+- `API_ENABLED` stays "0" until Turnstile and the API domain are live.
+
 # Release: seven-day addresses, no stored IPs, working Turnstile, rejection counts
 
 ## Product rules

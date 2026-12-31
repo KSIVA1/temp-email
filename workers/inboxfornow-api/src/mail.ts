@@ -59,7 +59,7 @@ export function sanitizeMessageHtml(input: string): { html: string; stripCount: 
 
       const href = attrs.match(/\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
       // HTML writes "&" as "&amp;" inside attributes; decode it or multi-parameter links break.
-      const url = (href?.[1] || href?.[2] || href?.[3] || '').replace(/&(?:amp|#0*38|#x0*26);/gi, '&');
+      const url = decodeAmpersands(href?.[1] || href?.[2] || href?.[3] || '');
       if (!/^https?:\/\//i.test(url)) return '<a>';
       return `<a href="/r?u=${encodeURIComponent(url)}" rel="noopener noreferrer nofollow">`;
     });
@@ -69,6 +69,35 @@ export function sanitizeMessageHtml(input: string): { html: string; stripCount: 
     html,
     stripCount: Math.max(0, beforeBlocked - afterBlocked),
   };
+}
+
+// The addresses as sent, unlike the sanitized body, whose links go through /r.
+export function extractLinks(html: string, text: string): string[] {
+  const links = new Set<string>();
+  for (const [, double, single, bare] of html.matchAll(/<a\b[^<>]*?\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)) {
+    const url = decodeAmpersands(double ?? single ?? bare ?? '').trim();
+    if (/^https?:\/\//i.test(url)) links.add(url);
+  }
+  for (const [match] of text.matchAll(/https?:\/\/[^\s<>"']+/gi)) {
+    if (match.length <= 4096) links.add(match.replace(/[.,;:!?)\]]+$/, ''));
+  }
+  return [...links].slice(0, 100);
+}
+
+// Every pattern here must stay linear, because senders control the input.
+export function textFromHtml(html: string): string {
+  return html
+    .replace(/<(script|style)\b[\s\S]*?(?:<\/\1>|$)/gi, '')
+    .replace(/<br\s*\/?>|<\/(p|div|h[1-6]|li|tr)>/gi, '\n')
+    .replace(/<[^<>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ').replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/&quot;/gi, '"').replace(/&#0*39;/g, "'")
+    .replace(/&(?:amp|#0*38|#x0*26);/gi, '&')
+    .replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+function decodeAmpersands(value: string): string {
+  return value.replace(/&(?:amp|#0*38|#x0*26);/gi, '&');
 }
 
 export function previewFromHtml(html: string): string {
